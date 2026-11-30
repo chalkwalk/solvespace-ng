@@ -172,6 +172,9 @@ def a_crash_report_names_the_functions(browser, url, devices):
         return WebAssembly.Module.customSections(m, 'name').length;
     }""")
     check(names > 0, "the wasm has no function names")
+    # And the stack goes deep enough to reach the caller: the abort itself takes three frames
+    # of the browser's default ten.
+    check(page.page.evaluate("Error.stackTraceLimit") >= 50, "stack traces stop at 10 frames")
 
 
 def shows_an_uncaught_exception_on_the_page(browser, url, devices):

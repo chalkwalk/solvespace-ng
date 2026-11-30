@@ -40,6 +40,9 @@
 <input id="keyboard" type="text" autocomplete="off" autocorrect="off" autocapitalize="off"
        spellcheck="false" aria-hidden="true">
 <script>
+  // A crash report shows the whole stack, not the browser's default ten frames, three of
+  // which are the abort itself.
+  Error.stackTraceLimit = 100;
   var Module = {
     canvas: document.getElementById('canvas'),
     setStatus: function(text) {

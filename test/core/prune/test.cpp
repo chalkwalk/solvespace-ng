@@ -45,3 +45,17 @@ TEST_CASE(failed_solve_keeps_constraints) {
     CHECK_TRUE(c != NULL);
     CHECK_EQ_EPS(c->valA, 95.0);
 }
+
+// The property browser can be left showing a group that is gone (a phone's web build
+// crashed with "Cannot find handle" in ShowGroupInfo after an extrusion); it goes back to
+// the list of groups instead.
+TEST_CASE(browser_showing_a_group_that_is_gone_shows_the_list) {
+    CHECK_LOAD("angle.slvs");
+    for(TextWindow::Screen screen :
+        { TextWindow::Screen::GROUP_INFO, TextWindow::Screen::GROUP_SOLVE_INFO }) {
+        SS.TW.GoToScreen(screen);
+        SS.TW.shown.group = hGroup{ 0x7777 };
+        SS.TW.Show();
+        CHECK_TRUE(SS.TW.shown.screen == TextWindow::Screen::LIST_OF_GROUPS);
+    }
+}

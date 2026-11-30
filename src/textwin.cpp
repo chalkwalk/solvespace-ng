@@ -591,6 +591,11 @@ void TextWindow::Show() {
     } else {
         if(edit.meaning == Edit::TTF_TEXT) HideEditControl();
         ShowHeader(true);
+        // The group shown may be gone (removed while it was being made, say).
+        if((shown.screen == Screen::GROUP_INFO || shown.screen == Screen::GROUP_SOLVE_INFO) &&
+           !SK.group.FindByIdNoOops(shown.group)) {
+            shown.screen = Screen::LIST_OF_GROUPS;
+        }
         switch(shown.screen) {
             default:
                 shown.screen = Screen::LIST_OF_GROUPS;
