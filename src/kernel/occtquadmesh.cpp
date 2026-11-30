@@ -407,12 +407,12 @@ struct QuadMesher {
             int k = 0;
             while(k < 3 && std::find(tris[t].begin(), tris[t].end(), tris[s][k]) != tris[t].end())
                 k++;
-            int far = -1;
+            int opposite = -1;
             for(int id : tris[t]) {
-                if(std::find(tris[s].begin(), tris[s].end(), id) == tris[s].end()) far = id;
+                if(std::find(tris[s].begin(), tris[s].end(), id) == tris[s].end()) opposite = id;
             }
             // tris[s][k] is s's own corner; the shared edge runs from k+1 to k+2.
-            AddPoly({ tris[s][k], tris[s][(k + 1) % 3], far, tris[s][(k + 2) % 3] });
+            AddPoly({ tris[s][k], tris[s][(k + 1) % 3], opposite, tris[s][(k + 2) % 3] });
         }
         for(size_t t = 0; t < tris.size(); t++) {
             if(!used[t]) AddPoly({ tris[t][0], tris[t][1], tris[t][2] });
