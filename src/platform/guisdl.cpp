@@ -32,6 +32,7 @@
 #include "render/gl3shader.h"
 #if defined(__EMSCRIPTEN__)
 #   include <emscripten.h>
+#   include <emscripten/html5.h>
 #endif
 #include "platform/sdl/settingsfile.h"
 #include "platform/sdl/menumodel.h"
@@ -912,6 +913,9 @@ static const char *GlslVersion() {
 }
 
 static void FreeIconTextures();
+#if defined(__EMSCRIPTEN__)
+static void WatchWebGlContext();
+#endif
 
 static void ShutdownImGui() {
     FreeIconTextures();
@@ -931,6 +935,7 @@ static void InitSdlWindowAndImGui() {
         SS.OnSaveFinished = [](const Path &path, bool, bool autosave) {
             if(!autosave) gWebDownloads.push_back(path.raw);
         };
+        WatchWebGlContext();
 #endif
     } else {
         ShutdownImGui();
@@ -1345,6 +1350,45 @@ static void EnsureFramebuffer(WindowImplSdl *w, int pw, int ph) {
     w->fboHeight = ph;
 }
 
+#if defined(__EMSCRIPTEN__)
+// A phone's browser takes the page's WebGL context away when the tab goes to the background or
+// memory runs short, and every GL object made in it goes with it. Saying so (preventDefault)
+// lets the browser give the context back; then everything is made again.
+static bool gGlContextLost = false;
+
+static EM_BOOL OnWebGlContextLost(int, const void *, void *) {
+    gGlContextLost = true;
+    // GL calls do nothing while the context is lost, so these only forget the objects.
+    ImGui_ImplOpenGL3_DestroyDeviceObjects();
+    FreeIconTextures();
+    if(WindowImplSdl *main = MainWindow()) {
+        ReleaseFramebuffer(main);
+        if(main->onContextLost) main->onContextLost(); // the next Paint() makes a new renderer
+    }
+    return EM_TRUE; // preventDefault
+}
+
+static EM_BOOL OnWebGlContextRestored(int, const void *, void *) {
+    gGlContextLost = false;
+    // Emscripten enables its extensions once per context; the restored one has none.
+    EM_ASM({
+        try {
+            GL.currentContext.initExtensionsDone = false;
+            GL.initExtensions(GL.currentContext);
+        } catch(e) {}
+    });
+    ImGui_ImplOpenGL3_CreateDeviceObjects();
+    gNeedsFrame = true;
+    return EM_TRUE;
+}
+
+static void WatchWebGlContext() {
+    emscripten_set_webglcontextlost_callback("#canvas", nullptr, false, OnWebGlContextLost);
+    emscripten_set_webglcontextrestored_callback("#canvas", nullptr, false,
+                                                 OnWebGlContextRestored);
+}
+#endif
+
 //-----------------------------------------------------------------------------
 // Development and test driver. SOLVESPACE_NG_SCRIPT="action ui.command-palette; keys line;
 // key Return; wait 5; shot a.png; quit" runs steps between frames, injecting real SDL events.
@@ -1633,6 +1677,9 @@ static void ShowSoftKeyboard() {
 
 static void RenderFrame() {
     if(!gSdlWindow) return;
+#if defined(__EMSCRIPTEN__)
+    if(gGlContextLost) return; // until the browser gives it back
+#endif
     gNeedsFrame = false;
 
     ImGuiRenderer_NewFrame();

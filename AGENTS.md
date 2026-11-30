@@ -234,7 +234,11 @@ right click (the context menu; it also ends a tool, as Esc does). A window narro
 600 px starts with the tool shelf shown and the Outliner and Properties hidden. Menus that
 don't fit the menu bar go in a More menu. After a touch, the status bar shows the gestures
 instead of keys. On the web, a hidden HTML field brings up the phone's keyboard while an ImGui
-field is being typed in (`ngshell.html`).
+field is being typed in (`ngshell.html`). A phone's browser takes the page's WebGL context away
+when the tab goes to the background or memory runs short; NG lets it give the context back and
+makes its GL objects again (`WatchWebGlContext` in `guisdl.cpp`; added 2026-11-30, when the
+owner found the web version failing on Android). An error the page catches (an abort, an
+uncaught exception) shows in a panel with Copy and Reload, so a phone can report it.
 
 **Visual style.**
 - Dark (default) and light themes, built from design tokens.
@@ -639,6 +643,11 @@ M(n+1) features before M(n)'s "done when" is met, unless the owner says otherwis
   each session with undo to the start, redo to the end, and a save/reopen round trip.
   `test/x11/run.py` (added 2026-10-17) runs the real binary on Xvfb, types and clicks through
   xdotool (the X11 input path a keyboard and mouse take) and checks the saved `.slvs` file.
+  `test/web/run.py` (added 2026-11-30, Playwright approved by the owner) opens the web build
+  in Chromium as an Android phone (touch) and as a desktop: it loads and draws, takes taps,
+  comes back after losing its WebGL context, and shows errors on the page. The Pages workflow
+  runs it on both web builds before publishing:
+  `python3 test/web/run.py build-web/bin` (`pip install playwright; playwright install chromium`).
   Every bug the owner reports gets a test in one of these tiers first.
 - **Kernel parity tests:** every model under `test/` is compared across kernels on volume, area,
   bounding box and watertightness, within a set tolerance.

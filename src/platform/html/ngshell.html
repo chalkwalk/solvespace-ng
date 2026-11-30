@@ -12,6 +12,22 @@
     position: fixed; left: 0; bottom: 0; width: 1px; height: 1px; opacity: 0;
     border: 0; padding: 0; font-size: 16px; /* 16px: iOS zooms into smaller fields */
   }
+  /* An error the page caught, to read and copy on a phone (ngShowError). */
+  #ngerror {
+    position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 1000; max-height: 70%;
+    display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 8px;
+    background: #2a1d20; color: #f0d6d9; border: 1px solid #a8434f;
+    font: 14px system-ui, sans-serif; box-shadow: 0 4px 24px rgba(0,0,0,.5);
+  }
+  #ngerror pre {
+    margin: 0; overflow: auto; white-space: pre-wrap; word-break: break-word;
+    font: 12px ui-monospace, monospace; color: #e8c4c8;
+  }
+  #ngerror div { display: flex; gap: 8px; }
+  #ngerror button {
+    flex: 1; padding: 10px; border: 0; border-radius: 6px; font: inherit;
+    background: #a8434f; color: #fff;
+  }
   #status {
     position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
     color: #c8ccd4; font: 15px system-ui, sans-serif;
@@ -70,11 +86,71 @@
       a.remove();
       setTimeout(function() { URL.revokeObjectURL(url); }, 60000);
     },
-    onAbort: function(what) {
-      document.body.insertAdjacentHTML('beforeend',
-        '<div id="status">SolveSpace NG stopped: ' + what + '</div>');
-    }
+    // The app's last lines on stderr, which go with an error report.
+    printErr: function(text) {
+      console.error(text);
+      var log = Module.ngErrLog = Module.ngErrLog || [];
+      log.push(text);
+      if(log.length > 30) log.shift();
+    },
+    onAbort: function(what) { ngShowError('Abort', String(what), true); }
   };
+  // Shows an error on the page, with the app's recent messages, to copy into a report. SDL
+  // hides everything but the canvas when it fills the page, so the panel goes on the body.
+  function ngShowError(title, detail, stopped) {
+    var panel = document.getElementById('ngerror');
+    var report = (panel ? panel.ngReport + '\n\n' : '') + title + ': ' + detail;
+    if(!panel) {
+      panel = document.createElement('div');
+      panel.id = 'ngerror';
+      panel.setAttribute('role', 'alert');
+      panel.innerHTML = '<strong></strong><pre></pre><div>' +
+        '<button type="button" data-do="copy">Copy</button>' +
+        '<button type="button" data-do="reload">Reload</button>' +
+        '<button type="button" data-do="close">Close</button></div>';
+      panel.addEventListener('click', function(e) {
+        var what = e.target.getAttribute('data-do');
+        if(what === 'reload') location.reload();
+        if(what === 'close') panel.remove();
+        if(what === 'copy') {
+          var text = panel.ngReport + '\n\nRecent messages:\n' +
+            (Module.ngErrLog || []).join('\n') + '\n\n' + navigator.userAgent + '\n' +
+            location.href;
+          var done = function() { e.target.textContent = 'Copied'; };
+          if(navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(done, function() {});
+          } else {
+            var t = document.createElement('textarea');
+            t.value = text;
+            document.body.appendChild(t);
+            t.select();
+            if(document.execCommand('copy')) done();
+            t.remove();
+          }
+        }
+      });
+      // Keys and taps on the panel are its own, not the app's.
+      ['keydown', 'keyup', 'keypress', 'touchstart', 'touchend', 'mousedown', 'mouseup']
+        .forEach(function(type) {
+          panel.addEventListener(type, function(e) { e.stopPropagation(); });
+        });
+    }
+    panel.ngReport = report;
+    panel.querySelector('strong').textContent =
+      stopped ? 'SolveSpace NG stopped' : 'SolveSpace NG hit an error';
+    panel.querySelector('pre').textContent = report;
+    // A stopped app can't go on, so the panel stays.
+    panel.querySelector('[data-do=close]').style.display = stopped ? 'none' : '';
+    document.body.appendChild(panel);
+  }
+  window.addEventListener('error', function(e) {
+    var where = e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : '';
+    ngShowError('Error', (e.error && e.error.stack) || (e.message + where), false);
+  });
+  window.addEventListener('unhandledrejection', function(e) {
+    var r = e.reason;
+    ngShowError('Error', (r && r.stack) || String(r), false);
+  });
   (function() {
     var k = document.getElementById('keyboard');
     k.addEventListener('input', function(e) {
