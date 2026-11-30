@@ -696,15 +696,15 @@ bool NearestEdge(const TopoDS_Shape &shape, Vector p, Vector dir, double tol, To
     Vector        way  = dir.WithMagnitude(1);
     double        best = tol;
     bool          ok   = false;
-    Bnd_Box       near;
-    near.Add(gp_Pnt(p.x, p.y, p.z));
-    near.Enlarge(tol);
+    Bnd_Box       around;
+    around.Add(gp_Pnt(p.x, p.y, p.z));
+    around.Enlarge(tol);
     for(int i = 1; i <= edges.Extent(); i++) {
         const TopoDS_Edge &edge = TopoDS::Edge(edges(i));
         if(BRep_Tool::Degenerated(edge)) continue;
         Bnd_Box box;
         BRepBndLib::Add(edge, box);
-        if(box.IsOut(near)) continue;
+        if(box.IsOut(around)) continue;
         BRepExtrema_DistShapeShape d(v, edge);
         if(!d.IsDone() || d.NbSolution() == 0 || d.Value() > best) continue;
         double t;

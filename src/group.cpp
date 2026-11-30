@@ -1569,7 +1569,7 @@ bool Group::ProfileOf(hEntity curve, Profile *out) {
     return false;
 }
 
-bool Group::PathOf(const std::vector<hEntity> &curves, Vector near, std::vector<SBezier> *out) {
+bool Group::PathOf(const std::vector<hEntity> &curves, Vector from, std::vector<SBezier> *out) {
     std::vector<SBezier> pieces;
     for(hEntity he : curves) {
         Entity *e = SK.entity.FindByIdNoOops(he);
@@ -1580,13 +1580,13 @@ bool Group::PathOf(const std::vector<hEntity> &curves, Vector near, std::vector<
         sbl.Clear();
     }
     if(pieces.empty()) return false;
-    // Start at the piece end nearest near, then keep taking the piece that continues.
+    // Start at the piece end nearest to from, then keep taking the piece that continues.
     size_t first = 0;
     bool   flip  = false;
     double best  = VERY_POSITIVE;
     for(size_t i = 0; i < pieces.size(); i++) {
         for(bool f : { false, true }) {
-            double d = (f ? pieces[i].Finish() : pieces[i].Start()).Minus(near).Magnitude();
+            double d = (f ? pieces[i].Finish() : pieces[i].Start()).Minus(from).Magnitude();
             if(d < best) best = d, first = i, flip = f;
         }
     }

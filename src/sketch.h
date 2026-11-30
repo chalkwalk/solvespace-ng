@@ -489,7 +489,7 @@ public:
     static bool ProfileOf(hEntity curve, Profile *out);
     // A sweep's path: the curves' pieces chained end to end, from the end nearest near;
     // false if they don't make one chain.
-    static bool PathOf(const std::vector<hEntity> &curves, Vector near, std::vector<SBezier> *out);
+    static bool PathOf(const std::vector<hEntity> &curves, Vector from, std::vector<SBezier> *out);
     // A hole's direction into the solid from a centre point (unit).
     Vector HoleDirection(const Entity *point) const;
 
