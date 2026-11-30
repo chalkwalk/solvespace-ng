@@ -288,6 +288,10 @@ bool Boolean(KernelCombine how, const KernelShape &a, const KernelShape &b, Kern
     // OCCT's own threads, and oriented boxes for the interference checks.
     op->SetRunParallel(true);
     op->SetUseOBB(true);
+    // What SolveSpace takes as one place. Without it, a cylinder less another of its radius
+    // crossing it, touching at two points with seams near them, came back uncut and with no
+    // error (upstream's boolean_near_tangent_cylinders model).
+    op->SetFuzzyValue(LENGTH_EPS);
     op->Build();
     if(!op->IsDone() || op->HasErrors()) return false;
     op->SimplifyResult();

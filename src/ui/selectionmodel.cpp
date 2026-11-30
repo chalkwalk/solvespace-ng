@@ -44,6 +44,7 @@ const ConstraintKind ConstraintKinds[] = {
     { T::ANGLE, N_("Angle"), "angle" },
     { T::PARALLEL, N_("Parallel"), "parallel" },
     { T::ARC_LINE_TANGENT, N_("Tangent"), "parallel" },
+    { T::CIRCLE_LINE_TANGENT, N_("Tangent"), "parallel" },
     { T::CUBIC_LINE_TANGENT, N_("Tangent"), "parallel" },
     { T::CURVE_CURVE_TANGENT, N_("Tangent"), "parallel" },
     { T::PERPENDICULAR, N_("Perpendicular"), "perpendicular" },

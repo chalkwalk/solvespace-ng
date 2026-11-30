@@ -38,6 +38,7 @@ bool Constraint::AppliesToSelection(Command id) {
                    (gs.circlesOrArcs == 1 && gs.n == 1);
         case Command::ON_ENTITY:
             return (gs.points >= 2 && gs.points == gs.n) ||
+                   (gs.circlesOrArcs >= 2 && gs.circlesOrArcs == gs.n) ||
                    (gs.points == 1 && gs.workplanes == 1 && gs.n == 2) ||
                    (gs.points == 1 && gs.lineSegments == 1 && gs.n == 2) ||
                    (gs.points == 1 && gs.circlesOrArcs == 1 && gs.n == 2) ||
@@ -85,6 +86,8 @@ bool Constraint::AppliesToSelection(Command id) {
             return (gs.faces == 2 && gs.n == 2) || (gs.vectors > 1 && gs.vectors == gs.n) ||
                    (gs.lineSegments == 1 && gs.arcs == 1 &&
                     (gs.n == 2 || (gs.points == 1 && gs.n == 3))) ||
+                   (gs.lineSegments == 1 && gs.circlesOrArcs == 1 && gs.arcs == 0 &&
+                    gs.n == 2) ||
                    (gs.lineSegments == 1 && gs.cubics == 1 &&
                     (gs.n == 2 || (gs.points == 1 && gs.n == 3))) ||
                    (inWorkplane && gs.cubics + gs.arcs == 2 &&

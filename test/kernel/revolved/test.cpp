@@ -64,10 +64,12 @@ TEST_CASE(revolve_is_unchanged) {
                  "surfaces 8 volume 3141.5905 faces 8003002f 8003002e 0 0 8003001b 0 0 8003000e");
 }
 
+// Upstream's rational cubic helix patches (fbd19984) moved the mesh a little nearer the exact
+// 3141.59 (a helical sweep keeps the revolve's volume): 3124.1269 before.
 TEST_CASE(helix_is_unchanged) {
     CHECK_LOAD("sketch.slvs");
     Group *g = Revolved(Command::GROUP_HELIX);
     CHECK_TRUE(g->type == Group::Type::HELIX);
     CHECK_EQ_STR(Describe(g),
-                 "surfaces 10 volume 3124.1269 faces 8003002f 8003002e 0 0 0 0 0 0 0 0");
+                 "surfaces 10 volume 3124.2941 faces 8003002f 8003002e 0 0 0 0 0 0 0 0");
 }

@@ -131,6 +131,9 @@ TEST_CASE(constraints_have_readable_names_and_icons) {
     CHECK_EQ_STR(ConstraintIcon(Constraint::Type::PT_PT_DISTANCE), "dimension");
     CHECK_EQ_STR(ConstraintTypeName(Constraint::Type::PT_ON_LINE), "Point on line");
     CHECK_EQ_STR(ConstraintIcon(Constraint::Type::COMMENT), "");
+    // Upstream's tangent between a line and a whole circle.
+    CHECK_EQ_STR(ConstraintTypeName(Constraint::Type::CIRCLE_LINE_TANGENT), "Tangent");
+    CHECK_EQ_STR(ConstraintIcon(Constraint::Type::CIRCLE_LINE_TANGENT), "parallel");
 }
 
 TEST_CASE(a_dimension_shows_its_readable_type) {

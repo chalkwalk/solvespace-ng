@@ -42,6 +42,7 @@ std::string Constraint::DescriptionString() const {
         case Type::ANGLE:               s = C_("constr-name", "angle"); break;
         case Type::PARALLEL:            s = C_("constr-name", "parallel"); break;
         case Type::ARC_LINE_TANGENT:    s = C_("constr-name", "arc-line-tangent"); break;
+        case Type::CIRCLE_LINE_TANGENT: s = C_("constr-name", "circle-line-tangent"); break;
         case Type::CUBIC_LINE_TANGENT:  s = C_("constr-name", "cubic-line-tangent"); break;
         case Type::CURVE_CURVE_TANGENT: s = C_("constr-name", "curve-curve-tangent"); break;
         case Type::PERPENDICULAR:       s = C_("constr-name", "perpendicular"); break;
@@ -378,6 +379,14 @@ void Constraint::MenuConstrain(Command id) {
                     c.ptB = gs.point[k];
                     newcons.push_back(c);
                 }
+            } else if(gs.circlesOrArcs >= 2 && gs.circlesOrArcs == gs.n) {
+                // Constrain centers of circles and arcs coincident
+                c.type = Type::POINTS_COINCIDENT;
+                c.ptA  = SK.GetEntity(gs.entity[0])->point[0];
+                for(int k = 1; k < gs.circlesOrArcs; k++) {
+                    c.ptB = SK.GetEntity(gs.entity[k])->point[0];
+                    newcons.push_back(c);
+                }
             } else if(gs.points == 1 && gs.workplanes == 1 && gs.n == 2) {
                 c.type = Type::PT_IN_PLANE;
                 c.ptA = gs.point[0];
@@ -404,6 +413,7 @@ void Constraint::MenuConstrain(Command id) {
                 Error(_("Bad selection for on point / curve / plane constraint. "
                         "This constraint can apply to:\n\n"
                         "    * two or more points (points coincident)\n"
+                        "    * two or more circles and/or arcs (centers coincident)\n"
                         "    * a point and a workplane (point in plane)\n"
                         "    * a point and a line segment (point on line)\n"
                         "    * a point and a circle or arc (point on curve)\n"
@@ -913,6 +923,18 @@ void Constraint::MenuConstrain(Command id) {
                 c.entityA = arc->h;
                 c.entityB = line->h;
                 newcons.push_back(c);
+            } else if(gs.lineSegments == 1 && gs.circlesOrArcs == 1 &&
+                      gs.arcs == 0 && gs.n == 2) {
+                // Circle-line tangent. The branch above handles arcs - the two cannot both match.
+                Entity *line   = SK.GetEntity(gs.entity[0]),
+                       *circle = SK.GetEntity(gs.entity[1]);
+                if(line->type == Entity::Type::CIRCLE) {
+                    swap(line, circle);
+                }
+                c.type = Type::CIRCLE_LINE_TANGENT;
+                c.entityA = circle->h;
+                c.entityB = line->h;
+                newcons.push_back(c);
             } else if(gs.lineSegments == 1 && gs.cubics == 1 &&
                       (gs.n == 2 || (gs.points == 1 && gs.n == 3))) {
                 Entity *line  = SK.GetEntity(gs.entity[0]),
@@ -951,6 +973,7 @@ void Constraint::MenuConstrain(Command id) {
                         "    * two or more line segments (parallel)\n"
                         "    * one or more line segments and one or more normals (parallel)\n"
                         "    * two or more normals (parallel)\n"
+                        "    * a line and a circle (tangent)\n"
                         "    * two line segments, arcs, or beziers, that share "
                               "an endpoint (tangent)\n"
                         "    * two line segments, arcs, or beziers, that do not share "
