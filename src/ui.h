@@ -113,6 +113,10 @@ enum class Command : uint32_t {
     CENTER_VIEW,
     SHOW_TOOLBAR,
     SHOW_TEXT_WND,
+    DOCK_TEXT_WND,
+    DOCK_TEXT_WND_LEFT,
+    DOCK_TEXT_WND_RIGHT,
+    UNDOCK_TEXT_WND,
     UNITS_INCHES,
     UNITS_FEET_INCHES,
     UNITS_MM,
@@ -278,6 +282,7 @@ public:
     void Draw(Canvas *canvas);
 
     void Paint();
+    void ContextLost();
     void MouseEvent(bool isClick, bool leftDown, double x, double y);
     void MouseLeave();
     void ScrollbarEvent(double newPos);
@@ -607,6 +612,9 @@ public:
     Platform::MenuItemRef explodeMenuItem;
     Platform::MenuItemRef showToolbarMenuItem;
     Platform::MenuItemRef showTextWndMenuItem;
+    Platform::MenuItemRef dockTextWndLeftMenuItem;
+    Platform::MenuItemRef dockTextWndRightMenuItem;
+    Platform::MenuItemRef undockTextWndMenuItem;
     Platform::MenuItemRef fullScreenMenuItem;
 
     Platform::MenuItemRef unitsMmMenuItem;
@@ -794,6 +802,7 @@ public:
     // Called by ForceTextWindowShown after a command picked a browser screen (SS.TW.shown):
     // returns true if it showed that screen somewhere else (an NG panel) instead.
     std::function<bool()> showScreenElsewhere;
+    void SetTextWindowDock(Platform::Window::DockSide side);
 
     // Operations that must be completed by doing something with the mouse
     // are noted here.
