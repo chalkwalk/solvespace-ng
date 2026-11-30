@@ -756,6 +756,24 @@ macOS and Emscripten builds.
   `git fetch https://github.com/solvespace/solvespace.git master && git merge FETCH_HEAD`.
   Changes to code NG deleted (the old frontends, the toolbar) are dropped; changes to code NG
   moved (`groupmesh.cpp` into `src/kernel/`) are ported. Never rebase published history again.
+  Last merged 2026-11-30, up to `5553e843`, in four steps (`d352d343`, `02f766a3`, `6694d172`,
+  `46ff89f6`). What it brought and how NG took it:
+  - **Sketch refactor:** generation lives in `Sketch` (`GenerateEntities`,
+    `GenerateShellsAndMeshes`, `PruneGroup`, `GroupsInOrder`); entities carry their `sketch`;
+    `Vector::From(hParam…)` became `SK.VectorFrom`. NG's `Group` methods take a `Sketch*`
+    (no-argument overloads mean `SK`). A linked `.slvs` file is generated as a sketch of its
+    own; under OCCT its solid is its last group's B-rep, tessellated. **Limit:** NG's feature
+    helpers (`FeatureSize`, `ProfileOf`, `PathOf`, `FitExtrusion`, `SplitPlane`, the fillet
+    and chamfer lines) still read `SK`, so NG feature groups inside a linked file read the
+    wrong sketch.
+  - **Named parameters and relation constraints:** a dimension can use names, an undefined name
+    makes a parameter, and Problems lists unknown names. Upstream lists the parameters only in
+    its text window; NG has no panel for them yet.
+  - **Non-recursive `GenerateAll`**, NURBS boolean fixes, helix patches, STEP export fixes,
+    the circle-line tangent and concentric circles (in the `K` pie). Upstream's GTK4 and
+    docking text window were dropped with the old frontends.
+  - OCCT booleans now use `LENGTH_EPS` as their fuzzy value: upstream's near-tangent
+    cylinders model came back uncut from OCCT without it.
 - `github-master` mirrors the official GitHub `master` head (created 2026-10-16 at `8ef723e1`).
   Never commit NG work to it; only fast-forward it to upstream:
   `git fetch https://github.com/solvespace/solvespace.git master && git branch -f github-master

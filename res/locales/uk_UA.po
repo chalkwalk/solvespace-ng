@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SolveSpace 3.0\n"
 "Report-Msgid-Bugs-To: phkahler@gmail.com\n"
-"POT-Creation-Date: 2026-10-28 19:30-0700\n"
+"POT-Creation-Date: 2026-11-30 12:33-0800\n"
 "PO-Revision-Date: 2025-01-27 12:58+0200\n"
 "Last-Translator: https://github.com/Symbian9\n"
 "Language-Team: app4soft\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.5\n"
 
-#: clipboard.cpp:317
+#: clipboard.cpp:325
 msgid ""
 "Cut, paste, and copy work only in a workplane.\n"
 "\n"
@@ -27,38 +27,38 @@ msgstr ""
 "\n"
 "Активуйте одну через Креслення -> У площині."
 
-#: clipboard.cpp:334
+#: clipboard.cpp:342
 msgid "Clipboard is empty; nothing to paste."
 msgstr "Буфер обміну порожній; немає чого вставляти."
 
-#: clipboard.cpp:381
+#: clipboard.cpp:389
 msgid "Number of copies to paste must be at least one."
 msgstr "Кількість копій для вставки має бути не менше одної."
 
-#: clipboard.cpp:398 groupprops.cpp:89
+#: clipboard.cpp:406 groupprops.cpp:89
 msgid "Scale cannot be zero."
 msgstr "Масштаб не може бути нульовим."
 
-#: clipboard.cpp:440
+#: clipboard.cpp:448
 msgid "Select one point to define origin of rotation."
 msgstr "Оберіть одну точку для визначення центру обертання."
 
-#: clipboard.cpp:452
+#: clipboard.cpp:460
 msgid "Select two points to define translation vector."
 msgstr "Оберіть дві точки для визначення вектору розміщення."
 
-#: clipboard.cpp:462
+#: clipboard.cpp:470
 msgid ""
 "Transformation is identity. So all copies will be exactly on top of each "
 "other."
 msgstr "Трансформація ідентична, тому усі копії будуть точно одна на одній."
 
-#: clipboard.cpp:466
+#: clipboard.cpp:474
 msgid "Too many items to paste; split this into smaller pastes."
 msgstr ""
 "Забагато об'єктів для вставки; розділіть копіювання на кілька менших етапів."
 
-#: clipboard.cpp:471
+#: clipboard.cpp:479
 msgid "No workplane active."
 msgstr "Немає активної площини."
 
@@ -218,46 +218,58 @@ msgid "arc-line-tangent"
 msgstr "дотичні-дуга-лінія"
 
 #: constraint.cpp:45
+#, fuzzy
+msgctxt "constr-name"
+msgid "circle-line-tangent"
+msgstr "дотичні-коло-лінія"
+
+#: constraint.cpp:46
 msgctxt "constr-name"
 msgid "cubic-line-tangent"
 msgstr "дотичні-сплайн-лінія"
 
-#: constraint.cpp:46
+#: constraint.cpp:47
 msgctxt "constr-name"
 msgid "curve-curve-tangent"
 msgstr "дотичні-крива-крива"
 
-#: constraint.cpp:47
+#: constraint.cpp:48
 msgctxt "constr-name"
 msgid "perpendicular"
 msgstr "перпендикуляр"
 
-#: constraint.cpp:48
+#: constraint.cpp:49
 msgctxt "constr-name"
 msgid "eq-radius"
 msgstr "рівнозначні-радіуси"
 
-#: constraint.cpp:49
+#: constraint.cpp:50
 msgctxt "constr-name"
 msgid "eq-angle"
 msgstr "рівнозначні-кути"
 
-#: constraint.cpp:50
+#: constraint.cpp:51
 msgctxt "constr-name"
 msgid "eq-line-len-arc-len"
 msgstr "рівнозначні-лінія-дуга"
 
-#: constraint.cpp:51
+#: constraint.cpp:52
 msgctxt "constr-name"
 msgid "lock-where-dragged"
 msgstr "фіксоване-положення"
 
-#: constraint.cpp:52
+#: constraint.cpp:53
 msgctxt "constr-name"
 msgid "comment"
 msgstr "коментар"
 
-#: constraint.cpp:153
+#: constraint.cpp:54
+#, fuzzy
+msgctxt "constr-name"
+msgid "relation"
+msgstr "співвідношення"
+
+#: constraint.cpp:175
 msgid ""
 "The point you selected does not belong to the arc. The arc and line segment "
 "do not share an end point.\n"
@@ -270,7 +282,7 @@ msgstr ""
 "\n"
 "Оберіть кінцеву точку дуги, в якій ви хочете зробити дугу дотичною до лінії."
 
-#: constraint.cpp:160
+#: constraint.cpp:182
 msgid ""
 "The tangent arc and line segment must share an endpoint. Constrain them with "
 "Constrain -> On Point before constraining tangent.\n"
@@ -283,7 +295,7 @@ msgstr ""
 "\n"
 "Або оберіть кінцеву точку дуги в якій ви хочете зробити її дотичною до лінії."
 
-#: constraint.cpp:188
+#: constraint.cpp:210
 msgid ""
 "The point you selected is not an end point of the cubic spline. The spline "
 "and line segment do not share an end point.\n"
@@ -297,7 +309,7 @@ msgstr ""
 "Оберіть кінцеву точку сплайну в якій ви хочете зробити його дотичним до "
 "лінії."
 
-#: constraint.cpp:195
+#: constraint.cpp:217
 msgid ""
 "The tangent cubic spline and line segment must share an endpoint. Constrain "
 "them with Constrain -> On Point before constraining tangent.\n"
@@ -311,7 +323,7 @@ msgstr ""
 "Або оберіть кінцеву точку сплайну в якій ви хочете зробити його дотичним до "
 "лінії."
 
-#: constraint.cpp:239
+#: constraint.cpp:261
 msgid ""
 "The points you selected are not end points of the two curves. The curves do "
 "not share an end point.\n"
@@ -325,7 +337,7 @@ msgstr ""
 "Оберіть кінцеві точки обох дуг, в яких ви бажаєте зробити їх дотичними одна "
 "одній."
 
-#: constraint.cpp:246
+#: constraint.cpp:268
 msgid ""
 "The curves must share an endpoint. Constrain them with Constrain -> On Point "
 "before constraining tangent.\n"
@@ -338,7 +350,7 @@ msgstr ""
 "\n"
 "Або оберіть кінцеві точки обох дуг в яких ви хочете зробити дуги дотичними."
 
-#: constraint.cpp:320
+#: constraint.cpp:342
 msgid ""
 "Bad selection for distance / diameter constraint. This constraint can apply "
 "to:\n"
@@ -363,12 +375,14 @@ msgstr ""
 "    * грані та точки (найменша відстань)\n"
 "    * кола або дуги (діаметр)\n"
 
-#: constraint.cpp:383
+#: constraint.cpp:413
+#, fuzzy
 msgid ""
 "Bad selection for on point / curve / plane constraint. This constraint can "
 "apply to:\n"
 "\n"
 "    * two or more points (points coincident)\n"
+"    * two or more circles and/or arcs (centers coincident)\n"
 "    * a point and a workplane (point in plane)\n"
 "    * a point and a line segment (point on line)\n"
 "    * a point and a circle or arc (point on curve)\n"
@@ -378,12 +392,13 @@ msgstr ""
 "застосувати до:\n"
 "\n"
 "    * двох або більше точок (точки збігаються)\n"
+"    * два або більше кола та/або дуги (збіг центрів)\n"
 "    * точки та площини (точка лежить в площині)\n"
 "    * точки та відрізку прямої (точка лежить на прямій)\n"
 "    * точки та кола чи дуги (точка лежить на дузі)\n"
 "    * точки та від одієї до трьох граней (точка лежить на грані(ях))\n"
 
-#: constraint.cpp:466
+#: constraint.cpp:497
 msgid ""
 "Bad selection for equal length / radius constraint. This constraint can "
 "apply to:\n"
@@ -408,7 +423,7 @@ msgstr ""
 "    * двох або більше кіл чи дуг (рівні радіуси)\n"
 "    * відрізку та дуги (довжина відрізку дорівнює довжині дуги) \n"
 
-#: constraint.cpp:519
+#: constraint.cpp:550
 msgid ""
 "Bad selection for length ratio constraint. This constraint can apply to:\n"
 "\n"
@@ -423,7 +438,7 @@ msgstr ""
 "    * двох дуг\n"
 "    * дуги та відрізка прямої\n"
 
-#: constraint.cpp:554
+#: constraint.cpp:585
 msgid ""
 "Bad selection for length difference constraint. This constraint can apply "
 "to:\n"
@@ -439,7 +454,7 @@ msgstr ""
 "    * двох дуг\n"
 "    * відрізка та дуги\n"
 
-#: constraint.cpp:589
+#: constraint.cpp:620
 msgid ""
 "Bad selection for at midpoint constraint. This constraint can apply to:\n"
 "\n"
@@ -451,7 +466,7 @@ msgstr ""
 "    * відрізка та точки (точка на середині відрізку)\n"
 "    * відрізка та робочої площини (середина відрізку лежить в площині)\n"
 
-#: constraint.cpp:647
+#: constraint.cpp:678
 msgid ""
 "Bad selection for symmetric constraint. This constraint can apply to:\n"
 "\n"
@@ -472,7 +487,7 @@ msgstr ""
 "    * робочої площини та двох точок або відрізка (симетрія відносно робочої "
 "площини)\n"
 
-#: constraint.cpp:662
+#: constraint.cpp:693
 msgid ""
 "A workplane must be active when constraining symmetric without an explicit "
 "symmetry plane."
@@ -480,7 +495,7 @@ msgstr ""
 "Робоча площина має бути активною коли використовується обмеження за "
 "симетрією без явного вибору площини."
 
-#: constraint.cpp:702
+#: constraint.cpp:733
 msgid ""
 "Activate a workplane (with Sketch -> In Workplane) before applying a "
 "horizontal or vertical constraint."
@@ -488,7 +503,7 @@ msgstr ""
 "Активуйте площину (в Креслення -> У Робочій Площині) перед застосуванням "
 "обмеження Горизонтально або Вертикально."
 
-#: constraint.cpp:718
+#: constraint.cpp:749
 msgid ""
 "Bad selection for horizontal / vertical constraint. This constraint can "
 "apply to:\n"
@@ -502,7 +517,7 @@ msgstr ""
 "    * двох або більше точок\n"
 "    * одного або більше відрізків\n"
 
-#: constraint.cpp:736
+#: constraint.cpp:767
 msgid ""
 "Bad selection for same orientation constraint. This constraint can apply "
 "to:\n"
@@ -514,15 +529,15 @@ msgstr ""
 "\n"
 "    * двох перпендикулярів\n"
 
-#: constraint.cpp:787
+#: constraint.cpp:818
 msgid "Must select an angle constraint."
 msgstr "Необхідно обрати кут."
 
-#: constraint.cpp:800
+#: constraint.cpp:832
 msgid "Must select a constraint with associated label."
 msgstr "Необхідно обрати обмежувач з відповідною міткою."
 
-#: constraint.cpp:823
+#: constraint.cpp:855
 msgid ""
 "Bad selection for angle constraint. This constraint can apply to:\n"
 "\n"
@@ -546,11 +561,12 @@ msgstr ""
 "    * чотирма відрізками чи перпендикулярами (рівні кути між А,Б та В,Г)\n"
 "    * трьома відрізками чи перпендикулярами (рівні кути між А,Б та Б,В)\n"
 
-#: constraint.cpp:911
+#: constraint.cpp:955
 msgid "Curve-curve tangency must apply in workplane."
 msgstr "Обмеження дотичності дуг має відбуватися у робочій площині."
 
-#: constraint.cpp:926
+#: constraint.cpp:970
+#, fuzzy
 msgid ""
 "Bad selection for parallel / tangent constraint. This constraint can apply "
 "to:\n"
@@ -559,6 +575,7 @@ msgid ""
 "    * two or more line segments (parallel)\n"
 "    * one or more line segments and one or more normals (parallel)\n"
 "    * two or more normals (parallel)\n"
+"    * a line and a circle (tangent)\n"
 "    * two line segments, arcs, or beziers, that share an endpoint (tangent)\n"
 "    * two line segments, arcs, or beziers, that do not share an endpoint and "
 "the end point(s) of the curve(s) (tangent)\n"
@@ -571,12 +588,13 @@ msgstr ""
 "    * одного або більше відрізка та одного або більше перпендикуляра "
 "(паралельно)\n"
 "    * двох або більше перпендикулярів (паралельно)\n"
+"    * лінію та коло (дотична)\n"
 "    * двох відрізків, дуг, чи кривих Безьє, що мають спільну кінцеву "
 "точку(дотична)\n"
 "    * двох відрізків, дуг, чи кривих Безьє, що не мають спільної кінцевої "
 "точки та кінцевою точкою(точками) дуги(дуг) (дотична)\n"
 
-#: constraint.cpp:953
+#: constraint.cpp:998
 msgid ""
 "Bad selection for perpendicular constraint. This constraint can apply to:\n"
 "\n"
@@ -593,7 +611,7 @@ msgstr ""
 "    * відрізка та перпендикуляра\n"
 "    * двох перпендикулярів\n"
 
-#: constraint.cpp:970
+#: constraint.cpp:1015
 msgid ""
 "Bad selection for lock point where dragged constraint. This constraint can "
 "apply to:\n"
@@ -605,13 +623,42 @@ msgstr ""
 "\n"
 "    * точки\n"
 
-#: constraint.cpp:985 mouse.cpp:1280
+#: constraint.cpp:1030 mouse.cpp:1281
 msgid "NEW COMMENT -- DOUBLE-CLICK TO EDIT"
 msgstr "КОМЕНТАР -- ДВІЧІ КЛІКНІТЬ ДЛЯ РЕДАГУВАННЯ"
 
-#: constraint.cpp:991
+#: constraint.cpp:1036
 msgid "click center of comment text"
 msgstr "клікніть в місце де буде центр коментаря"
+
+#: constraint.cpp:1052
+#, fuzzy
+msgid "click center of relation text"
+msgstr "клікніть у центр тексту співвідношення"
+
+#: constraintedit.cpp:19
+#, fuzzy, c-format
+msgid "New named parameters were created in group %s: %s"
+msgstr "У групі %s створено нові іменовані параметри: %s"
+
+#: constraintedit.cpp:114
+#, fuzzy, c-format
+msgid ""
+"Not a valid relation: '%s'.\n"
+"%s."
+msgstr ""
+"Неправильне співвідношення: '%s'.\n"
+"%s."
+
+#: constraintedit.cpp:118
+#, fuzzy
+msgid "A relation must use at least one named parameter."
+msgstr "Співвідношення має використовувати хоча б один іменований параметр."
+
+#: drawconstraint.cpp:22
+#, fuzzy
+msgid "NEW RELATION -- DOUBLE-CLICK TO EDIT"
+msgstr "НОВЕ СПІВВІДНОШЕННЯ -- ПОДВІЙНИЙ КЛІК ДЛЯ РЕДАГУВАННЯ"
 
 #: export.cpp:22
 msgid ""
@@ -653,43 +700,43 @@ msgstr "Чотирикутна сітка потребує ядра Open CASCADE
 msgid "The 3MF file would be over 4 GB; it was not written."
 msgstr "Файл 3MF був би більшим за 4 ГБ; його не записано."
 
-#: exportvector.cpp:338
+#: exportvector.cpp:339
 msgid "freehand lines were replaced with continuous lines"
 msgstr "довільні лінії було замінено на неперервні відрізки"
 
-#: exportvector.cpp:340
+#: exportvector.cpp:341
 msgid "zigzag lines were replaced with continuous lines"
 msgstr "zigzag лінії було замінено на неперервні відрізки"
 
-#: exportvector.cpp:593
+#: exportvector.cpp:594
 msgid ""
 "Some aspects of the drawing have no DXF equivalent and were not exported:\n"
 msgstr ""
 "Деякі аспекти креслення на мають відповідників у форматі DXF і не будуть "
 "експортовані:\n"
 
-#: exportvector.cpp:841
+#: exportvector.cpp:843
 msgid ""
 "PDF page size exceeds 200 by 200 inches; many viewers may reject this file."
 msgstr ""
 "Розмір аркуша у PDF перевищує 200×200 дюймів; багато переглядачів можуть не "
 "підтримувати цей файл."
 
-#: file.cpp:50 group.cpp:168
+#: file.cpp:51 group.cpp:168
 msgctxt "group-name"
 msgid "sketch-in-plane"
 msgstr "креслення-в-площині"
 
-#: file.cpp:68
+#: file.cpp:69
 msgctxt "group-name"
 msgid "#references"
 msgstr "#базові-площини"
 
-#: file.cpp:693
+#: file.cpp:714
 msgid "The file is empty. It may be corrupt."
 msgstr "Файл порожній. Він може бути пошкодженим."
 
-#: file.cpp:698
+#: file.cpp:719
 msgid ""
 "Unrecognized data in file. This file may be corrupt, or from a newer version "
 "of the program."
@@ -697,18 +744,18 @@ msgstr ""
 "Нерозпізнані дані у файлі. Цей файл може бути пошкодженим або збереженим "
 "новою версією програми."
 
-#: file.cpp:1039
+#: file.cpp:1441
 msgctxt "title"
 msgid "Missing File"
 msgstr "Втрачений Файл"
 
-#: file.cpp:1040
+#: file.cpp:1442
 #, c-format
 msgctxt "dialog"
 msgid "The linked file “%s” is not present."
 msgstr "Приєднаний файл “%s” відсутній."
 
-#: file.cpp:1042
+#: file.cpp:1444
 msgctxt "dialog"
 msgid ""
 "Do you want to locate it manually?\n"
@@ -720,17 +767,17 @@ msgstr ""
 "\n"
 "При відмові, уся геометрія, що залежить від втраченого файлу буде видалена."
 
-#: file.cpp:1045
+#: file.cpp:1447
 msgctxt "button"
 msgid "&Yes"
 msgstr "&Так"
 
-#: file.cpp:1047
+#: file.cpp:1449
 msgctxt "button"
 msgid "&No"
 msgstr "&Ні"
 
-#: file.cpp:1049 solvespace.cpp:686
+#: file.cpp:1451 solvespace.cpp:712
 msgctxt "button"
 msgid "&Cancel"
 msgstr "&Відмінити"
@@ -1286,104 +1333,124 @@ msgstr "Однакова Орієн&тація"
 msgid "Lock Point Where &Dragged"
 msgstr "Фіксувати Точку Після &Переміщення"
 
-#: graphicswin.cpp:191 ui/menulayout.cpp:168 ui/selectionmodel.cpp:54
-#: ui/selectionmodel.cpp:311
+#: graphicswin.cpp:191 ui/menulayout.cpp:168 ui/selectionmodel.cpp:55
+#: ui/selectionmodel.cpp:312
 msgid "Comment"
 msgstr "Коментар"
 
-#: graphicswin.cpp:193
+#: graphicswin.cpp:192
+#, fuzzy
+msgid "Relation"
+msgstr "Співвідношення"
+
+#: graphicswin.cpp:194
 msgid "&Analyze"
 msgstr "&Аналізувати"
 
-#: graphicswin.cpp:194
+#: graphicswin.cpp:195
 msgid "Measure &Volume"
 msgstr "Обрахувати &Об'єм"
 
-#: graphicswin.cpp:195
+#: graphicswin.cpp:196
 msgid "Measure A&rea"
 msgstr "Обрахувати Пл&ощу"
 
-#: graphicswin.cpp:196
+#: graphicswin.cpp:197
 msgid "Measure &Perimeter"
 msgstr "Обрахувати &Периметр"
 
-#: graphicswin.cpp:197
+#: graphicswin.cpp:198
 msgid "Show &Interfering Parts"
 msgstr "Показати &Дотичні Частини"
 
-#: graphicswin.cpp:198
+#: graphicswin.cpp:199
 msgid "Show &Naked Edges"
 msgstr "Показати &Приховані Ребра"
 
-#: graphicswin.cpp:199
+#: graphicswin.cpp:200
 msgid "Show &Center of Mass"
 msgstr "Показати &Центр Масс"
 
-#: graphicswin.cpp:200
+#: graphicswin.cpp:201
 #, fuzzy
 msgid "&Mass Properties"
 msgstr "&Масові властивості"
 
-#: graphicswin.cpp:201
+#: graphicswin.cpp:202
 #, fuzzy
 msgid "&Parts List"
 msgstr "&Список деталей"
 
-#: graphicswin.cpp:202
+#: graphicswin.cpp:203
 #, fuzzy
 msgid "&Design Pose"
 msgstr "&Вихідна поза"
 
-#: graphicswin.cpp:204
+#: graphicswin.cpp:205
 msgid "Show &Underconstrained Points"
 msgstr "Показати &Надмірно Обмежені Точки"
 
-#: graphicswin.cpp:206
+#: graphicswin.cpp:207
 msgid "&Trace Point"
 msgstr "&Трасувати Точку"
 
-#: graphicswin.cpp:207
+#: graphicswin.cpp:208
 msgid "&Stop Tracing..."
 msgstr "&Зупити Трасування..."
 
-#: graphicswin.cpp:208
+#: graphicswin.cpp:209
 msgid "Step &Dimension..."
 msgstr "Прорахувати &Розмір..."
 
-#: graphicswin.cpp:210
+#: graphicswin.cpp:211
 msgid "&Help"
 msgstr "&Довідка"
 
-#: graphicswin.cpp:211
+#: graphicswin.cpp:212
 msgid "&Language"
 msgstr "&Мова"
 
-#: graphicswin.cpp:212
+#: graphicswin.cpp:213
 msgid "&Website / Manual"
 msgstr "&Вебсайт / Посібник"
 
-#: graphicswin.cpp:213
+#: graphicswin.cpp:214
 msgid "&Go to GitHub commit"
 msgstr "&До коміту на GitHub"
 
-#: graphicswin.cpp:215
+#: graphicswin.cpp:216
 msgid "&About"
 msgstr "&Про програму"
 
-#: graphicswin.cpp:419
+#: graphicswin.cpp:369
+#, fuzzy
+msgid "Docked &Left"
+msgstr "Закріпити з&ліва"
+
+#: graphicswin.cpp:371
+#, fuzzy
+msgid "Docked &Right"
+msgstr "Закріпити с&права"
+
+#: graphicswin.cpp:373
+#, fuzzy
+msgid "&Separate Window"
+msgstr "&Окреме вікно"
+
+#: graphicswin.cpp:438
 msgid "(no recent files)"
 msgstr "(нємає нещодавніх файлів)"
 
-#: graphicswin.cpp:427
+#: graphicswin.cpp:446
 #, c-format
 msgid "File '%s' does not exist."
 msgstr "Файл '%s' відсутній."
 
-#: graphicswin.cpp:836
+#: graphicswin.cpp:855
 msgid "No workplane is active, so the grid will not appear."
 msgstr "Відсутня активна площина - сітка не відображатиметься."
 
-#: graphicswin.cpp:851
+#: graphicswin.cpp:870
 msgid ""
 "The perspective factor is set to zero, so the view will always be a parallel "
 "projection.\n"
@@ -1394,16 +1461,16 @@ msgstr ""
 "Встановлено нульовий коефіцієнт перспективи, тому відображення завжди буде "
 "паралельною проєкцією."
 
-#: graphicswin.cpp:941
+#: graphicswin.cpp:960
 msgid ""
 "Select a point; this point will become the center of the view on screen."
 msgstr "Оберіть точку. Ця точка стане центром відображення на екрані."
 
-#: graphicswin.cpp:1246
+#: graphicswin.cpp:1293
 msgid "No additional entities share endpoints with the selected entities."
 msgstr "Жодні сутності не мають спільних кінцевих точок з обраними сутностями."
 
-#: graphicswin.cpp:1264
+#: graphicswin.cpp:1311
 msgid ""
 "To use this command, select a point or other entity from an linked part, or "
 "make a link group the active group."
@@ -1411,7 +1478,7 @@ msgstr ""
 "Для використання цієї команди оберіть точку або іншу сутність з приєднаної "
 "деталі, або зробіть приєднану групу активною."
 
-#: graphicswin.cpp:1287
+#: graphicswin.cpp:1334
 msgid ""
 "No workplane is active. Activate a workplane (with Sketch -> In Workplane) "
 "to define the plane for the snap grid."
@@ -1419,7 +1486,7 @@ msgstr ""
 "Жодної активної площини. Активуйте площину (в Креслення -> У Робочій "
 "Площині) щоб визначити площину для сітки."
 
-#: graphicswin.cpp:1294
+#: graphicswin.cpp:1341
 msgid ""
 "Can't snap these items to grid; select points, text comments, or constraints "
 "with a label. To snap a line, select its endpoints."
@@ -1427,13 +1494,13 @@ msgstr ""
 "Неможливо прикріпити ці штуки до сітки; оберіть точки, текстові коментарі чи "
 "обмеження з назвою. Щоб прикріпити лінію, оберіть її кінцеві точки."
 
-#: graphicswin.cpp:1379
+#: graphicswin.cpp:1426
 msgid "No workplane selected. Activating default workplane for this group."
 msgstr ""
 "Жодної робочої площини не обрано. Активую площину за замовченням для цієї "
 "групи."
 
-#: graphicswin.cpp:1382
+#: graphicswin.cpp:1429
 msgid ""
 "No workplane is selected, and the active group does not have a default "
 "workplane. Try selecting a workplane, or activating a sketch-in-new-"
@@ -1443,7 +1510,7 @@ msgstr ""
 "замовченням. Спробуйте обрати площину, або активувати групу Креслення У "
 "Робочій Площині."
 
-#: graphicswin.cpp:1403
+#: graphicswin.cpp:1450
 msgid ""
 "Bad selection for tangent arc at point. Select a single point, or select "
 "nothing to set up arc parameters."
@@ -1451,47 +1518,47 @@ msgstr ""
 "Поганий вибір для дотичної дуги у точці. Оберіть одну точку, або оберіть "
 "нічого щоб налаштувати дугу."
 
-#: graphicswin.cpp:1414
+#: graphicswin.cpp:1461
 msgid "click point on arc (draws anti-clockwise)"
 msgstr "клікніть для встановлення точки дуги (проти годинникової стрілки)"
 
-#: graphicswin.cpp:1415
+#: graphicswin.cpp:1462
 msgid "click to place datum point"
 msgstr "клікніть для встановлення вихідної точки"
 
-#: graphicswin.cpp:1416
+#: graphicswin.cpp:1463
 msgid "click first point of line segment"
 msgstr "клікніть першу точку прямої лінії"
 
-#: graphicswin.cpp:1418
+#: graphicswin.cpp:1465
 msgid "click first point of construction line segment"
 msgstr "клікніть першу точку конструктивної прямої лінії"
 
-#: graphicswin.cpp:1419
+#: graphicswin.cpp:1466
 msgid "click first point of cubic segment"
 msgstr "клікніть першу точку кривої"
 
-#: graphicswin.cpp:1420
+#: graphicswin.cpp:1467
 msgid "click center of circle"
 msgstr "клікніть в місце де буде центр коментаря"
 
-#: graphicswin.cpp:1421
+#: graphicswin.cpp:1468
 msgid "click origin of workplane"
 msgstr "клікніть в центр відліку площини"
 
-#: graphicswin.cpp:1422
+#: graphicswin.cpp:1469
 msgid "click one corner of rectangle"
 msgstr "клікніть для встановлення першого кута прямокутника"
 
-#: graphicswin.cpp:1423
+#: graphicswin.cpp:1470
 msgid "click top left of text"
 msgstr "клікніть для встановлення верхньої лівої межі тексту"
 
-#: graphicswin.cpp:1429
+#: graphicswin.cpp:1476
 msgid "click top left of image"
 msgstr "клікніть для встановлення верхньої лівої межі зображення"
 
-#: graphicswin.cpp:1455
+#: graphicswin.cpp:1502
 msgid ""
 "No entities are selected. Select entities before trying to toggle their "
 "construction state."
@@ -1792,19 +1859,19 @@ msgstr "за-траєкторією"
 msgid "(unnamed)"
 msgstr "(безіменне)"
 
-#: groupmesh.cpp:715
+#: groupmesh.cpp:721
 msgid "not closed contour, or not all same style!"
 msgstr "не замкнений контур або не все в єдиному стилі!"
 
-#: groupmesh.cpp:728
+#: groupmesh.cpp:734
 msgid "points not all coplanar!"
 msgstr "не всі точки знаходяться в одній площині!"
 
-#: groupmesh.cpp:730
+#: groupmesh.cpp:736
 msgid "contour is self-intersecting!"
 msgstr "контур самоперетинається!"
 
-#: groupmesh.cpp:732
+#: groupmesh.cpp:738
 msgid "zero-length edge!"
 msgstr "ребро нульової довжини!"
 
@@ -2003,83 +2070,83 @@ msgstr "при %s"
 msgid "from %s to %s"
 msgstr "від %s до %s"
 
-#: kernel/occtkernel.cpp:480
+#: kernel/occtkernel.cpp:485
 #, fuzzy
 msgid "the fit's clearance couldn't be added to the profile"
 msgstr "не вдалося додати зазор посадки до профілю"
 
-#: kernel/occtkernel.cpp:770
+#: kernel/occtkernel.cpp:776
 #, fuzzy, c-format
 msgid "%d of the %d edges were not found on the solid"
 msgstr "%d з %d ребер не знайдено на тілі"
 
-#: kernel/occtkernel.cpp:983 kernel/occtkernel.cpp:1025
+#: kernel/occtkernel.cpp:989 kernel/occtkernel.cpp:1031
 #, fuzzy, c-format
 msgid "%d of the %d faces were not found on the solid"
 msgstr "%d з %d граней не знайдено на тілі"
 
-#: kernel/occtkernel.cpp:1006
+#: kernel/occtkernel.cpp:1012
 #, fuzzy
 msgid "the draft failed on a face it cannot taper"
 msgstr "ухил не вдався на грані, яку не можна нахилити"
 
-#: kernel/occtkernel.cpp:1014
+#: kernel/occtkernel.cpp:1020
 #, fuzzy
 msgid "none of the faces were found on the solid"
 msgstr "жодної з граней не знайдено на тілі"
 
-#: kernel/occtkernel.cpp:1021
+#: kernel/occtkernel.cpp:1027
 #, fuzzy
 msgid "the draft failed; the angle may be too big for the solid"
 msgstr "ухил не вдався; можливо, кут завеликий для тіла"
 
-#: kernel/occtkernel.cpp:1145
+#: kernel/occtkernel.cpp:1151
 #, fuzzy
 msgid "the split's plane is gone"
 msgstr "площини розділення більше немає"
 
-#: kernel/occtkernel.cpp:1161
+#: kernel/occtkernel.cpp:1167
 #, fuzzy
 msgid "the solid couldn't be split"
 msgstr "не вдалося розділити тіло"
 
-#: kernel/occtkernel.cpp:1168
+#: kernel/occtkernel.cpp:1174
 #, fuzzy
 msgid "the cut is too small for a dowel this size"
 msgstr "зріз замалий для штифта такого розміру"
 
-#: kernel/occtkernel.cpp:1180
+#: kernel/occtkernel.cpp:1186
 #, fuzzy
 msgid "the dowel pockets couldn't be cut"
 msgstr "не вдалося вирізати гнізда для штифтів"
 
-#: kernel/occtkernel.cpp:1224
+#: kernel/occtkernel.cpp:1230
 #, fuzzy
 msgid "the thread could not be made"
 msgstr "не вдалося побудувати різьбу"
 
-#: kernel/occtkernel.cpp:1231
+#: kernel/occtkernel.cpp:1237
 #, fuzzy
 msgid "the holes could not be made"
 msgstr "не вдалося побудувати отвори"
 
-#: kernel/occtkernel.cpp:1247 kernel/occtkernel.cpp:1385
-#: kernel/occtkernel.cpp:1486
+#: kernel/occtkernel.cpp:1253 kernel/occtkernel.cpp:1391
+#: kernel/occtkernel.cpp:1492
 #, fuzzy
 msgid "the holes could not be cut"
 msgstr "не вдалося вирізати отвори"
 
-#: kernel/occtkernel.cpp:1252
+#: kernel/occtkernel.cpp:1258
 #, fuzzy
 msgid "the holes miss the solid"
 msgstr "отвори не зачіпають тіло"
 
-#: kernel/occtkernel.cpp:1359 kernel/occtkernel.cpp:1387
+#: kernel/occtkernel.cpp:1365 kernel/occtkernel.cpp:1393
 #, fuzzy
 msgid "the loft failed"
 msgstr "лофт не вдався"
 
-#: kernel/occtkernel.cpp:1370
+#: kernel/occtkernel.cpp:1376
 #, fuzzy
 msgid ""
 "holes are lofted only when every profile has as many; these are left out"
@@ -2087,32 +2154,32 @@ msgstr ""
 "отвори потрапляють у лофт, лише якщо в кожного профілю їх порівну; ці "
 "пропущено"
 
-#: kernel/occtkernel.cpp:1378
+#: kernel/occtkernel.cpp:1384
 #, fuzzy
 msgid "the holes could not be lofted"
 msgstr "не вдалося побудувати лофт отворів"
 
-#: kernel/occtkernel.cpp:1396
+#: kernel/occtkernel.cpp:1402
 #, fuzzy
 msgid "the sweep has no profile or no path"
 msgstr "у протягування немає профілю або траєкторії"
 
-#: kernel/occtkernel.cpp:1423
+#: kernel/occtkernel.cpp:1429
 #, fuzzy
 msgid "the path's corners are too tight for that radius; they stay sharp"
 msgstr "кути траєкторії загострі для цього радіуса; вони лишаються гострими"
 
-#: kernel/occtkernel.cpp:1454
+#: kernel/occtkernel.cpp:1460
 #, fuzzy
 msgid "the sweep's path is not connected"
 msgstr "траєкторія протягування не зв'язна"
 
-#: kernel/occtkernel.cpp:1471 kernel/occtkernel.cpp:1488
+#: kernel/occtkernel.cpp:1477 kernel/occtkernel.cpp:1494
 #, fuzzy
 msgid "the sweep failed"
 msgstr "протягування не вдалося"
 
-#: kernel/occtkernel.cpp:1474
+#: kernel/occtkernel.cpp:1480
 #, fuzzy
 msgid "the holes could not be swept"
 msgstr "не вдалося протягнути отвори"
@@ -2173,7 +2240,7 @@ msgstr ""
 msgid "Can't split; no intersection found."
 msgstr "Неможливо розділити; відсутній перетин."
 
-#: mouse.cpp:543 mouse.cpp:1028 mouse.cpp:1106
+#: mouse.cpp:543 mouse.cpp:1029 mouse.cpp:1107
 msgid "click next point of line, or press Esc"
 msgstr "клікніть наступну точку лінії або натисніть Esc"
 
@@ -2201,76 +2268,76 @@ msgstr "Параметри Стилю"
 msgid "Select Edge Chain"
 msgstr "Виділити Ланцюг Ребер"
 
-#: mouse.cpp:707
+#: mouse.cpp:708
 msgid "Toggle Reference Dimension"
 msgstr "Перемкнути Відносність Розміру"
 
-#: mouse.cpp:713
+#: mouse.cpp:714
 msgid "Other Supplementary Angle"
 msgstr "Інший Суміжний Кут"
 
-#: mouse.cpp:718 ui/menulayout.cpp:79
+#: mouse.cpp:719 ui/menulayout.cpp:79
 msgid "Snap to Grid"
 msgstr "Прикріпити до Сітки"
 
-#: mouse.cpp:727
+#: mouse.cpp:728
 msgid "Remove Spline Point"
 msgstr "Видалити Точку Сплайну"
 
-#: mouse.cpp:762
+#: mouse.cpp:763
 msgid "Add Spline Point"
 msgstr "Додати Точку Сплайну"
 
-#: mouse.cpp:766
+#: mouse.cpp:767
 msgid "Cannot add spline point: maximum number of points reached."
 msgstr ""
 "Неможливо додати точку сплайна: перевищено максимальну кількість точок."
 
-#: mouse.cpp:791 ui/menulayout.cpp:148
+#: mouse.cpp:792 ui/menulayout.cpp:148
 msgid "Toggle Construction"
 msgstr "Пермкнути Конструктивність"
 
-#: mouse.cpp:807
+#: mouse.cpp:808
 msgid "Delete Point-Coincident Constraint"
 msgstr "Роз'єднати З'єднання Точок"
 
-#: mouse.cpp:825 ui/menulayout.cpp:72
+#: mouse.cpp:826 ui/menulayout.cpp:72
 msgid "Cut"
 msgstr "Вирізати"
 
-#: mouse.cpp:827 ui/menulayout.cpp:72
+#: mouse.cpp:828 ui/menulayout.cpp:72
 msgid "Copy"
 msgstr "Копіювати"
 
-#: mouse.cpp:831 ui/menulayout.cpp:77
+#: mouse.cpp:832 ui/menulayout.cpp:77
 msgid "Select All"
 msgstr "Виділити Усе"
 
-#: mouse.cpp:836 ui/menulayout.cpp:73
+#: mouse.cpp:837 ui/menulayout.cpp:73
 msgid "Paste"
 msgstr "Вставити"
 
-#: mouse.cpp:838 ui/menulayout.cpp:74
+#: mouse.cpp:839 ui/menulayout.cpp:74
 msgid "Paste Transformed..."
 msgstr "Вставити Трансформованим..."
 
-#: mouse.cpp:843 ui/menulayout.cpp:75 ui/outliner.cpp:140
+#: mouse.cpp:844 ui/menulayout.cpp:75 ui/outliner.cpp:140
 msgid "Delete"
 msgstr "Видалити"
 
-#: mouse.cpp:846 ui/menulayout.cpp:77
+#: mouse.cpp:847 ui/menulayout.cpp:77
 msgid "Unselect All"
 msgstr "Зняти Виділення з Усього"
 
-#: mouse.cpp:853
+#: mouse.cpp:854
 msgid "Unselect Hovered"
 msgstr "Зняти Виділення з Наведеного"
 
-#: mouse.cpp:862 ui/menulayout.cpp:86
+#: mouse.cpp:863 ui/menulayout.cpp:86
 msgid "Zoom to Fit"
 msgstr "Умістити на Екрані"
 
-#: mouse.cpp:1113
+#: mouse.cpp:1114
 msgid ""
 "Can't draw rectangle in 3d; first, activate a workplane with Sketch -> In "
 "Workplane."
@@ -2278,15 +2345,15 @@ msgstr ""
 "Неможливо накреслити прямокутник у 3d; спочатку активуйте робочу площину в "
 "Креслення -> У Робочій Площині."
 
-#: mouse.cpp:1147
+#: mouse.cpp:1148
 msgid "click to place other corner of rectangle"
 msgstr "клікніть для встановлення іншого кута прямокутника"
 
-#: mouse.cpp:1168
+#: mouse.cpp:1169
 msgid "click to set radius"
 msgstr "клікніть для визначення радіусу"
 
-#: mouse.cpp:1173
+#: mouse.cpp:1174
 msgid ""
 "Can't draw arc in 3d; first, activate a workplane with Sketch -> In "
 "Workplane."
@@ -2294,22 +2361,22 @@ msgstr ""
 "Неможливо накреслити дугу у 3d; спочатку активуйте робочу площину в "
 "Креслення -> У Робочій Площині."
 
-#: mouse.cpp:1192
+#: mouse.cpp:1193
 msgid "click to place point"
 msgstr "клікніть для встановлення точки"
 
-#: mouse.cpp:1208
+#: mouse.cpp:1209
 msgid "click next point of cubic, or press Esc"
 msgstr "клікніть наступну точку кривої або натисніть Esc"
 
-#: mouse.cpp:1213
+#: mouse.cpp:1214
 msgid ""
 "Sketching in a workplane already; sketch in 3d before creating new workplane."
 msgstr ""
 "Вже обрано креслення у робочій площині; поверніться у креслення будь-ду в 3D "
 "для створення нової робочої площини."
 
-#: mouse.cpp:1229
+#: mouse.cpp:1230
 msgid ""
 "Can't draw text in 3d; first, activate a workplane with Sketch -> In "
 "Workplane."
@@ -2317,11 +2384,11 @@ msgstr ""
 "Неможливо накреслити текст у 3д; спочатку активуйте робочу площину в "
 "Креслення -> У Робочій Площині."
 
-#: mouse.cpp:1246
+#: mouse.cpp:1247
 msgid "click to place bottom right of text"
 msgstr "клікніть для встановлення нижньої правої межі тексту"
 
-#: mouse.cpp:1252
+#: mouse.cpp:1253
 msgid ""
 "Can't draw image in 3d; first, activate a workplane with Sketch -> In "
 "Workplane."
@@ -2329,7 +2396,7 @@ msgstr ""
 "Неможливо накреслити зображення у 3д; спочатку активуйте робочу площину в "
 "Креслення -> У Робочій Площині."
 
-#: platform/gui.cpp:85 platform/gui.cpp:90 solvespace.cpp:617
+#: platform/gui.cpp:85 platform/gui.cpp:90 solvespace.cpp:643
 msgctxt "file-type"
 msgid "SolveSpace models"
 msgstr "SolveSpace модел"
@@ -2392,7 +2459,7 @@ msgid "Quad mesh for Blender, with creases (USD)"
 msgstr "Чотирикутна сітка для Blender, з ребрами згину (USD)"
 
 #: platform/gui.cpp:110 platform/gui.cpp:117 platform/gui.cpp:124
-#: solvespace.cpp:852
+#: solvespace.cpp:878
 msgctxt "file-type"
 msgid "STEP file"
 msgstr "STEP файл"
@@ -2437,12 +2504,12 @@ msgctxt "file-type"
 msgid "Comma-separated values"
 msgstr "Comma-separated values"
 
-#: platform/guisdl.cpp:615
+#: platform/guisdl.cpp:616
 #, fuzzy
 msgid "Save as"
 msgstr "Зберегти як"
 
-#: preferences.cpp:77 styleedit.cpp:90 textscreens.cpp:776
+#: preferences.cpp:77 styleedit.cpp:90 textscreens.cpp:1054
 msgid "Bad format: specify color as r, g, b"
 msgstr "Некоректний формат: визначте колір як R, G, B"
 
@@ -2484,73 +2551,73 @@ msgstr ""
 "Значення перспективи не матиме ефекту допоки не ввімкнено Вигляд -> "
 "Використовувати Перспективну Проєкцію."
 
-#: solvespace.cpp:185
+#: solvespace.cpp:197
 msgctxt "title"
 msgid "Autosave Available"
 msgstr "Наявні автозбереження"
 
-#: solvespace.cpp:186
+#: solvespace.cpp:198
 msgctxt "dialog"
 msgid "An autosave file is available for this sketch."
 msgstr "Наявні автозбереження для цього креслення."
 
-#: solvespace.cpp:187
+#: solvespace.cpp:199
 msgctxt "dialog"
 msgid "Do you want to load the autosave file instead?"
 msgstr "Завантажити файл автозбереження?"
 
-#: solvespace.cpp:188
+#: solvespace.cpp:200
 msgctxt "button"
 msgid "&Load autosave"
 msgstr "&Завантажити автозбереження"
 
-#: solvespace.cpp:190
+#: solvespace.cpp:202
 msgctxt "button"
 msgid "Do&n't Load"
 msgstr "&Не Завантажувати"
 
-#: solvespace.cpp:674
+#: solvespace.cpp:700
 msgctxt "title"
 msgid "Modified File"
 msgstr "Файл Змінено"
 
-#: solvespace.cpp:676
+#: solvespace.cpp:702
 #, c-format
 msgctxt "dialog"
 msgid "Do you want to save the changes you made to the sketch “%s”?"
 msgstr "Чи хочете ви зберегти зміни зроблені вами у ескізі “%s”?"
 
-#: solvespace.cpp:679
+#: solvespace.cpp:705
 msgctxt "dialog"
 msgid "Do you want to save the changes you made to the new sketch?"
 msgstr "Чи хочете ви зберегти зміни зроблені вами у новому ескізі?"
 
-#: solvespace.cpp:682
+#: solvespace.cpp:708
 msgctxt "dialog"
 msgid "Your changes will be lost if you don't save them."
 msgstr "Ваші зміни буде втрачено якщо ви не збережете їх."
 
-#: solvespace.cpp:683
+#: solvespace.cpp:709
 msgctxt "button"
 msgid "&Save"
 msgstr "&Зберегти"
 
-#: solvespace.cpp:685
+#: solvespace.cpp:711
 msgctxt "button"
 msgid "Do&n't Save"
 msgstr "&Не Зберігати"
 
-#: solvespace.cpp:706
+#: solvespace.cpp:732
 msgctxt "title"
 msgid "(new sketch)"
 msgstr "(нове креслення)"
 
-#: solvespace.cpp:717
+#: solvespace.cpp:743
 msgctxt "title"
 msgid "Property Browser"
 msgstr "Браузер Властивостей"
 
-#: solvespace.cpp:780
+#: solvespace.cpp:806
 msgid ""
 "Constraints are currently shown, and will be exported in the toolpath. This "
 "is probably not what you want; hide them by clicking the link at the top of "
@@ -2560,36 +2627,36 @@ msgstr ""
 "Скоріш за все, це не те, чого ви домагаєтеся; cховайте їх клікнувши на "
 "посилання над текстовим вікном."
 
-#: solvespace.cpp:836
+#: solvespace.cpp:862
 #, fuzzy
 msgctxt "file-type"
 msgid "STL mesh, one per part"
 msgstr "Сітка STL, по файлу на деталь"
 
-#: solvespace.cpp:837
+#: solvespace.cpp:863
 #, fuzzy
 msgctxt "file-type"
 msgid "3MF, an object per part"
 msgstr "3MF, об'єкт на деталь"
 
-#: solvespace.cpp:838
+#: solvespace.cpp:864
 #, fuzzy
 msgctxt "file-type"
 msgid "STEP file, one per part"
 msgstr "Файл STEP, по файлу на деталь"
 
-#: solvespace.cpp:846
+#: solvespace.cpp:872
 #, fuzzy, c-format
 msgid "Exported %d parts:%s"
 msgstr "Експортовано деталей: %d:%s"
 
-#: solvespace.cpp:858
+#: solvespace.cpp:884
 #, fuzzy
 msgid ""
 "The assembly needs the Open CASCADE kernel and a solid to export as STEP."
 msgstr "Для експорту збірки в STEP потрібні ядро Open CASCADE і тверде тіло."
 
-#: solvespace.cpp:909
+#: solvespace.cpp:935
 #, c-format
 msgid ""
 "Can't identify file type from file extension of filename '%s'; try .dxf "
@@ -2597,19 +2664,24 @@ msgid ""
 msgstr ""
 "Неможливо визначити тип файлу з розширення '%s'; спробуйте .dxf чи .dwg."
 
-#: solvespace.cpp:961
+#: solvespace.cpp:967
+#, fuzzy
+msgid "Can't step a dimension that is set by an expression."
+msgstr "Не можна покроково змінювати розмір, заданий виразом."
+
+#: solvespace.cpp:990
 msgid "Constraint must have a label, and must not be a reference dimension."
 msgstr "Обмежувач має містити мітку і бути не відносним розміром."
 
-#: solvespace.cpp:965
+#: solvespace.cpp:994
 msgid "Bad selection for step dimension; select a constraint."
 msgstr "Поганий вибір для крокової зміни розміру; оберіть обмежувач."
 
-#: solvespace.cpp:989
+#: solvespace.cpp:1018
 msgid "The assembly does not interfere, good."
 msgstr "Збірка не перетинається, очман."
 
-#: solvespace.cpp:1021
+#: solvespace.cpp:1050
 #, c-format
 msgid ""
 "The volume of the solid model is:\n"
@@ -2620,7 +2692,7 @@ msgstr ""
 "\n"
 "    %s"
 
-#: solvespace.cpp:1031
+#: solvespace.cpp:1060
 #, c-format
 msgid ""
 "\n"
@@ -2633,7 +2705,7 @@ msgstr ""
 "\n"
 "    %s"
 
-#: solvespace.cpp:1036 solvespace.cpp:1381
+#: solvespace.cpp:1065 solvespace.cpp:1411
 msgid ""
 "\n"
 "\n"
@@ -2645,7 +2717,7 @@ msgstr ""
 "Скруглені поверхні були апроксимовані до трикутників.\n"
 "Це створює похибку, зазвичай біля 1%."
 
-#: solvespace.cpp:1051
+#: solvespace.cpp:1080
 #, c-format
 msgid ""
 "The surface area of the selected faces is:\n"
@@ -2662,7 +2734,7 @@ msgstr ""
 "Криві були апроксимовані як дрібні відрізки.\n"
 "Це створює похибку, зазвичай біля 1%%."
 
-#: solvespace.cpp:1060
+#: solvespace.cpp:1089
 msgid ""
 "This group does not contain a correctly-formed 2d closed area. It is open, "
 "not coplanar, or self-intersecting."
@@ -2670,7 +2742,7 @@ msgstr ""
 "Ця група не місить коректно сформованого замкненої 2D площини. Вона "
 "відкрита, не компланарна, або ж самоперетинається."
 
-#: solvespace.cpp:1072
+#: solvespace.cpp:1101
 #, c-format
 msgid ""
 "The area of the region sketched in this group is:\n"
@@ -2687,7 +2759,7 @@ msgstr ""
 "Криві наближено до ламаних ліній.\n"
 "Це вносить похибку, зазвичай близько 1%%."
 
-#: solvespace.cpp:1092
+#: solvespace.cpp:1121
 #, c-format
 msgid ""
 "The total length of the selected entities is:\n"
@@ -2704,36 +2776,36 @@ msgstr ""
 "Криві наближено до ламаних ліній.\n"
 "Це вносить похибку, зазвичай близько 1%%."
 
-#: solvespace.cpp:1098
+#: solvespace.cpp:1127
 msgid "Bad selection for perimeter; select line segments, arcs, and curves."
 msgstr "Поганий вибір для периметру; оберіть відрізки, дуги та криві."
 
-#: solvespace.cpp:1114
+#: solvespace.cpp:1143
 msgid "Bad selection for trace; select a single point."
 msgstr "Поганий вибір для вістежування шляху; оберіть одну точку."
 
-#: solvespace.cpp:1141
+#: solvespace.cpp:1170
 #, c-format
 msgid "Couldn't write to '%s'"
 msgstr "Неможливо записати у '%s'"
 
-#: solvespace.cpp:1171
+#: solvespace.cpp:1200
 msgid "The mesh is self-intersecting (NOT okay, invalid)."
 msgstr "Меш самоперетинається (НЕ добре, недійсний)."
 
-#: solvespace.cpp:1172
+#: solvespace.cpp:1201
 msgid "The mesh is not self-intersecting (okay, valid)."
 msgstr "Меш самоперетинається (добре, дійсний)."
 
-#: solvespace.cpp:1174
+#: solvespace.cpp:1203
 msgid "The mesh has naked edges (NOT okay, invalid)."
 msgstr "Меш містить оголені ребра (НЕ добре, недійсний)."
 
-#: solvespace.cpp:1175
+#: solvespace.cpp:1204
 msgid "The mesh is watertight (okay, valid)."
 msgstr "Меш водонепроникний (добре, дійсний)."
 
-#: solvespace.cpp:1178
+#: solvespace.cpp:1207
 #, c-format
 msgid ""
 "\n"
@@ -2744,7 +2816,7 @@ msgstr ""
 "\n"
 "Модель складається з %d трикутників, що розташовані на %d поверхнях."
 
-#: solvespace.cpp:1182
+#: solvespace.cpp:1211
 #, c-format
 msgid ""
 "%s\n"
@@ -2759,7 +2831,7 @@ msgstr ""
 "\n"
 "Відсутні проблемні ребра, добре.%s"
 
-#: solvespace.cpp:1185
+#: solvespace.cpp:1214
 #, c-format
 msgid ""
 "%s\n"
@@ -2774,7 +2846,7 @@ msgstr ""
 "\n"
 "%d проблемних ребер, погано.%s"
 
-#: solvespace.cpp:1198
+#: solvespace.cpp:1227
 #, c-format
 msgid ""
 "This is SolveSpace version %s.\n"
@@ -2803,12 +2875,12 @@ msgstr ""
 "\n"
 "© 2008-%d Jonathan Westhues та інші автори.\n"
 
-#: solvespace.cpp:1367
+#: solvespace.cpp:1397
 #, fuzzy
 msgid "There is no solid in the active group."
 msgstr "В активній групі немає тіла."
 
-#: solvespace.cpp:1375
+#: solvespace.cpp:1405
 #, fuzzy, c-format
 msgid ""
 "Volume:  %s\n"
@@ -2821,22 +2893,22 @@ msgstr ""
 "Маса:  %s (%s)\n"
 "Центр мас:  (%s, %s, %s)"
 
-#: solvespace.cpp:1420
+#: solvespace.cpp:1450
 #, fuzzy
 msgid "A part's name can't be empty."
 msgstr "Ім'я деталі не може бути порожнім."
 
-#: solvespace.cpp:1506
+#: solvespace.cpp:1536
 #, fuzzy
 msgid "No part has a solid yet."
 msgstr "Жодна деталь ще не має тіла."
 
-#: solvespace.cpp:1510
+#: solvespace.cpp:1540
 #, fuzzy, c-format
 msgid "%s%s:  %s, %s, %.2f g;  %s x %s x %s\n"
 msgstr "%s%s:  %s, %s, %.2f г;  %s x %s x %s\n"
 
-#: solvespace.cpp:1517
+#: solvespace.cpp:1547
 #, fuzzy, c-format
 msgid ""
 "\n"
@@ -2845,7 +2917,7 @@ msgstr ""
 "\n"
 "Деталей: %d, усього %.2f г."
 
-#: solvespace.cpp:1619
+#: solvespace.cpp:1649
 #, fuzzy
 msgid ""
 "Parts export as STL, 3MF or STEP; choose a .stl, .3mf or .step file name."
@@ -2853,7 +2925,7 @@ msgstr ""
 "Деталі експортуються як STL, 3MF або STEP; оберіть ім'я файлу .stl, .3mf "
 "або .step."
 
-#: solvespace.cpp:1654
+#: solvespace.cpp:1684
 #, fuzzy, c-format
 msgid "STEP needs the Open CASCADE kernel; part '%s' was not written."
 msgstr "STEP потребує ядра Open CASCADE; деталь '%s' не записано."
@@ -2892,7 +2964,33 @@ msgstr ""
 msgid "Style name cannot be empty"
 msgstr "Стиль не може містити порожнє ім'я"
 
-#: textscreens.cpp:805
+#: textscreens.cpp:404
+#, fuzzy
+msgid ""
+"This parameter is set by an expression, so it stays locked. Give it a number "
+"instead to unlock it."
+msgstr ""
+"Цей параметр задано виразом, тому він залишається заблокованим. Щоб "
+"розблокувати його, задайте замість виразу число."
+
+#: textscreens.cpp:1067
+#, fuzzy
+msgid ""
+"A parameter name must start with a letter, and contain only letters and "
+"digits."
+msgstr "Ім'я параметра має починатися з літери й містити лише літери та цифри."
+
+#: textscreens.cpp:1070
+#, fuzzy, c-format
+msgid "'%s' is the name of a function or constant."
+msgstr "'%s' — це ім'я функції або константи."
+
+#: textscreens.cpp:1072
+#, fuzzy, c-format
+msgid "This group already has a parameter named '%s'."
+msgstr "У цій групі вже є параметр з ім'ям '%s'."
+
+#: textscreens.cpp:1165
 msgid "Radius cannot be zero or negative."
 msgstr "Радіус не може бути нульовим чи від'ємним."
 
@@ -2988,66 +3086,71 @@ msgstr "Інший суміжний кут"
 msgid "Toggle reference dimension"
 msgstr "Перемкнути відносність розміру"
 
-#: toolbar.cpp:70
+#: toolbar.cpp:68
+#, fuzzy
+msgid "Constrain variables with equation"
+msgstr "Обмежити змінні рівнянням"
+
+#: toolbar.cpp:72
 msgid "New group extruding active sketch"
 msgstr "Нова група екструдування активного ескізу"
 
-#: toolbar.cpp:72
+#: toolbar.cpp:74
 msgid "New group rotating active sketch"
 msgstr "Нова група обертання актиного ескізу"
 
-#: toolbar.cpp:74
+#: toolbar.cpp:76
 msgid "New group helix from active sketch"
 msgstr "Нова група спіралі з активного ескізу"
 
-#: toolbar.cpp:76
+#: toolbar.cpp:78
 msgid "New group revolve active sketch"
 msgstr "Нова група обертання активного ескізу"
 
-#: toolbar.cpp:78
+#: toolbar.cpp:80
 msgid "New group step and repeat rotating"
 msgstr "Нова група крокування і повторення обертання"
 
-#: toolbar.cpp:80
+#: toolbar.cpp:82
 msgid "New group step and repeat translating"
 msgstr "Нова група крокування і повторення зміщення"
 
-#: toolbar.cpp:82
+#: toolbar.cpp:84
 msgid "New group in new workplane (thru given entities)"
 msgstr "Нова група в новій площині (через обрані об'екти)"
 
-#: toolbar.cpp:84
+#: toolbar.cpp:86
 msgid "New group in 3d"
 msgstr "Нова група в 3D"
 
-#: toolbar.cpp:86
+#: toolbar.cpp:88
 msgid "New group linking / assembling file"
 msgstr "Нова група приєднання / монтування файлу"
 
-#: toolbar.cpp:90
+#: toolbar.cpp:92
 msgid "Nearest isometric view"
 msgstr "Найближчий ізометричний вигляд"
 
-#: toolbar.cpp:92
+#: toolbar.cpp:94
 msgid "Align view to active workplane"
 msgstr "Вирівняти вигляд до активної робочої площини"
 
 #: ui/drawtool.cpp:27 ui/properties.cpp:706 ui/properties.cpp:708
-#: ui/properties.cpp:709 ui/selectionmodel.cpp:448 ui/selectionmodel.cpp:458
+#: ui/properties.cpp:709 ui/selectionmodel.cpp:449 ui/selectionmodel.cpp:459
 #: ui/stylespanel.cpp:116
 #, fuzzy
 msgid "angle"
 msgstr "кут"
 
 #: ui/drawtool.cpp:27 ui/drawtool.cpp:28 ui/properties.cpp:176
-#: ui/selectionmodel.cpp:159 ui/selectionmodel.cpp:381
+#: ui/selectionmodel.cpp:160 ui/selectionmodel.cpp:382
 #, fuzzy
 msgid "length"
 msgstr "довжина"
 
 #: ui/drawtool.cpp:30 ui/properties.cpp:174 ui/properties.cpp:382
-#: ui/selectionmodel.cpp:186 ui/selectionmodel.cpp:195
-#: ui/selectionmodel.cpp:401
+#: ui/selectionmodel.cpp:187 ui/selectionmodel.cpp:196
+#: ui/selectionmodel.cpp:402
 #, fuzzy
 msgid "diameter"
 msgstr "діаметр"
@@ -3063,7 +3166,7 @@ msgid "width"
 msgstr "ширина"
 
 #: ui/drawtool.cpp:82 ui/menulayout.cpp:145 ui/ngui.cpp:153
-#: ui/selectionmodel.cpp:193
+#: ui/selectionmodel.cpp:194
 #, fuzzy
 msgid "Circle"
 msgstr "Коло"
@@ -3572,12 +3675,12 @@ msgstr "На робочій площині"
 msgid "Anywhere in 3D"
 msgstr "Будь-де в 3D"
 
-#: ui/menulayout.cpp:142 ui/ngui.cpp:155 ui/selectionmodel.cpp:130
+#: ui/menulayout.cpp:142 ui/ngui.cpp:155 ui/selectionmodel.cpp:131
 #, fuzzy
 msgid "Point"
 msgstr "Точка"
 
-#: ui/menulayout.cpp:142 ui/ngui.cpp:156 ui/selectionmodel.cpp:147
+#: ui/menulayout.cpp:142 ui/ngui.cpp:156 ui/selectionmodel.cpp:148
 #, fuzzy
 msgid "Workplane"
 msgstr "Робоча площина"
@@ -3692,7 +3795,7 @@ msgstr "Симетрія"
 msgid "Parallel / Tangent"
 msgstr "Паралельність / дотичність"
 
-#: ui/menulayout.cpp:165 ui/selectionmodel.cpp:49
+#: ui/menulayout.cpp:165 ui/selectionmodel.cpp:50
 #, fuzzy
 msgid "Perpendicular"
 msgstr "Перпендикулярність"
@@ -4281,58 +4384,68 @@ msgstr "забагато невідомих в одній групі"
 msgid "Split the sketch into more groups."
 msgstr "Розбийте креслення на кілька груп."
 
-#: ui/problemsmodel.cpp:61
+#: ui/problemsmodel.cpp:41
+#, fuzzy
+msgid "unknown names"
+msgstr "невідомі імена"
+
+#: ui/problemsmodel.cpp:42
+#, fuzzy
+msgid "These use names that aren't defined."
+msgstr "Тут використано невизначені імена."
+
+#: ui/problemsmodel.cpp:66
 #, fuzzy
 msgid "not closed contour, or not all same style"
 msgstr "контур не замкнений або не всі елементи одного стилю"
 
-#: ui/problemsmodel.cpp:62
+#: ui/problemsmodel.cpp:67
 #, fuzzy
 msgid "points not all coplanar"
 msgstr "точки не лежать в одній площині"
 
-#: ui/problemsmodel.cpp:63
+#: ui/problemsmodel.cpp:68
 #, fuzzy
 msgid "contour is self-intersecting"
 msgstr "контур перетинає сам себе"
 
-#: ui/problemsmodel.cpp:64
+#: ui/problemsmodel.cpp:69
 #, fuzzy
 msgid "zero-length edge"
 msgstr "ребро нульової довжини"
 
-#: ui/problemsmodel.cpp:67
+#: ui/problemsmodel.cpp:72
 #, fuzzy
 msgid "The sketch shows where."
 msgstr "Креслення показує, де."
 
-#: ui/problemsmodel.cpp:68
+#: ui/problemsmodel.cpp:73
 #, fuzzy, c-format
 msgid "In %s."
 msgstr "У %s."
 
-#: ui/problemsmodel.cpp:83
+#: ui/problemsmodel.cpp:88
 #, fuzzy
 msgid "the Boolean operation failed"
 msgstr "булева операція не виконана"
 
-#: ui/problemsmodel.cpp:84
+#: ui/problemsmodel.cpp:89
 #, fuzzy
 msgid "Forcing NURBS surfaces to a triangle mesh may fix it."
 msgstr ""
 "Можливо, допоможе примусове перетворення NURBS-поверхонь у трикутну сітку."
 
-#: ui/problemsmodel.cpp:101
+#: ui/problemsmodel.cpp:106
 #, fuzzy, c-format
 msgid "%d edge has no lines to constrain"
 msgstr "У %d ребра немає ліній для обмежень"
 
-#: ui/problemsmodel.cpp:102
+#: ui/problemsmodel.cpp:107
 #, fuzzy, c-format
 msgid "%d edges have no lines to constrain"
 msgstr "У %d ребер немає ліній для обмежень"
 
-#: ui/problemsmodel.cpp:104
+#: ui/problemsmodel.cpp:109
 #, fuzzy
 msgid ""
 "It is curved, or a face beside it is: what it makes has no closed form, so "
@@ -4341,17 +4454,17 @@ msgstr ""
 "Воно криве або сусідня грань крива: результат не має замкненої форми, до "
 "нього можна прив'язатися, але не можна накласти обмеження."
 
-#: ui/problemsmodel.cpp:115
+#: ui/problemsmodel.cpp:120
 #, fuzzy, c-format
 msgid "%d edge is held by where it is"
 msgstr "%d ребро утримується за своїм положенням"
 
-#: ui/problemsmodel.cpp:116
+#: ui/problemsmodel.cpp:121
 #, fuzzy, c-format
 msgid "%d edges are held by where they are"
 msgstr "%d ребер утримуються за своїм положенням"
 
-#: ui/problemsmodel.cpp:117
+#: ui/problemsmodel.cpp:122
 #, fuzzy
 msgid ""
 "No sketch or feature line describes it, so it is found again by its place: "
@@ -4387,7 +4500,7 @@ msgstr "посадка"
 msgid "fit table"
 msgstr "таблиця посадок"
 
-#: ui/properties.cpp:103 ui/selectionmodel.cpp:254 ui/selectionmodel.cpp:258
+#: ui/properties.cpp:103 ui/selectionmodel.cpp:255 ui/selectionmodel.cpp:259
 #, fuzzy
 msgid "style"
 msgstr "стиль"
@@ -4542,8 +4655,8 @@ msgstr "крива"
 msgid "face"
 msgstr "грань"
 
-#: ui/properties.cpp:228 ui/selectionmodel.cpp:399 ui/selectionmodel.cpp:409
-#: ui/selectionmodel.cpp:431
+#: ui/properties.cpp:228 ui/selectionmodel.cpp:400 ui/selectionmodel.cpp:410
+#: ui/selectionmodel.cpp:432
 #, fuzzy
 msgid "point"
 msgstr "точка"
@@ -4693,16 +4806,16 @@ msgstr "свердлити в інший бік"
 msgid "hole centres"
 msgstr "центри отворів"
 
-#: ui/properties.cpp:421 ui/selectionmodel.cpp:187 ui/selectionmodel.cpp:196
-#: ui/selectionmodel.cpp:402 ui/toolpanels.cpp:147
+#: ui/properties.cpp:421 ui/selectionmodel.cpp:188 ui/selectionmodel.cpp:197
+#: ui/selectionmodel.cpp:403 ui/toolpanels.cpp:147
 #, fuzzy
 msgid "radius"
 msgstr "радіус"
 
 #: ui/properties.cpp:422 ui/properties.cpp:707 ui/properties.cpp:708
-#: ui/selectionmodel.cpp:316 ui/selectionmodel.cpp:390
-#: ui/selectionmodel.cpp:403 ui/selectionmodel.cpp:412
-#: ui/selectionmodel.cpp:465
+#: ui/selectionmodel.cpp:317 ui/selectionmodel.cpp:391
+#: ui/selectionmodel.cpp:404 ui/selectionmodel.cpp:413
+#: ui/selectionmodel.cpp:466
 #, fuzzy
 msgid "distance"
 msgstr "відстань"
@@ -4881,7 +4994,7 @@ msgstr "довідковий"
 msgid "use radius"
 msgstr "використовувати радіус"
 
-#: ui/properties.cpp:640 ui/selectionmodel.cpp:221 ui/stylespanel.cpp:108
+#: ui/properties.cpp:640 ui/selectionmodel.cpp:222 ui/stylespanel.cpp:108
 #, fuzzy
 msgid "text"
 msgstr "текст"
@@ -4976,12 +5089,12 @@ msgstr "навколо Z"
 msgid "limits"
 msgstr "межі"
 
-#: ui/properties.cpp:750 ui/selectionmodel.cpp:157 ui/selectionmodel.cpp:388
+#: ui/properties.cpp:750 ui/selectionmodel.cpp:158 ui/selectionmodel.cpp:389
 #, fuzzy
 msgid "from"
 msgstr "від"
 
-#: ui/properties.cpp:756 ui/selectionmodel.cpp:158 ui/selectionmodel.cpp:389
+#: ui/properties.cpp:756 ui/selectionmodel.cpp:159 ui/selectionmodel.cpp:390
 #, fuzzy
 msgid "to"
 msgstr "до"
@@ -5156,365 +5269,366 @@ msgid "Parallel"
 msgstr "Паралельність"
 
 #: ui/selectionmodel.cpp:46 ui/selectionmodel.cpp:47 ui/selectionmodel.cpp:48
+#: ui/selectionmodel.cpp:49
 #, fuzzy
 msgid "Tangent"
 msgstr "Дотичність"
 
-#: ui/selectionmodel.cpp:50
+#: ui/selectionmodel.cpp:51
 #, fuzzy
 msgid "Equal radius"
 msgstr "Рівний радіус"
 
-#: ui/selectionmodel.cpp:51
+#: ui/selectionmodel.cpp:52
 #, fuzzy
 msgid "Equal angle"
 msgstr "Рівний кут"
 
-#: ui/selectionmodel.cpp:52
+#: ui/selectionmodel.cpp:53
 #, fuzzy
 msgid "Equal line and arc length"
 msgstr "Рівні довжина прямої і дуги"
 
-#: ui/selectionmodel.cpp:53
+#: ui/selectionmodel.cpp:54
 #, fuzzy
 msgid "Lock"
 msgstr "Фіксація"
 
-#: ui/selectionmodel.cpp:66 ui/selectionmodel.cpp:339
+#: ui/selectionmodel.cpp:67 ui/selectionmodel.cpp:340
 #, fuzzy
 msgid "Constraint"
 msgstr "Обмеження"
 
-#: ui/selectionmodel.cpp:113 ui/selectionmodel.cpp:114
-#: ui/selectionmodel.cpp:248 ui/selectionmodel.cpp:345
-#: ui/selectionmodel.cpp:438
+#: ui/selectionmodel.cpp:114 ui/selectionmodel.cpp:115
+#: ui/selectionmodel.cpp:249 ui/selectionmodel.cpp:346
+#: ui/selectionmodel.cpp:439
 #, fuzzy
 msgid "workplane"
 msgstr "робоча площина"
 
-#: ui/selectionmodel.cpp:131
+#: ui/selectionmodel.cpp:132
 #, fuzzy
 msgid "at"
 msgstr "у"
 
-#: ui/selectionmodel.cpp:140
+#: ui/selectionmodel.cpp:141
 #, fuzzy
 msgid "Normal / coordinate system"
 msgstr "Нормаль / система координат"
 
-#: ui/selectionmodel.cpp:141 ui/selectionmodel.cpp:149
-#: ui/selectionmodel.cpp:208
+#: ui/selectionmodel.cpp:142 ui/selectionmodel.cpp:150
+#: ui/selectionmodel.cpp:209
 #, fuzzy
 msgid "normal"
 msgstr "нормаль"
 
-#: ui/selectionmodel.cpp:142
+#: ui/selectionmodel.cpp:143
 #, fuzzy
 msgid "u"
 msgstr "u"
 
-#: ui/selectionmodel.cpp:143
+#: ui/selectionmodel.cpp:144
 #, fuzzy
 msgid "v"
 msgstr "v"
 
-#: ui/selectionmodel.cpp:148
+#: ui/selectionmodel.cpp:149
 #, fuzzy
 msgid "origin"
 msgstr "початок координат"
 
-#: ui/selectionmodel.cpp:156
+#: ui/selectionmodel.cpp:157
 #, fuzzy
 msgid "Line segment"
 msgstr "Відрізок"
 
-#: ui/selectionmodel.cpp:166
+#: ui/selectionmodel.cpp:167
 #, fuzzy
 msgid "Periodic C2 cubic spline"
 msgstr "Періодичний кубічний сплайн C2"
 
-#: ui/selectionmodel.cpp:169
+#: ui/selectionmodel.cpp:170
 #, fuzzy
 msgid "Interpolating C2 cubic spline"
 msgstr "Інтерполяційний кубічний сплайн C2"
 
-#: ui/selectionmodel.cpp:172
+#: ui/selectionmodel.cpp:173
 #, fuzzy
 msgid "Cubic Bézier curve"
 msgstr "Кубічна крива Без'є"
 
-#: ui/selectionmodel.cpp:182
+#: ui/selectionmodel.cpp:183
 #, fuzzy
 msgid "Arc of a circle"
 msgstr "Дуга кола"
 
-#: ui/selectionmodel.cpp:183 ui/selectionmodel.cpp:194
-#: ui/selectionmodel.cpp:400 ui/stylespanel.cpp:123
+#: ui/selectionmodel.cpp:184 ui/selectionmodel.cpp:195
+#: ui/selectionmodel.cpp:401 ui/stylespanel.cpp:123
 #, fuzzy
 msgid "center"
 msgstr "центр"
 
-#: ui/selectionmodel.cpp:184
+#: ui/selectionmodel.cpp:185
 #, fuzzy
 msgid "endpoints"
 msgstr "кінцеві точки"
 
-#: ui/selectionmodel.cpp:188
+#: ui/selectionmodel.cpp:189
 #, fuzzy
 msgid "arc length"
 msgstr "довжина дуги"
 
-#: ui/selectionmodel.cpp:197
+#: ui/selectionmodel.cpp:198
 #, fuzzy
 msgid "circumference"
 msgstr "довжина кола"
 
-#: ui/selectionmodel.cpp:207
+#: ui/selectionmodel.cpp:208
 #, fuzzy
 msgid "Plane face"
 msgstr "Плоска грань"
 
-#: ui/selectionmodel.cpp:209
+#: ui/selectionmodel.cpp:210
 #, fuzzy
 msgid "through"
 msgstr "через"
 
-#: ui/selectionmodel.cpp:213
+#: ui/selectionmodel.cpp:214
 #, fuzzy
 msgid "TrueType font text"
 msgstr "Текст шрифтом TrueType"
 
-#: ui/selectionmodel.cpp:214
+#: ui/selectionmodel.cpp:215
 #, fuzzy
 msgid "font"
 msgstr "шрифт"
 
-#: ui/selectionmodel.cpp:227
+#: ui/selectionmodel.cpp:228
 #, fuzzy
 msgid "Image"
 msgstr "Зображення"
 
-#: ui/selectionmodel.cpp:228
+#: ui/selectionmodel.cpp:229
 #, fuzzy
 msgid "file"
 msgstr "файл"
 
-#: ui/selectionmodel.cpp:232
+#: ui/selectionmodel.cpp:233
 #, fuzzy
 msgid "Entity"
 msgstr "Елемент"
 
-#: ui/selectionmodel.cpp:239 ui/selectionmodel.cpp:241
+#: ui/selectionmodel.cpp:240 ui/selectionmodel.cpp:242
 #, fuzzy
 msgid "sketch entity"
 msgstr "елемент креслення"
 
-#: ui/selectionmodel.cpp:244
+#: ui/selectionmodel.cpp:245
 #, fuzzy
 msgid "group"
 msgstr "група"
 
-#: ui/selectionmodel.cpp:248
+#: ui/selectionmodel.cpp:249
 #, fuzzy
 msgid "none (free in 3d)"
 msgstr "немає (вільно в 3D)"
 
-#: ui/selectionmodel.cpp:258
+#: ui/selectionmodel.cpp:259
 #, fuzzy
 msgid "none"
 msgstr "немає"
 
-#: ui/selectionmodel.cpp:261
+#: ui/selectionmodel.cpp:262
 #, fuzzy
 msgid "construction"
 msgstr "допоміжний"
 
-#: ui/selectionmodel.cpp:261
+#: ui/selectionmodel.cpp:262
 #, fuzzy
 msgid "yes"
 msgstr "так"
 
-#: ui/selectionmodel.cpp:281
+#: ui/selectionmodel.cpp:282
 #, fuzzy
 msgid "constrained by"
 msgstr "обмежений"
 
-#: ui/selectionmodel.cpp:281
+#: ui/selectionmodel.cpp:282
 #, fuzzy
 msgid "measured by"
 msgstr "вимірюється"
 
-#: ui/selectionmodel.cpp:299
+#: ui/selectionmodel.cpp:300
 #, fuzzy, c-format
 msgid "plane%c normal"
 msgstr "нормаль площини %c"
 
-#: ui/selectionmodel.cpp:300
+#: ui/selectionmodel.cpp:301
 #, fuzzy, c-format
 msgid "plane%c thru"
 msgstr "площина %c через"
 
-#: ui/selectionmodel.cpp:315
+#: ui/selectionmodel.cpp:316
 #, fuzzy
 msgid "attached to"
 msgstr "прикріплено до"
 
-#: ui/selectionmodel.cpp:317 ui/selectionmodel.cpp:391
+#: ui/selectionmodel.cpp:318 ui/selectionmodel.cpp:392
 #, fuzzy
 msgid "offset (x, y, z)"
 msgstr "зсув (x, y, z)"
 
-#: ui/selectionmodel.cpp:320 ui/statusmodel.cpp:48
+#: ui/selectionmodel.cpp:321 ui/statusmodel.cpp:48
 #, fuzzy
 msgid "Dimension"
 msgstr "Розмір"
 
-#: ui/selectionmodel.cpp:320
+#: ui/selectionmodel.cpp:321
 #, fuzzy
 msgid "Reference"
 msgstr "Довідковий"
 
-#: ui/selectionmodel.cpp:341
+#: ui/selectionmodel.cpp:342
 #, fuzzy
 msgid "type"
 msgstr "тип"
 
-#: ui/selectionmodel.cpp:345
+#: ui/selectionmodel.cpp:346
 #, fuzzy
 msgid "none (not projected)"
 msgstr "немає (не проєктується)"
 
-#: ui/selectionmodel.cpp:352
+#: ui/selectionmodel.cpp:353
 #, fuzzy
 msgid "constrains"
 msgstr "обмежує"
 
-#: ui/selectionmodel.cpp:352
+#: ui/selectionmodel.cpp:353
 #, fuzzy
 msgid "measures"
 msgstr "вимірює"
 
-#: ui/selectionmodel.cpp:380
+#: ui/selectionmodel.cpp:381
 #, fuzzy
 msgid "Edge of the solid"
 msgstr "Ребро тіла"
 
-#: ui/selectionmodel.cpp:387
+#: ui/selectionmodel.cpp:388
 #, fuzzy
 msgid "Two points"
 msgstr "Дві точки"
 
-#: ui/selectionmodel.cpp:397
+#: ui/selectionmodel.cpp:398
 #, fuzzy
 msgid "Point and a circle"
 msgstr "Точка і коло"
 
-#: ui/selectionmodel.cpp:398
+#: ui/selectionmodel.cpp:399
 #, fuzzy
 msgid "Point and an arc"
 msgstr "Точка і дуга"
 
-#: ui/selectionmodel.cpp:408
+#: ui/selectionmodel.cpp:409
 #, fuzzy
 msgid "A point and a plane face"
 msgstr "Точка і плоска грань"
 
-#: ui/selectionmodel.cpp:410
+#: ui/selectionmodel.cpp:411
 #, fuzzy
 msgid "plane normal"
 msgstr "нормаль площини"
 
-#: ui/selectionmodel.cpp:411
+#: ui/selectionmodel.cpp:412
 #, fuzzy
 msgid "plane through"
 msgstr "площина через"
 
-#: ui/selectionmodel.cpp:417
+#: ui/selectionmodel.cpp:418
 #, fuzzy
 msgid "Two points and a vector"
 msgstr "Дві точки і вектор"
 
-#: ui/selectionmodel.cpp:418
+#: ui/selectionmodel.cpp:419
 #, fuzzy
 msgid "point A"
 msgstr "точка A"
 
-#: ui/selectionmodel.cpp:419
+#: ui/selectionmodel.cpp:420
 #, fuzzy
 msgid "point B"
 msgstr "точка B"
 
-#: ui/selectionmodel.cpp:420
+#: ui/selectionmodel.cpp:421
 #, fuzzy
 msgid "vector"
 msgstr "вектор"
 
-#: ui/selectionmodel.cpp:421
+#: ui/selectionmodel.cpp:422
 #, fuzzy
 msgid "projected distance"
 msgstr "проєкція відстані"
 
-#: ui/selectionmodel.cpp:428
+#: ui/selectionmodel.cpp:429
 #, fuzzy
 msgid "Line segment and point"
 msgstr "Відрізок і точка"
 
-#: ui/selectionmodel.cpp:429
+#: ui/selectionmodel.cpp:430
 #, fuzzy
 msgid "line through"
 msgstr "пряма через"
 
-#: ui/selectionmodel.cpp:432
+#: ui/selectionmodel.cpp:433
 #, fuzzy
 msgid "distance to line"
 msgstr "відстань до прямої"
 
-#: ui/selectionmodel.cpp:445
+#: ui/selectionmodel.cpp:446
 #, fuzzy
 msgid "Two vectors"
 msgstr "Два вектори"
 
-#: ui/selectionmodel.cpp:446
+#: ui/selectionmodel.cpp:447
 #, fuzzy
 msgid "vector A"
 msgstr "вектор A"
 
-#: ui/selectionmodel.cpp:447
+#: ui/selectionmodel.cpp:448
 #, fuzzy
 msgid "vector B"
 msgstr "вектор B"
 
-#: ui/selectionmodel.cpp:448 ui/selectionmodel.cpp:458
+#: ui/selectionmodel.cpp:449 ui/selectionmodel.cpp:459
 #, fuzzy, c-format
 msgid "%.2f degrees"
 msgstr "%.2f градуса"
 
-#: ui/selectionmodel.cpp:451 ui/selectionmodel.cpp:461
+#: ui/selectionmodel.cpp:452 ui/selectionmodel.cpp:462
 #, fuzzy, c-format
 msgid "%.2f (mod 180)"
 msgstr "%.2f (за модулем 180)"
 
-#: ui/selectionmodel.cpp:451 ui/selectionmodel.cpp:461
+#: ui/selectionmodel.cpp:452 ui/selectionmodel.cpp:462
 #, fuzzy
 msgid "or"
 msgstr "або"
 
-#: ui/selectionmodel.cpp:453
+#: ui/selectionmodel.cpp:454
 #, fuzzy
 msgid "Two plane faces"
 msgstr "Дві плоскі грані"
 
-#: ui/selectionmodel.cpp:468
+#: ui/selectionmodel.cpp:469
 #, fuzzy
 msgid "Three plane faces"
 msgstr "Три плоскі грані"
 
-#: ui/selectionmodel.cpp:473
+#: ui/selectionmodel.cpp:474
 #, fuzzy, c-format
 msgid "%d item"
 msgstr "%d елемент"
 
-#: ui/selectionmodel.cpp:473
+#: ui/selectionmodel.cpp:474
 #, fuzzy, c-format
 msgid "%d items"
 msgstr "%d елементів"
@@ -5602,6 +5716,11 @@ msgstr "Не збіглося"
 #, fuzzy
 msgid "Too many unknowns"
 msgstr "Забагато невідомих"
+
+#: ui/statusmodel.cpp:62
+#, fuzzy
+msgid "Unknown name"
+msgstr "Невідоме ім'я"
 
 #: ui/stylespanel.cpp:56
 #, fuzzy
@@ -6043,6 +6162,51 @@ msgstr "Некоректний формат: визначте X, Y, Z"
 #: visibility.cpp:98
 msgid "Group name cannot be empty"
 msgstr "Група не може містити порожнє ім'я"
+
+#~ msgid ""
+#~ "Bad selection for on point / curve / plane constraint. This constraint "
+#~ "can apply to:\n"
+#~ "\n"
+#~ "    * two or more points (points coincident)\n"
+#~ "    * a point and a workplane (point in plane)\n"
+#~ "    * a point and a line segment (point on line)\n"
+#~ "    * a point and a circle or arc (point on curve)\n"
+#~ "    * a point and one to three plane faces (point on face(s))\n"
+#~ msgstr ""
+#~ "Поганий вибір для обмеження На Точці / Кривій / Площині. Це обмеження "
+#~ "можна застосувати до:\n"
+#~ "\n"
+#~ "    * двох або більше точок (точки збігаються)\n"
+#~ "    * точки та площини (точка лежить в площині)\n"
+#~ "    * точки та відрізку прямої (точка лежить на прямій)\n"
+#~ "    * точки та кола чи дуги (точка лежить на дузі)\n"
+#~ "    * точки та від одієї до трьох граней (точка лежить на грані(ях))\n"
+
+#~ msgid ""
+#~ "Bad selection for parallel / tangent constraint. This constraint can "
+#~ "apply to:\n"
+#~ "\n"
+#~ "    * two faces\n"
+#~ "    * two or more line segments (parallel)\n"
+#~ "    * one or more line segments and one or more normals (parallel)\n"
+#~ "    * two or more normals (parallel)\n"
+#~ "    * two line segments, arcs, or beziers, that share an endpoint "
+#~ "(tangent)\n"
+#~ "    * two line segments, arcs, or beziers, that do not share an endpoint "
+#~ "and the end point(s) of the curve(s) (tangent)\n"
+#~ msgstr ""
+#~ "Поганий вибір для обмеження Паралельно / Дотична. Це обмеження можна "
+#~ "застосувати до:\n"
+#~ "\n"
+#~ "    * двох граней\n"
+#~ "    * двох або більше відрізків (паралельно)\n"
+#~ "    * одного або більше відрізка та одного або більше перпендикуляра "
+#~ "(паралельно)\n"
+#~ "    * двох або більше перпендикулярів (паралельно)\n"
+#~ "    * двох відрізків, дуг, чи кривих Безьє, що мають спільну кінцеву "
+#~ "точку(дотична)\n"
+#~ "    * двох відрізків, дуг, чи кривих Безьє, що не мають спільної кінцевої "
+#~ "точки та кінцевою точкою(точками) дуги(дуг) (дотична)\n"
 
 #~ msgid ""
 #~ "Bad selection for new sketch in workplane. This group can be created "
