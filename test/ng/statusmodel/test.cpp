@@ -28,6 +28,16 @@ TEST_CASE(idle_status_shows_bound_keys_and_solve_state) {
     CHECK_FALSE(m.solveProblem);
 }
 
+TEST_CASE(an_unknown_name_shows_in_the_solve_state) {
+    CHECK_LOAD("line.slvs");
+    std::string err;
+    keymap::Keymap km = *ModernPreset(&err);
+    SK.GetGroup(SS.GW.activeGroup)->solved.how = SolveResult::UNKNOWN_NAME;
+    StatusModel m = BuildStatus(km, "", {});
+    CHECK_EQ_STR(m.solve, "Unknown name");
+    CHECK_TRUE(m.solveProblem);
+}
+
 TEST_CASE(pending_and_modal_text_win) {
     CHECK_LOAD("line.slvs");
     keymap::Keymap km;

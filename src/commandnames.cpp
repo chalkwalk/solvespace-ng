@@ -131,6 +131,7 @@ static const CommandNameEntry CommandNames[] = {
     { Command::ORIENTED_SAME,     "constrain-same-orientation" },
     { Command::WHERE_DRAGGED,     "constrain-where-dragged" },
     { Command::COMMENT,           "comment"            },
+    { Command::RELATION,          "constrain-relation" },
     // Analyze
     { Command::VOLUME,            "measure-volume"     },
     { Command::AREA,              "measure-area"       },

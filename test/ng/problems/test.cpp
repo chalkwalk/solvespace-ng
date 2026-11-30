@@ -47,6 +47,22 @@ TEST_CASE(incompatible_constraints_are_listed_with_their_culprits) {
     CHECK_FALSE(problems[0].canAllowRedundant);
 }
 
+TEST_CASE(a_dimension_using_an_unknown_name_is_listed) {
+    // distance.slvs: two points in group 2, 10 mm apart (constraint 1).
+    CHECK_LOAD("distance.slvs");
+    Constraint *c = SK.GetConstraint(hConstraint{ 1 });
+    c->expression = "w*2"; // no parameter is called w
+    c->exprScale  = 1.0;
+    SS.MarkGroupDirty(hGroup{ 2 });
+    SS.GenerateAll(SolveSpaceUI::Generate::ALL);
+    std::vector<Problem> problems = BuildProblems();
+    CHECK_TRUE(problems.size() == 1);
+    CHECK_TRUE(problems[0].kind == Problem::Kind::UNKNOWN_NAME);
+    CHECK_EQ_STR(problems[0].title, "unknown names");
+    CHECK_TRUE(problems[0].culprits.size() == 1);
+    CHECK_TRUE(problems[0].culprits[0] == hConstraint{ 1 });
+}
+
 TEST_CASE(redundant_constraints_offer_to_allow_them) {
     CHECK_LOAD("line.slvs");
     hRequest line = Line();

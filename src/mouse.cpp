@@ -703,7 +703,8 @@ void GraphicsWindow::MouseRightUp(double x, double y) {
         }
         if(gs.constraints == 1 && gs.n == 0) {
             Constraint *c = SK.GetConstraint(gs.constraint[0]);
-            if(c->HasLabel() && c->type != Constraint::Type::COMMENT) {
+            if(c->HasLabel() && c->type != Constraint::Type::COMMENT &&
+               c->type != Constraint::Type::RELATION) {
                 menu->AddItem(_("Toggle Reference Dimension"),
                     []() { Constraint::MenuConstrain(Command::REFERENCE); });
             }
@@ -1281,6 +1282,17 @@ void GraphicsWindow::MouseLeftDown(double mx, double my, bool shiftDown, bool ct
                     hc = Constraint::AddConstraint(&c);
                     break;
                 }
+
+                case Command::RELATION: {
+                    ClearSuper();
+                    Constraint c = {};
+                    c.group       = SS.GW.activeGroup;
+                    c.workplane   = SS.GW.ActiveWorkplane();
+                    c.type        = Constraint::Type::RELATION;
+                    c.disp.offset = v;
+                    hc = Constraint::AddConstraint(&c);
+                    break;
+                }
                 default: ssassert(false, "Unexpected pending menu id");
             }
             break;
@@ -1467,7 +1479,9 @@ void GraphicsWindow::EditConstraint(hConstraint constraint) {
 
     std::string editValue = SS.ConstraintEditText(constraintBeingEdited);
     std::string editPlaceholder =
-        c->type == Constraint::Type::COMMENT ? "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" : "10.000000";
+        c->type == Constraint::Type::COMMENT    ? "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        : c->type == Constraint::Type::RELATION ? "aaaaaaaaaaaaaaaaaaaa"
+                                                : "10.000000";
 
     double width, height;
     window->GetContentSize(&width, &height);

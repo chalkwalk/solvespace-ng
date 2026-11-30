@@ -59,6 +59,7 @@ StatusModel BuildStatus(const keymap::Keymap &km, const std::string &modalTool,
             case SolveResult::DIDNT_CONVERGE:
             case SolveResult::REDUNDANT_DIDNT_CONVERGE: m.solve = _("Didn't converge"); break;
             case SolveResult::TOO_MANY_UNKNOWNS:        m.solve = _("Too many unknowns"); break;
+            case SolveResult::UNKNOWN_NAME:             m.solve = _("Unknown name"); break;
         }
         m.solveProblem = g->solved.how != SolveResult::OKAY;
     }

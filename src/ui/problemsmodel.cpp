@@ -36,6 +36,11 @@ static void AddSolveProblem(Group *g, std::vector<Problem> *out) {
             p.title  = _("too many unknowns in a single group");
             p.detail = _("Split the sketch into more groups.");
             break;
+        case SolveResult::UNKNOWN_NAME:
+            p.kind   = Problem::Kind::UNKNOWN_NAME;
+            p.title  = _("unknown names");
+            p.detail = _("These use names that aren't defined.");
+            break;
         default: return;
     }
     for(hConstraint hc : g->solved.remove) {

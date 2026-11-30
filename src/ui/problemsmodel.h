@@ -14,8 +14,8 @@ namespace Ui {
 
 struct Problem {
     // NOTE: worth knowing, not wrong (it doesn't open the panel).
-    enum class Kind { UNSOLVABLE, UNSATISFIED, REDUNDANT, TOO_MANY_UNKNOWNS, CONTOUR, BOOLEAN, FEATURE,
-                      NOTE };
+    enum class Kind { UNSOLVABLE, UNSATISFIED, REDUNDANT, TOO_MANY_UNKNOWNS, UNKNOWN_NAME, CONTOUR,
+                      BOOLEAN, FEATURE, NOTE };
 
     hGroup                   group;
     std::string              groupName;
