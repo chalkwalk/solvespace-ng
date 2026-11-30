@@ -135,3 +135,30 @@ TEST_CASE(taps_choose_menu_items_in_a_phone_sized_window) {
     CHECK_TRUE(TapItem("Properties"));
     CHECK_TRUE(SolveSpace::Ui::PropertiesPanel().Shown() != shown);
 }
+
+// Reported from an Android phone on the web build with OCCT (2026-11-30): in a new document,
+// a rectangle drawn with taps, then Extrude, crashed ("Cannot find handle"). The web build
+// regenerates on the main thread, also while dragging.
+static void DrawRectangleAndExtrude(Test::Helper *helper) {
+    Driver::Resize(412, 915);
+    SS.GW.ClearSelection();
+    if(!Driver::FindItem("Tools")) CHECK_TRUE(Driver::ClickMenu({ "View", "Tool Shelf" }));
+    CHECK_TRUE(TapItem("Rectangle"));
+    Driver::Tap(200, 400);
+    Driver::Tap(300, 300);
+    CHECK_TRUE(SS.GW.pending.operation == GraphicsWindow::Pending::NONE);
+    CHECK_TRUE(TapItem("Extrude"));
+    CHECK_TRUE(SK.GetGroup(SS.GW.activeGroup)->type == Group::Type::EXTRUDE);
+    Driver::Tap(250, 200);
+    CHECK_FALSE(SK.GetGroup(SS.GW.activeGroup)->RunningMesh().IsEmpty());
+}
+
+TEST_CASE(a_phone_draws_a_rectangle_and_extrudes_it) {
+    DrawRectangleAndExtrude(helper);
+}
+
+TEST_CASE(a_phone_draws_a_rectangle_and_extrudes_it_without_the_worker) {
+    SS.backgroundRegenEnabled = false;
+    DrawRectangleAndExtrude(helper);
+    SS.backgroundRegenEnabled = true;
+}

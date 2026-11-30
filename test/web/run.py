@@ -163,6 +163,17 @@ def shows_a_crash_on_the_page_with_its_error(browser, url, devices):
     check(page.page.locator("#ngerror button", has_text="Reload").is_visible(), "no Reload button")
 
 
+def a_crash_report_names_the_functions(browser, url, devices):
+    # A crash's stack names the C++ functions it passed through (the wasm keeps its name
+    # section), so a report copied from a phone says where it happened.
+    page = Page(browser, url, devices[PHONE])
+    names = page.page.evaluate("""async () => {
+        const m = await WebAssembly.compileStreaming(fetch('solvespace-ng.wasm'));
+        return WebAssembly.Module.customSections(m, 'name').length;
+    }""")
+    check(names > 0, "the wasm has no function names")
+
+
 def shows_an_uncaught_exception_on_the_page(browser, url, devices):
     page = Page(browser, url, devices[PHONE])
     page.page.evaluate("() => setTimeout(() => { throw new Error('a test of the panel'); })")
@@ -173,7 +184,8 @@ def shows_an_uncaught_exception_on_the_page(browser, url, devices):
 
 
 SCENARIOS = [loads_on_a_phone, loads_on_a_desktop, comes_back_after_losing_its_webgl_context,
-             shows_a_crash_on_the_page_with_its_error, shows_an_uncaught_exception_on_the_page]
+             shows_a_crash_on_the_page_with_its_error, a_crash_report_names_the_functions,
+             shows_an_uncaught_exception_on_the_page]
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):

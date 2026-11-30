@@ -392,6 +392,9 @@ if(ENABLE_GUI AND ENABLE_NG_GUI)
             "-sALLOW_MEMORY_GROWTH=1" "-sSTACK_SIZE=33554432" "-sINITIAL_MEMORY=134217728"
             "-sMIN_WEBGL_VERSION=2" "-sMAX_WEBGL_VERSION=2" "-lidbfs.js"
             "-sEXPORTED_RUNTIME_METHODS=FS_createPreloadedFile" # for the page's ?open=
+            # Function names in the wasm, so a crash's stack (shown and copied by the page's
+            # error panel) says where it happened.
+            "--profiling-funcs"
             --shell-file "\"${CMAKE_CURRENT_SOURCE_DIR}/platform/html/ngshell.html\"")
         get_target_property(ng_resources resources SOURCES)
         foreach(resource ${ng_resources})
