@@ -29,6 +29,7 @@
 #   define ImGuiRenderer_RenderDrawData   ImGui_ImplOpenGL3_RenderDrawData
 #endif
 #include "solvespace.h"
+#include "config.h"
 #include "render/gl3shader.h"
 #if defined(__EMSCRIPTEN__)
 #   include <emscripten.h>
@@ -936,6 +937,8 @@ static void InitSdlWindowAndImGui() {
             if(!autosave) gWebDownloads.push_back(path.raw);
         };
         WatchWebGlContext();
+        // Which build this is, for the page's error report.
+        EM_ASM({ Module.ngBuild = UTF8ToString($0); }, PACKAGE_VERSION);
 #endif
     } else {
         ShutdownImGui();

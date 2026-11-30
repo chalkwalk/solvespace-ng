@@ -102,7 +102,9 @@
   // hides everything but the canvas when it fills the page, so the panel goes on the body.
   function ngShowError(title, detail, stopped) {
     var panel = document.getElementById('ngerror');
-    var report = (panel ? panel.ngReport + '\n\n' : '') + title + ': ' + detail;
+    var report = (panel ? panel.ngReport + '\n\n'
+                        : 'Build: ' + (Module.ngBuild || 'unknown') + '\n') +
+                 title + ': ' + detail;
     if(!panel) {
       panel = document.createElement('div');
       panel.id = 'ngerror';

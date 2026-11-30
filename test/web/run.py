@@ -14,6 +14,7 @@
 import functools
 import http.server
 import os
+import re
 import struct
 import sys
 import threading
@@ -159,6 +160,8 @@ def shows_a_crash_on_the_page_with_its_error(browser, url, devices):
     check(panel.is_visible(), "no error panel is shown")
     text = panel.inner_text()
     check("RuntimeError: unreachable" in text, "the panel lacks the error: %r" % text[:200])
+    # Which build it was (version~commit), so a report from a cached old page is told apart.
+    check(re.search(r"Build: \S+~[0-9a-f]{8}", text), "the panel lacks the build: %r" % text[:200])
     check(page.page.locator("#ngerror button", has_text="Copy").is_visible(), "no Copy button")
     check(page.page.locator("#ngerror button", has_text="Reload").is_visible(), "no Reload button")
 
