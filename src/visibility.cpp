@@ -81,7 +81,7 @@ void GraphicsWindow::DeleteGroup(hGroup hg) {
                          ? g->fit.partner
                          : hGroup{};
     while(activeGroup == hg || activeGroup == partner) {
-        activeGroup = SK.GetGroup(activeGroup)->PreviousGroup()->h;
+        activeGroup = SK.GetGroup(activeGroup)->PreviousGroup(&SK)->h;
     }
     // The property browser may be showing the group.
     SS.TW.ClearSuper();

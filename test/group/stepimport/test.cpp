@@ -36,7 +36,7 @@ TEST_CASE(a_step_link_brings_in_the_exact_solid) {
     Group *g = LinkInto(helper, step);
     CHECK_TRUE(g->type == Group::Type::LINKED);
     CHECK_TRUE(g->impShape != nullptr);
-    CHECK_FALSE(g->IsForcedToMesh());
+    CHECK_FALSE(g->IsForcedToMesh(&SK));
     CHECK_TRUE(g->runningShape != nullptr);
     MassProps mp;
     CHECK_TRUE(SS.MassProperties(&mp));
@@ -131,4 +131,15 @@ TEST_CASE(a_bad_step_file_does_not_load) {
     CHECK_TRUE(shape == nullptr && mesh.IsEmpty());
     remove(bad.raw.c_str());
 }
+// Upstream now makes a linked .slvs file as a sketch of its own; under OCCT its solid comes
+// from the linked file's B-rep, tessellated, and is combined like any other.
+TEST_CASE(a_linked_slvs_solid_is_made_with_occt) {
+    Group *g = LinkInto(helper, helper->GetAssetPath(__FILE__, "box.slvs"));
+    CHECK_TRUE(g->type == Group::Type::LINKED);
+    CHECK_FALSE(g->impMesh.IsEmpty());
+    MassProps mp;
+    CHECK_TRUE(SS.MassProperties(&mp));
+    CHECK_TRUE(fabs(mp.volume - 6000) < 1e-3);
+}
+
 #endif

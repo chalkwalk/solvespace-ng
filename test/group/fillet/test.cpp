@@ -655,6 +655,7 @@ TEST_CASE(an_edge_held_by_where_it_is_can_be_lost) {
     CHECK_LOAD("box.slvs");
     SS.SetKernel(KernelKind::OCCT);
     Group *t = JoinedBoxes();
+    hGroup ht = t->h; // making the fillet moves the groups
     GraphicsWindow::Selection sel = SolidEdgeAt(t, Vector::From(10, 5, 15));
     SS.GW.ClearSelection();
     SS.GW.selection.Add(&sel);
@@ -662,9 +663,8 @@ TEST_CASE(an_edge_held_by_where_it_is_can_be_lost) {
     hGroup hg = SS.GW.activeGroup;
     Resize(SK.GetGroup(hg), "2");
     // The copy moves: the edge is at (10, 7) now, not where it was picked.
-    t = SK.GetGroup(t->h);
-    SK.GetParam(t->h.param(1))->val = 3.5;
-    SS.MarkGroupDirty(t->h);
+    SK.GetParam(ht.param(1))->val = 3.5;
+    SS.MarkGroupDirty(ht);
     SS.GenerateAll(SolveSpaceUI::Generate::ALL);
     CHECK_FALSE(SK.GetGroup(hg)->featureProblem.empty());
 }

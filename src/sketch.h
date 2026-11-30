@@ -29,6 +29,7 @@ class hConstraint;
 
 class Expr;
 class ExprVector;
+class Sketch;
 class ExprQuaternion;
 
 enum class SolveResult : uint32_t;
@@ -277,6 +278,20 @@ public:
 };
 
 // A set of requests. Every request must have an associated group.
+// A value given to a named parameter of a linked sketch
+struct LinkValue {
+    std::string name;
+    double      value;
+
+    bool operator==(const LinkValue &other) const {
+        return name == other.name && value == other.value;
+    }
+    bool operator!=(const LinkValue &other) const { return !(*this == other); }
+    bool operator<(const LinkValue &other) const { return name < other.name; }
+};
+// The values given to a linked sketch's parameters, in order of name
+using LinkValues = std::vector<LinkValue>;
+
 class Group {
 public:
     static const hGroup     HGROUP_REFERENCES;
@@ -322,7 +337,8 @@ public:
     hPart PartOf() const { return part.v ? part : Part::FIRST; }
     static bool startNewPart; // the next MenuGroup starts a new part
     // The group before this one in its part (its solid continues from that one's), or null.
-    Group *PreviousGroupInPart() const;
+    Group *PreviousGroupInPart(Sketch *sketch) const;
+    Group *PreviousGroupInPart() const; // in SK
     bool        visible;
     bool        suppress;
     bool        relaxConstraints;
@@ -525,6 +541,11 @@ public:
     SShell      impShell;
     std::shared_ptr<const KernelShape> impShape; // a linked STEP file's B-rep (not saved)
     EntityList  impEntity;
+    // The values that the linked sketch's parameters were given when the
+    // above were made, and the parameters that it has (those of its
+    // references group), with its own values. Not saved.
+    LinkValues  linkValues;
+    LinkValues  linkParams;
 
     std::string     name;
 
@@ -534,12 +555,13 @@ public:
     void Clear();
 
     static void AddParam(ParamList *param, hParam hp, double v);
-    void Generate(EntityList *entity, ParamList *param);
+    void Generate(Sketch *sketch, EntityList *entity, ParamList *param);
+    void GenerateIn(Sketch *sketch, EntityList *entity, ParamList *param);
     bool IsSolvedOkay() const;
     void TransformImportedBy(Vector t, Quaternion q);
     bool IsTriangleMeshAssembly() const;
-    bool IsForcedToMeshBySource() const;
-    bool IsForcedToMesh() const;
+    bool IsForcedToMeshBySource(Sketch *sketch) const;
+    bool IsForcedToMesh(Sketch *sketch) const;
     // When a request generates entities from entities, and the source
     // entities may have come from multiple requests, it's necessary to
     // remap the entity ID so that it's still unique. We do this with a
@@ -588,7 +610,7 @@ public:
     hEntity Remap(hEntity in, int copyNumber);
     // A copy of the names this group has given (kernel/facenamer.h), for a worker thread.
     SnapshotFaceNamer FaceSnapshot() const;
-    void MakeExtrusionLines(EntityList *el, hEntity in);
+    void MakeExtrusionLines(Sketch *sketch, EntityList *el, hEntity in);
     void MakeFeatureLines(EntityList *el);
     bool MakeFeatureCircles(EntityList *el, size_t i, Entity *e,
                             const std::shared_ptr<const KernelShape> &shape);
@@ -609,18 +631,19 @@ public:
     void MakeHoleEntities(EntityList *el);
     void MakeLoftFaces(EntityList *el);
     void MakeSweepFaces(EntityList *el);
-    void MakeLatheCircles(EntityList *el, ParamList *param, hEntity in, Vector pt, Vector axis);
-    void MakeLatheSurfacesSelectable(EntityList *el, hEntity in, Vector axis);
-    void MakeRevolveEndFaces(EntityList *el, hEntity pt, int ai, int af);
-    void MakeExtrusionTopBottomFaces(EntityList *el, hEntity pt);
-    void CopyEntity(EntityList *el,
+    void MakeLatheCircles(Sketch *sketch, EntityList *el, ParamList *param, hEntity in,
+                          Vector pt, Vector axis);
+    void MakeLatheSurfacesSelectable(Sketch *sketch, EntityList *el, hEntity in, Vector axis);
+    void MakeRevolveEndFaces(Sketch *sketch, EntityList *el, hEntity pt, int ai, int af);
+    void MakeExtrusionTopBottomFaces(Sketch *sketch, EntityList *el, hEntity pt);
+    void CopyEntity(Sketch *sketch, EntityList *el,
                     Entity *ep, int timesApplied, int remap,
                     hParam dx, hParam dy, hParam dz,
                     hParam qw, hParam qvx, hParam qvy, hParam qvz, hParam dist,
                     CopyAs as);
 
     void AddEq(IdList<Equation,hEquation> *l, Expr *expr, int index);
-    void GenerateEquations(IdList<Equation,hEquation> *l);
+    void GenerateEquations(Sketch *sketch, IdList<Equation,hEquation> *l);
     bool IsVisible();
     size_t GetNumConstraints();
     Vector ExtrusionGetVector();
@@ -628,16 +651,18 @@ public:
 
     // Assembling the curves into loops, and into a piecewise linear polygon
     // at the same time.
-    void AssembleLoops(bool *allClosed, bool *allCoplanar, bool *allNonZeroLen);
-    void GenerateLoops();
+    void AssembleLoops(Sketch *sketch, bool *allClosed, bool *allCoplanar, bool *allNonZeroLen);
+    void GenerateLoops(Sketch *sketch);
     // And the mesh stuff
-    Group *PreviousGroup() const;
-    Group *RunningMeshGroup() const;
+    Group *PreviousGroup(Sketch *sketch) const;
+    Group *RunningMeshGroup(Sketch *sketch) const;
+    Group *RunningMeshGroup() const; // in SK
     bool IsMeshGroup();
 
-    void GenerateShellAndMesh();
+    // Returns true if whether the Boolean failed has changed
+    bool GenerateShellAndMesh(Sketch *sketch);
     // The kernel job for this group's solid (kernel/kernel.h), and taking its result.
-    KernelJob BuildKernelJob();
+    KernelJob BuildKernelJob(Sketch *sketch);
     void ApplyKernelResult(KernelResult *result);
     bool regenPending = false; // its solid is being made on the worker (drawn as a ghost)
     void GenerateDisplayItems();
@@ -661,12 +686,13 @@ public:
 // Names faces through the group itself, adding names as needed (the main thread's namer).
 class GroupFaceNamer final : public FaceNamer {
 public:
-    explicit GroupFaceNamer(Group *group) : group(group) {}
+    GroupFaceNamer(Group *group, Sketch *sketch) : group(group), sketch(sketch) {}
     hEntity Name(hEntity input, int copy) override;
     hEntity ExistingFace(hEntity input, int copy) override;
 
 private:
-    Group *group;
+    Group  *group;
+    Sketch *sketch; // the group's
 };
 
 class Request {
@@ -694,7 +720,10 @@ public:
         // The name is in str. It has no entities, just one parameter.
         NAMED_PARAMETER        = 800,
         // The same, but locked: the solver treats it as a constant.
-        NAMED_CONST_PARAM      = 801
+        NAMED_CONST_PARAM      = 801,
+        // In a linked group: the value to give the named parameter, in the
+        // linked sketch's references group, that has the name in str.
+        NAMED_LINK_PARAM       = 802
     };
 
     Request::Type type;
@@ -718,19 +747,21 @@ public:
     std::string expression;
 
     static hParam AddParam(ParamList *param, hParam hp);
-    void Generate(EntityList *entity, ParamList *param);
+    void Generate(Sketch *sketch, EntityList *entity, ParamList *param);
 
     bool IsNamedParam() const {
         return type == Type::NAMED_PARAMETER || type == Type::NAMED_CONST_PARAM;
     }
+    bool IsLinkParam() const { return type == Type::NAMED_LINK_PARAM; }
     hParam NamedParam() const { return h.param(64); }
     // The value of a new named parameter
     static constexpr double NAMED_PARAM_DEFAULT = 5.0;
 
     bool HasExpression() const { return !expression.empty(); }
-    // The expression with its names resolved for this request's group, or
-    // NULL (with a message in error, if given) if it doesn't parse.
-    Expr *ParseExpression(std::string *error = NULL) const;
+    // The expression with its names resolved for this request's group, in
+    // the sketch, or NULL (with a message in error, if given) if it doesn't
+    // parse.
+    Expr *ParseExpression(Sketch *sketch, std::string *error = NULL) const;
 
     std::string DescriptionString() const;
     int IndexOfPoint(hEntity he) const;
@@ -790,6 +821,13 @@ public:
     };
 
     Type        type;
+
+    // The sketch that the entity was generated in, whose entities and
+    // parameters it refers to; NULL for an entity that is just stored,
+    // like those imported from a linked file.
+    Sketch      *sketch;
+    // The sketch, which must be set for the entity's geometry to be found
+    Sketch *Owner() const;
 
     hGroup      group;
     hEntity     workplane;   // or Entity::FREE_IN_3D
@@ -1083,9 +1121,9 @@ public:
     bool HasExpression() const { return !expression.empty(); }
     // The expression with its names resolved for this constraint's group,
     // or NULL if it doesn't parse (for example, if a name isn't defined).
-    Expr *ParseExpression() const;
+    Expr *ParseExpression(Sketch *sketch) const;
     // Set valA to the current value of the expression, if there is one.
-    void UpdateValueFromExpression();
+    void UpdateValueFromExpression(Sketch *sketch);
     // Parse the text of a relation, "left = right", using the given names,
     // into left - right. NULL, with a message in error, if it isn't valid.
     static Expr *ParseRelation(const std::string &text, const ParamNames *names,
@@ -1096,18 +1134,18 @@ public:
 
     void Generate(ParamList *param);
 
-    void GenerateEquations(IdList<Equation,hEquation> *entity,
+    void GenerateEquations(Sketch *sketch, IdList<Equation,hEquation> *entity,
                            bool forReference = false) const;
     // Some helpers when generating symbolic constraint equations
-    void ModifyToSatisfy();
+    void ModifyToSatisfy(Sketch *sketch);
     void AddEq(IdList<Equation,hEquation> *l, Expr *expr, int index) const;
     void AddEq(IdList<Equation,hEquation> *l, const ExprVector &v, int baseIndex = 0) const;
-    static Expr *DirectionCosine(hEntity wrkpl, ExprVector ae, ExprVector be);
-    static Expr *Distance(hEntity workplane, hEntity pa, hEntity pb);
-    static Expr *PointLineDistance(hEntity workplane, hEntity pt, hEntity ln);
-    static Expr *PointPlaneDistance(ExprVector p, hEntity plane);
+    static Expr *DirectionCosine(Sketch *sketch, hEntity wrkpl, ExprVector ae, ExprVector be);
+    static Expr *Distance(Sketch *sketch, hEntity workplane, hEntity pa, hEntity pb);
+    static Expr *PointLineDistance(Sketch *sketch, hEntity workplane, hEntity pt, hEntity ln);
+    static Expr *PointPlaneDistance(Sketch *sketch, ExprVector p, hEntity plane);
     static ExprVector VectorsParallel3d(ExprVector a, ExprVector b, hParam p);
-    static ExprVector PointInThreeSpace(hEntity workplane, Expr *u, Expr *v);
+    static ExprVector PointInThreeSpace(Sketch *sketch, hEntity workplane, Expr *u, Expr *v);
 
     void Clear() {}
 };
@@ -1327,6 +1365,7 @@ public:
     static Canvas::Stroke Stroke(int hs);
     static bool Exportable(int hs);
     static hStyle ForEntity(hEntity he);
+    static hStyle ForEntity(const Entity *e);
     static StipplePattern PatternType(hStyle hs);
     static double StippleScale(hStyle hs);
     static double StippleScaleMm(hStyle hs);

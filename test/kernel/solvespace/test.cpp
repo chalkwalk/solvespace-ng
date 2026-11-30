@@ -20,7 +20,7 @@ TEST_CASE(a_kernel_job_makes_the_groups_own_solid) {
     for(hGroup hg : SK.groupOrder) {
         Group *g = SK.GetGroup(hg);
         if(g->type != Group::Type::EXTRUDE) continue;
-        KernelJob    job = g->BuildKernelJob();
+        KernelJob    job = g->BuildKernelJob(&SK);
         SnapshotFaceNamer namer = g->FaceSnapshot();
         KernelResult r;
         Kernel().Run(job, namer, &r);

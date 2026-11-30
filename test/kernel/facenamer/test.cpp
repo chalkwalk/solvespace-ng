@@ -17,7 +17,7 @@ TEST_CASE(the_snapshot_names_faces_as_the_group_does) {
     Group *g = FirstExtrude();
     CHECK_TRUE(g != nullptr);
     if(!g) return;
-    GroupFaceNamer    live(g);
+    GroupFaceNamer    live(g, &SK);
     SnapshotFaceNamer snap = g->FaceSnapshot();
     CHECK_TRUE(g->remap.size() > 0);
     for(const auto &entry : g->remap) {

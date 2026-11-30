@@ -69,7 +69,7 @@ size_t Group::GetNumConstraints() {
 }
 
 Vector Group::ExtrusionGetVector() {
-    return Vector::From(h.param(0), h.param(1), h.param(2));
+    return SK.VectorFrom(h.param(0), h.param(1), h.param(2));
 }
 
 void Group::ExtrusionForceVectorTo(const Vector &v) {
@@ -710,10 +710,10 @@ void Group::TransformImportedBy(Vector t, Quaternion q) {
     qy = h.param(5);
     qz = h.param(6);
 
-    Quaternion qg = Quaternion::From(qw, qx, qy, qz);
+    Quaternion qg = SK.QuaternionFrom(qw, qx, qy, qz);
     qg = q.Times(qg);
 
-    Vector tg = Vector::From(tx, ty, tz);
+    Vector tg = SK.VectorFrom(tx, ty, tz);
     tg = tg.Plus(t);
 
     SK.GetParam(tx)->val = tg.x;
@@ -726,21 +726,21 @@ void Group::TransformImportedBy(Vector t, Quaternion q) {
     SK.GetParam(qz)->val = qg.vz;
 }
 
-bool Group::IsForcedToMeshBySource() const {
+bool Group::IsForcedToMeshBySource(Sketch *sketch) const {
     const Group *srcg = this;
     if(type == Type::TRANSLATE || type == Type::ROTATE) {
         // A step and repeat gets merged against the group's previous group,
         // not our own previous group.
-        srcg = SK.GetGroup(opA);
+        srcg = sketch->GetGroup(opA);
         if(srcg->forceToMesh) return true;
     }
-    Group *g = srcg->RunningMeshGroup();
+    Group *g = srcg->RunningMeshGroup(sketch);
     if(g == NULL) return false;
-    return g->forceToMesh || g->IsForcedToMeshBySource();
+    return g->forceToMesh || g->IsForcedToMeshBySource(sketch);
 }
 
-bool Group::IsForcedToMesh() const {
-    return forceToMesh || IsTriangleMeshAssembly() || IsForcedToMeshBySource();
+bool Group::IsForcedToMesh(Sketch *sketch) const {
+    return forceToMesh || IsTriangleMeshAssembly() || IsForcedToMeshBySource(sketch);
 }
 
 bool Group::IsTriangleMeshAssembly() const {
@@ -769,7 +769,16 @@ void Group::Activate() {
     SS.ScheduleShowTW();
 }
 
-void Group::Generate(EntityList *entity, ParamList *param)
+void Group::Generate(Sketch *sketch, EntityList *entity, ParamList *param) {
+    GenerateIn(sketch, entity, param);
+    // NG's derived entities (features, holes, lofts, fits) are made without a sketch: give them
+    // this group's, which their geometry is found in.
+    for(Entity &e : *entity) {
+        if(e.group == h && e.sketch == NULL) e.sketch = sketch;
+    }
+}
+
+void Group::GenerateIn(Sketch *sketch, EntityList *entity, ParamList *param)
 {
     Vector gn = (SS.GW.projRight).Cross(SS.GW.projUp);
     Vector gp = SS.GW.projRight.Plus(SS.GW.projUp);
@@ -784,8 +793,8 @@ void Group::Generate(EntityList *entity, ParamList *param)
         case Type::DRAWING_WORKPLANE: {
             Quaternion q;
             if(subtype == Subtype::WORKPLANE_BY_LINE_SEGMENTS) {
-                Vector u = SK.GetEntity(predef.entityB)->VectorGetNum();
-                Vector v = SK.GetEntity(predef.entityC)->VectorGetNum();
+                Vector u = sketch->GetEntity(predef.entityB)->VectorGetNum();
+                Vector v = sketch->GetEntity(predef.entityC)->VectorGetNum();
                 u = u.WithMagnitude(1);
                 Vector n = u.Cross(v);
                 v = (n.Cross(u)).WithMagnitude(1);
@@ -798,10 +807,10 @@ void Group::Generate(EntityList *entity, ParamList *param)
                 // Already given, numerically.
                 q = predef.q;
             } else if(subtype == Subtype::WORKPLANE_BY_POINT_NORMAL) {
-                q = SK.GetEntity(predef.entityB)->NormalGetNum();
+                q = sketch->GetEntity(predef.entityB)->NormalGetNum();
             } else if(subtype == Subtype::WORKPLANE_BY_FACE) {
                 // The face's plane now, its axes as near the ones it was made with as they go.
-                Vector n = SK.GetEntity(predef.entityB)->FaceGetNormalNum().WithMagnitude(1);
+                Vector n = sketch->GetEntity(predef.entityB)->FaceGetNormalNum().WithMagnitude(1);
                 if(predef.negateV) n = n.ScaledBy(-1);
                 Vector u = predef.q.RotationU();
                 u        = u.Minus(n.ScaledBy(n.Dot(u)));
@@ -810,6 +819,7 @@ void Group::Generate(EntityList *entity, ParamList *param)
             } else ssassert(false, "Unexpected workplane subtype");
 
             Entity normal = {};
+            normal.sketch = sketch;
             normal.type = Entity::Type::NORMAL_N_COPY;
             normal.numNormal = q;
 
@@ -819,16 +829,18 @@ void Group::Generate(EntityList *entity, ParamList *param)
             entity->Add(&normal);
 
             Entity point = {};
+            point.sketch = sketch;
             point.type = Entity::Type::POINT_N_COPY;
             point.numPoint = predef.origin.v != 0
-                                 ? SK.GetEntity(predef.origin)->PointGetNum()
-                                 : SK.GetEntity(predef.entityB)->FaceGetPointNum();
+                                 ? sketch->GetEntity(predef.origin)->PointGetNum()
+                                 : sketch->GetEntity(predef.entityB)->FaceGetPointNum();
             point.construction = true;
             point.group = h;
             point.h = h.entity(2);
             entity->Add(&point);
 
             Entity wp = {};
+            wp.sketch = sketch;
             wp.type = Entity::Type::WORKPLANE;
             wp.normal = normal.h;
             wp.point[0] = point.h;
@@ -863,25 +875,25 @@ void Group::Generate(EntityList *entity, ParamList *param)
                 hEntity he = e->h; e = NULL;
                 // As soon as I call CopyEntity, e may become invalid! That
                 // adds entities, which may cause a realloc.
-                CopyEntity(entity, SK.GetEntity(he), ai, REMAP_BOTTOM,
+                CopyEntity(sketch, entity, sketch->GetEntity(he), ai, REMAP_BOTTOM,
                     h.param(0), h.param(1), h.param(2),
                     NO_PARAM, NO_PARAM, NO_PARAM, NO_PARAM, NO_PARAM,
                     CopyAs::N_TRANS);
-                CopyEntity(entity, SK.GetEntity(he), af, REMAP_TOP,
+                CopyEntity(sketch, entity, sketch->GetEntity(he), af, REMAP_TOP,
                     h.param(0), h.param(1), h.param(2),
                     NO_PARAM, NO_PARAM, NO_PARAM, NO_PARAM, NO_PARAM,
                     CopyAs::N_TRANS);
-                MakeExtrusionLines(entity, he);
+                MakeExtrusionLines(sketch, entity, he);
             }
             // Remapped versions of that arbitrary point will be used to
             // provide points on the plane faces.
-            MakeExtrusionTopBottomFaces(entity, pt);
+            MakeExtrusionTopBottomFaces(sketch, entity, pt);
             return;
         }
 
         case Type::LATHE: {
-            Vector axis_pos = SK.GetEntity(predef.origin)->PointGetNum();
-            Vector axis_dir = SK.GetEntity(predef.entityB)->VectorGetNum();
+            Vector axis_pos = sketch->GetEntity(predef.origin)->PointGetNum();
+            Vector axis_dir = sketch->GetEntity(predef.entityB)->VectorGetNum();
 
             // Not using range-for here because we're changing the size of entity in the loop.
             for(i = 0; i < entity->n; i++) {
@@ -895,7 +907,7 @@ void Group::Generate(EntityList *entity, ParamList *param)
                 // adds entities, which may cause a realloc.
 
                 // this is the regular copy of all entities
-                CopyEntity(entity, SK.GetEntity(he), 0, REMAP_LATHE_START,
+                CopyEntity(sketch, entity, sketch->GetEntity(he), 0, REMAP_LATHE_START,
                     NO_PARAM, NO_PARAM, NO_PARAM,
                     NO_PARAM, NO_PARAM, NO_PARAM, NO_PARAM, NO_PARAM,
                     CopyAs::NUMERIC);
@@ -903,21 +915,21 @@ void Group::Generate(EntityList *entity, ParamList *param)
                 e = &(entity->Get(i)); // because we copied.
                 if (e->IsPoint()) {
                 // for points this copy is used for the circle centers
-                    CopyEntity(entity, SK.GetEntity(he), 0, REMAP_LATHE_ARC_CENTER,
+                    CopyEntity(sketch, entity, sketch->GetEntity(he), 0, REMAP_LATHE_ARC_CENTER,
                         NO_PARAM, NO_PARAM, NO_PARAM,
                         NO_PARAM, NO_PARAM, NO_PARAM, NO_PARAM, NO_PARAM,
                         CopyAs::NUMERIC);
-                    MakeLatheCircles(entity, param, he, axis_pos, axis_dir);
+                    MakeLatheCircles(sketch, entity, param, he, axis_pos, axis_dir);
                 };
-                MakeLatheSurfacesSelectable(entity, he, axis_dir);
+                MakeLatheSurfacesSelectable(sketch, entity, he, axis_dir);
             }
             return;
         }
 
         case Type::REVOLVE: {
             // this was borrowed from LATHE and ROTATE
-            Vector axis_pos = SK.GetEntity(predef.origin)->PointGetNum();
-            Vector axis_dir = SK.GetEntity(predef.entityB)->VectorGetNum();
+            Vector axis_pos = sketch->GetEntity(predef.origin)->PointGetNum();
+            Vector axis_dir = sketch->GetEntity(predef.entityB)->VectorGetNum();
 
             // The center of rotation
             AddParam(param, h.param(0), axis_pos.x);
@@ -950,27 +962,27 @@ void Group::Generate(EntityList *entity, ParamList *param)
                 e->CalculateNumerical(/*forExport=*/false);
                 hEntity he = e->h;
                 // one copy for each end of the revolved surface
-                CopyEntity(entity, e, ai, REMAP_LATHE_START, h.param(0),
+                CopyEntity(sketch, entity, e, ai, REMAP_LATHE_START, h.param(0),
                        h.param(1), h.param(2), h.param(3), h.param(4), h.param(5),
                        h.param(6), NO_PARAM, CopyAs::N_ROT_AA);
 
                 e = &(entity->Get(i)); // because we copied.
-                CopyEntity(entity, e, af, REMAP_LATHE_END, h.param(0),
+                CopyEntity(sketch, entity, e, af, REMAP_LATHE_END, h.param(0),
                        h.param(1), h.param(2), h.param(3), h.param(4), h.param(5),
                        h.param(6), NO_PARAM, CopyAs::N_ROT_AA);
 
                 // Arcs are not generated for revolve groups, for now, because our current arc
                 // entity is not chiral, and dragging a revolve may break the arc by inverting it.
                 // MakeLatheCircles(entity, param, he, axis_pos, axis_dir);
-                MakeLatheSurfacesSelectable(entity, he, axis_dir);
+                MakeLatheSurfacesSelectable(sketch, entity, he, axis_dir);
             }
-            MakeRevolveEndFaces(entity, pt, ai, af);
+            MakeRevolveEndFaces(sketch, entity, pt, ai, af);
             return;
         }
 
         case Type::HELIX:   {
-            Vector axis_pos = SK.GetEntity(predef.origin)->PointGetNum();
-            Vector axis_dir = SK.GetEntity(predef.entityB)->VectorGetNum();
+            Vector axis_pos = sketch->GetEntity(predef.origin)->PointGetNum();
+            Vector axis_dir = sketch->GetEntity(predef.entityB)->VectorGetNum();
 
             // The center of rotation
             AddParam(param, h.param(0), axis_pos.x);
@@ -1006,12 +1018,12 @@ void Group::Generate(EntityList *entity, ParamList *param)
                 e->CalculateNumerical(/*forExport=*/false);
 
                 // one copy for each end of the helix
-                CopyEntity(entity, e, ai, REMAP_LATHE_START, h.param(0),
+                CopyEntity(sketch, entity, e, ai, REMAP_LATHE_START, h.param(0),
                            h.param(1), h.param(2), h.param(3), h.param(4), h.param(5),
                            h.param(6), h.param(7), CopyAs::N_ROT_AXIS_TRANS);
 
                 e = &(entity->Get(i)); // because we copied.
-                CopyEntity(entity, e, af, REMAP_LATHE_END, h.param(0),
+                CopyEntity(sketch, entity, e, af, REMAP_LATHE_END, h.param(0),
                            h.param(1), h.param(2), h.param(3), h.param(4), h.param(5),
                            h.param(6), h.param(7), CopyAs::N_ROT_AXIS_TRANS);
 
@@ -1021,8 +1033,9 @@ void Group::Generate(EntityList *entity, ParamList *param)
                     Vector check = e->PointGetNum().Minus(axis_pos).Cross(axis_dir);
                     if (check.Dot(check) < LENGTH_EPS) {
                         //! @todo isn't this the same as &(ent[i])?
-                        Entity *ep = SK.GetEntity(e->h);
+                        Entity *ep = sketch->GetEntity(e->h);
                         Entity en = {};
+                        en.sketch = sketch;
                         // A point gets extruded to form a line segment
                         en.point[0] = Remap(ep->h, REMAP_LATHE_START);
                         en.point[1] = Remap(ep->h, REMAP_LATHE_END);
@@ -1035,13 +1048,13 @@ void Group::Generate(EntityList *entity, ParamList *param)
                     }
                 }
             }
-            MakeRevolveEndFaces(entity, pt, ai, af);
+            MakeRevolveEndFaces(sketch, entity, pt, ai, af);
             return;
         }
 
         case Type::TRANSLATE: {
             // inherit meshCombine from source group
-            Group *srcg = SK.GetGroup(opA);
+            Group *srcg = sketch->GetGroup(opA);
             meshCombine = srcg->meshCombine;
             // The translation vector
             AddParam(param, h.param(0), gp.x);
@@ -1060,7 +1073,7 @@ void Group::Generate(EntityList *entity, ParamList *param)
                     if(e->group != opA) continue;
 
                     e->CalculateNumerical(/*forExport=*/false);
-                    CopyEntity(entity, e,
+                    CopyEntity(sketch, entity, e,
                         a*2 - (subtype == Subtype::ONE_SIDED ? 0 : (n-1)),
                         (a == (n - 1)) ? REMAP_LAST : a,
                         h.param(0), h.param(1), h.param(2),
@@ -1072,7 +1085,7 @@ void Group::Generate(EntityList *entity, ParamList *param)
         }
         case Type::ROTATE: {
             // inherit meshCombine from source group
-            Group *srcg = SK.GetGroup(opA);
+            Group *srcg = sketch->GetGroup(opA);
             meshCombine = srcg->meshCombine;
             // The center of rotation
             AddParam(param, h.param(0), gc.x);
@@ -1096,7 +1109,7 @@ void Group::Generate(EntityList *entity, ParamList *param)
                     if(e->group != opA) continue;
 
                     e->CalculateNumerical(/*forExport=*/false);
-                    CopyEntity(entity, e,
+                    CopyEntity(sketch, entity, e,
                         a*2 - (subtype == Subtype::ONE_SIDED ? 0 : (n-1)),
                         (a == (n - 1)) ? REMAP_LAST : a,
                         h.param(0), h.param(1), h.param(2),
@@ -1153,7 +1166,7 @@ void Group::Generate(EntityList *entity, ParamList *param)
             // Not using range-for here because we're changing the size of entity in the loop.
             for(i = 0; i < impEntity.n; i++) {
                 Entity *ie = &(impEntity[i]);
-                CopyEntity(entity, ie, 0, 0,
+                CopyEntity(sketch, entity, ie, 0, 0,
                     h.param(0), h.param(1), h.param(2),
                     h.param(3), h.param(4), h.param(5), h.param(6), NO_PARAM,
                     CopyAs::N_ROT_TRANS);
@@ -1175,7 +1188,7 @@ void Group::AddEq(IdList<Equation,hEquation> *l, Expr *expr, int index) {
     l->Add(&eq);
 }
 
-void Group::GenerateEquations(IdList<Equation,hEquation> *l) {
+void Group::GenerateEquations(Sketch *sketch, IdList<Equation,hEquation> *l) {
     if(type == Type::LINKED) {
         // Normalize the quaternion
         ExprQuaternion q = {
@@ -1188,12 +1201,12 @@ void Group::GenerateEquations(IdList<Equation,hEquation> *l) {
         // The axis and center of rotation are specified numerically
 #define EC(x) (Expr::From(x))
 #define EP(x) (Expr::From(h.param(x)))
-        ExprVector orig = SK.GetEntity(predef.origin)->PointGetExprs();
+        ExprVector orig = sketch->GetEntity(predef.origin)->PointGetExprs();
         AddEq(l, (orig.x)->Minus(EP(0)), 0);
         AddEq(l, (orig.y)->Minus(EP(1)), 1);
         AddEq(l, (orig.z)->Minus(EP(2)), 2);
         // param 3 is the angle, which is free
-        Vector axis = SK.GetEntity(predef.entityB)->VectorGetNum();
+        Vector axis = sketch->GetEntity(predef.entityB)->VectorGetNum();
         axis = axis.WithMagnitude(1);
         AddEq(l, (EC(axis.x))->Minus(EP(4)), 3);
         AddEq(l, (EC(axis.y))->Minus(EP(5)), 4);
@@ -1211,7 +1224,7 @@ void Group::GenerateEquations(IdList<Equation,hEquation> *l) {
         if(predef.entityB != Entity::FREE_IN_3D) {
             // The extrusion path is locked along a line, normal to the
             // specified workplane. Don't constrain for skewed extrusions.
-            Entity *w = SK.GetEntity(predef.entityB);
+            Entity *w = sketch->GetEntity(predef.entityB);
             ExprVector u = w->Normal()->NormalExprsU();
             ExprVector v = w->Normal()->NormalExprsV();
             ExprVector extruden = {
@@ -1224,7 +1237,7 @@ void Group::GenerateEquations(IdList<Equation,hEquation> *l) {
         }
     } else if(type == Type::TRANSLATE) {
         if(predef.entityB != Entity::FREE_IN_3D) {
-            Entity *w = SK.GetEntity(predef.entityB);
+            Entity *w = sketch->GetEntity(predef.entityB);
             ExprVector n = w->Normal()->NormalExprsN();
             ExprVector trans;
             trans = ExprVector::From(h.param(0), h.param(1), h.param(2));
@@ -1263,13 +1276,14 @@ hEntity GroupFaceNamer::Name(hEntity input, int copy) {
 
 hEntity GroupFaceNamer::ExistingFace(hEntity input, int copy) {
     hEntity face = group->Remap(input, copy);
-    return SK.entity.FindByIdNoOops(face) ? face : Entity::NO_ENTITY;
+    return sketch->entity.FindByIdNoOops(face) ? face : Entity::NO_ENTITY;
 }
 
-void Group::MakeExtrusionLines(EntityList *el, hEntity in) {
-    Entity *ep = SK.GetEntity(in);
+void Group::MakeExtrusionLines(Sketch *sketch, EntityList *el, hEntity in) {
+    Entity *ep = sketch->GetEntity(in);
 
     Entity en = {};
+    en.sketch = sketch;
     if(ep->IsPoint()) {
         // A point gets extruded to form a line segment
         en.point[0] = Remap(ep->h, REMAP_TOP);
@@ -1283,8 +1297,8 @@ void Group::MakeExtrusionLines(EntityList *el, hEntity in) {
     } else if(ep->type == Entity::Type::LINE_SEGMENT) {
         // A line gets extruded to form a plane face; an endpoint of the
         // original line is a point in the plane, and the line is in the plane.
-        Vector a = SK.GetEntity(ep->point[0])->PointGetNum();
-        Vector b = SK.GetEntity(ep->point[1])->PointGetNum();
+        Vector a = sketch->GetEntity(ep->point[0])->PointGetNum();
+        Vector b = sketch->GetEntity(ep->point[1])->PointGetNum();
         Vector ab = b.Minus(a);
 
         en.param[0] = h.param(0);
@@ -1394,7 +1408,7 @@ void Group::MakeShellFaces(EntityList *el) {
     std::vector<hEntity> outer;
     for(const Entity &e : SK.entity) {
         if(!IsSolidFace(&e)) continue;
-        if(!SS.GroupsInOrder(e.group, h)) continue;
+        if(!SK.GroupsInOrder(e.group, h)) continue;
         outer.push_back(e.h);
     }
     for(hEntity he : outer) {
@@ -1415,7 +1429,7 @@ void Group::MakeShellFaces(EntityList *el) {
 // The direction an extrusion's side face is drafted along (the extrusion's), unit.
 static Vector DraftPull(const Entity *face) {
     Group *eg = SK.GetGroup(face->group);
-    return Vector::From(eg->h.param(0), eg->h.param(1), eg->h.param(2)).WithMagnitude(1);
+    return SK.VectorFrom(eg->h.param(0), eg->h.param(1), eg->h.param(2)).WithMagnitude(1);
 }
 
 // A draft's derived entities (AGENTS.md section 6): each drafted face, through its base line
@@ -1437,7 +1451,7 @@ void Group::MakeDraftFaces(EntityList *el) {
         // The drafted face's top edge: its base line (the sketch line, which the side face
         // was made from) raised to the extrusion's top, in by the height times tan(angle).
         Group *eg     = SK.GetGroup(f->group);
-        Vector extent = Vector::From(eg->h.param(0), eg->h.param(1), eg->h.param(2));
+        Vector extent = SK.VectorFrom(eg->h.param(0), eg->h.param(1), eg->h.param(2));
         bool   one    = eg->subtype == Subtype::ONE_SIDED || eg->subtype == Subtype::ONE_SKEWED;
         Vector up     = extent.ScaledBy(one ? 2 : 1);
         Vector a      = f->numPoint;
@@ -1912,10 +1926,12 @@ void Group::AddFeatureCircle(EntityList *el, Entity *e, int which, Vector axial,
     el->Add(&cv);
 }
 
-void Group::MakeLatheCircles(EntityList *el, ParamList *param, hEntity in, Vector pt, Vector axis) {
-    Entity *ep = SK.GetEntity(in);
+void Group::MakeLatheCircles(Sketch *sketch, EntityList *el, ParamList *param, hEntity in,
+                             Vector pt, Vector axis) {
+    Entity *ep = sketch->GetEntity(in);
 
     Entity en = {};
+    en.sketch = sketch;
     if(ep->IsPoint()) {
         // A point gets revolved to form an arc.
         en.point[0] = Remap(ep->h, REMAP_LATHE_ARC_CENTER);
@@ -1923,8 +1939,8 @@ void Group::MakeLatheCircles(EntityList *el, ParamList *param, hEntity in, Vecto
         en.point[2] = en.point[1]; //Remap(ep->h, REMAP_LATHE_END);
 
         // Get arc center and point on arc.
-        Entity *pc = SK.GetEntity(en.point[0]);
-        Entity *pp = SK.GetEntity(en.point[1]);
+        Entity *pc = sketch->GetEntity(en.point[0]);
+        Entity *pp = sketch->GetEntity(en.point[1]);
 
         // Project arc point to the revolution axis and use it for arc center.
         double k = pp->numPoint.Minus(pt).Dot(axis) / axis.Dot(axis);
@@ -1939,6 +1955,7 @@ void Group::MakeLatheCircles(EntityList *el, ParamList *param, hEntity in, Vecto
 
         // Generate a normal.
         Entity n = {};
+        n.sketch = sketch;
         n.workplane = en.workplane;
         n.h = Remap(ep->h, REMAP_PT_TO_NORMAL);
         n.group = en.group;
@@ -1959,14 +1976,16 @@ void Group::MakeLatheCircles(EntityList *el, ParamList *param, hEntity in, Vecto
     }
 }
 
-void Group::MakeLatheSurfacesSelectable(EntityList *el, hEntity in, Vector axis) {
-    Entity *ep = SK.GetEntity(in);
+void Group::MakeLatheSurfacesSelectable(Sketch *sketch, EntityList *el, hEntity in,
+                                        Vector axis) {
+    Entity *ep = sketch->GetEntity(in);
 
     Entity en = {};
+    en.sketch = sketch;
     if(ep->type == Entity::Type::LINE_SEGMENT) {
         // An axis-perpendicular line gets revolved to form a face.
-        Vector a = SK.GetEntity(ep->point[0])->PointGetNum();
-        Vector b = SK.GetEntity(ep->point[1])->PointGetNum();
+        Vector a = sketch->GetEntity(ep->point[0])->PointGetNum();
+        Vector b = sketch->GetEntity(ep->point[1])->PointGetNum();
         Vector u = b.Minus(a).WithMagnitude(1.0);
 
         // Check for perpendicularity: calculate cosine of the angle
@@ -1994,19 +2013,20 @@ void Group::MakeLatheSurfacesSelectable(EntityList *el, hEntity in, Vector axis)
 // For Revolve and Helix groups the end faces are remapped from an arbitrary
 // point on the sketch. We reference the transformed point but there is
 // no existing normal so we need to define the rotation and timesApplied.
-void Group::MakeRevolveEndFaces(EntityList *el, hEntity pt, int ai, int af)
+void Group::MakeRevolveEndFaces(Sketch *sketch, EntityList *el, hEntity pt, int ai, int af)
 {
     if(pt.v == 0) return;
-    Group *src = SK.GetGroup(opA);
+    Group *src = sketch->GetGroup(opA);
     Vector n = src->polyLoops.normal;
 
     // When there is no loop normal (e.g. if the loop is broken), use normal of workplane
     // as fallback, to avoid breaking constraints depending on the faces.
     if(n.Equals({0, 0, 0}) && src->type == Group::Type::DRAWING_WORKPLANE) {
-        n = SK.GetEntity(src->h.entity(0))->Normal()->NormalN();
+        n = sketch->GetEntity(src->h.entity(0))->Normal()->NormalN();
     }
 
     Entity en = {};
+    en.sketch = sketch;
     en.type = Entity::Type::FACE_ROT_NORMAL_PT;
     en.group = h;
     // The center of rotation
@@ -2031,19 +2051,20 @@ void Group::MakeRevolveEndFaces(EntityList *el, hEntity pt, int ai, int af)
     el->Add(&en);
 }
 
-void Group::MakeExtrusionTopBottomFaces(EntityList *el, hEntity pt)
+void Group::MakeExtrusionTopBottomFaces(Sketch *sketch, EntityList *el, hEntity pt)
 {
     if(pt.v == 0) return;
-    Group *src = SK.GetGroup(opA);
+    Group *src = sketch->GetGroup(opA);
     Vector n = src->polyLoops.normal;
 
     // When there is no loop normal (e.g. if the loop is broken), use normal of workplane
     // as fallback, to avoid breaking constraints depending on the faces.
     if(n.Equals({0, 0, 0}) && src->type == Group::Type::DRAWING_WORKPLANE) {
-        n = SK.GetEntity(src->h.entity(0))->Normal()->NormalN();
+        n = sketch->GetEntity(src->h.entity(0))->Normal()->NormalN();
     }
 
     Entity en = {};
+    en.sketch = sketch;
     en.type = Entity::Type::FACE_NORMAL_PT;
     en.group = h;
 
@@ -2057,13 +2078,14 @@ void Group::MakeExtrusionTopBottomFaces(EntityList *el, hEntity pt)
     el->Add(&en);
 }
 
-void Group::CopyEntity(EntityList *el,
+void Group::CopyEntity(Sketch *sketch, EntityList *el,
                        Entity *ep, int timesApplied, int remap,
                        hParam dx, hParam dy, hParam dz,
                        hParam qw, hParam qvx, hParam qvy, hParam qvz, hParam dist,
                        CopyAs as)
 {
     Entity en = {};
+    en.sketch = sketch;
     en.type = ep->type;
     en.extraPoints = ep->extraPoints;
     en.h = Remap(ep->h, remap);

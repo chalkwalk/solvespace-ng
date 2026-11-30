@@ -1041,7 +1041,7 @@ void GraphicsWindow::EnsureValidActives() {
             activeGroup = SS.CreateDefaultDrawingGroup();
             // We've created the default group, but not the workplane entity;
             // do it now so that drawing mode isn't switched to "Free in 3d".
-            SK.GetGroup(activeGroup)->Generate(&SK.entity, &SK.param);
+            SK.GetGroup(activeGroup)->Generate(&SK, &SK.entity, &SK.param);
         } else {
             activeGroup = SK.groupOrder[i];
         }
@@ -1054,7 +1054,7 @@ void GraphicsWindow::EnsureValidActives() {
         Entity *e = SK.entity.FindByIdNoOops(ActiveWorkplane());
         if(e) {
             hGroup hgw = e->group;
-            if(hgw != activeGroup && SS.GroupsInOrder(activeGroup, hgw)) {
+            if(hgw != activeGroup && SK.GroupsInOrder(activeGroup, hgw)) {
                 // The active workplane is in a group that comes after the
                 // active group; so any request or constraint will fail.
                 SetWorkplaneFreeIn3d();

@@ -35,6 +35,7 @@ set(testsuite_SOURCES
     core/paste/test.cpp
     core/path/test.cpp
     core/prune/test.cpp
+    core/sketch/test.cpp
     core/solver/test.cpp
     kernel/facenamer/test.cpp
     kernel/solvespace/test.cpp

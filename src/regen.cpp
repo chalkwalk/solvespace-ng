@@ -141,7 +141,7 @@ void SolveSpaceUI::SubmitBackgroundRegen(const std::vector<hGroup> &groups) {
         Group *g    = SK.GetGroup(hg);
         auto   item = std::make_unique<RegenItem>(g->FaceSnapshot());
         item->group = hg;
-        item->job   = g->BuildKernelJob();
+        item->job   = g->BuildKernelJob(&SK);
         KernelJob &job = item->job;
         if(job.loops) CopyLoops(job.loops, &item->loops);
         for(size_t i = 0; i < chain->items.size(); i++) {

@@ -521,7 +521,7 @@ static void DrawGroup(Group *g, std::function<void()> *run) {
 
     ImGui::Spacing();
     Option(_("show entities from this group"), g->visible, hg, GroupOption::VISIBLE, run);
-    if(!g->IsForcedToMeshBySource() && !g->IsTriangleMeshAssembly()) {
+    if(!g->IsForcedToMeshBySource(&SK) && !g->IsTriangleMeshAssembly()) {
         Option(_("force NURBS surfaces to triangle mesh"), g->forceToMesh, hg,
                GroupOption::FORCE_TO_MESH, run);
     } else {

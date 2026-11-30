@@ -16,14 +16,14 @@ std::string KernelProblem::Text() const {
                                                    : ssprintf(text.c_str(), count[0], count[1]);
 }
 
-void Group::AssembleLoops(bool *allClosed,
+void Group::AssembleLoops(Sketch *sketch, bool *allClosed,
                           bool *allCoplanar,
                           bool *allNonZeroLen)
 {
     SBezierList sbl = {};
 
     int i;
-    for(auto &e : SK.entity) {
+    for(auto &e : sketch->entity) {
         if(e.group != h)
             continue;
         if(e.construction)
@@ -62,7 +62,7 @@ void Group::AssembleLoops(bool *allClosed,
     sbl.Clear();
 }
 
-void Group::GenerateLoops() {
+void Group::GenerateLoops(Sketch *sketch) {
     polyLoops.Clear();
     bezierLoops.Clear();
     bezierOpens.Clear();
@@ -71,7 +71,7 @@ void Group::GenerateLoops() {
        type == Type::ROTATE || type == Type::TRANSLATE || type == Type::LINKED)
     {
         bool allClosed = false, allCoplanar = false, allNonZeroLen = false;
-        AssembleLoops(&allClosed, &allCoplanar, &allNonZeroLen);
+        AssembleLoops(sketch, &allClosed, &allCoplanar, &allNonZeroLen);
         if(!allNonZeroLen) {
             polyError.how = PolyError::ZERO_LEN_EDGE;
         } else if(!allCoplanar) {
@@ -122,10 +122,10 @@ static KernelCombine KernelCombineFor(Group::CombineAs how) {
     return KernelCombine::UNION;
 }
 
-KernelJob Group::BuildKernelJob() {
+KernelJob Group::BuildKernelJob(Sketch *sketch) {
     KernelJob job;
     job.color        = color;
-    job.forcedToMesh = IsForcedToMesh();
+    job.forcedToMesh = IsForcedToMesh(sketch);
     job.suppress     = suppress;
 
     Group *srcg = this;
@@ -134,7 +134,7 @@ KernelJob Group::BuildKernelJob() {
     // planar and not self-intersecting.
     bool haveSrc = true;
     if(type == Type::EXTRUDE || type == Type::LATHE || type == Type::REVOLVE) {
-        Group *src = SK.GetGroup(opA);
+        Group *src = sketch->GetGroup(opA);
         if(src->polyError.how != PolyError::GOOD) {
             haveSrc = false;
         }
@@ -143,7 +143,7 @@ KernelJob Group::BuildKernelJob() {
     if(type == Type::TRANSLATE || type == Type::ROTATE) {
         // A step and repeat gets merged against the group's previous group,
         // not our own previous group.
-        srcg = SK.GetGroup(opA);
+        srcg = sketch->GetGroup(opA);
         job.op               = type == Type::TRANSLATE ? KernelJob::Op::STEP_TRANSLATE
                                                        : KernelJob::Op::STEP_ROTATE;
         job.steps            = (int)valA;
@@ -153,14 +153,14 @@ KernelJob Group::BuildKernelJob() {
         job.sourceShell      = &srcg->thisShell;
         job.sourceMesh       = &srcg->thisMesh_; // as made: the kernel meshes a shape itself
         job.sourceShape      = srcg->thisShape;
-        job.stepTrans        = Vector::From(h.param(0), h.param(1), h.param(2));
+        job.stepTrans        = sketch->VectorFrom(h.param(0), h.param(1), h.param(2));
         if(type == Type::ROTATE) {
-            job.stepTheta = SK.GetParam(h.param(3))->val;
-            job.stepAxis  = Vector::From(h.param(4), h.param(5), h.param(6));
+            job.stepTheta = sketch->GetParam(h.param(3))->val;
+            job.stepAxis  = sketch->VectorFrom(h.param(4), h.param(5), h.param(6));
         }
     } else if(type == Type::EXTRUDE && haveSrc) {
-        Group *src = SK.GetGroup(opA);
-        Vector translate = Vector::From(h.param(0), h.param(1), h.param(2));
+        Group *src = sketch->GetGroup(opA);
+        Vector translate = sketch->VectorFrom(h.param(0), h.param(1), h.param(2));
         job.op    = KernelJob::Op::EXTRUDE;
         job.loops = &src->bezierLoops;
         if(subtype == Subtype::ONE_SIDED || subtype == Subtype::ONE_SKEWED) {
@@ -169,31 +169,31 @@ KernelJob Group::BuildKernelJob() {
             job.tbot = translate.ScaledBy(-1); job.ttop = translate.ScaledBy(1);
         }
         // The sides are named after the source sketch's line segments.
-        for(Entity &e : SK.entity) {
+        for(Entity &e : sketch->entity) {
             if(e.group != opA) continue;
             if(e.type != Entity::Type::LINE_SEGMENT) continue;
-            job.sideLines.push_back({ e.h, SK.GetEntity(e.point[0])->PointGetNum(),
-                                      SK.GetEntity(e.point[1])->PointGetNum() });
+            job.sideLines.push_back({ e.h, sketch->GetEntity(e.point[0])->PointGetNum(),
+                                      sketch->GetEntity(e.point[1])->PointGetNum() });
         }
     } else if((type == Type::LATHE || type == Type::REVOLVE || type == Type::HELIX) &&
               haveSrc) {
-        Group *src     = SK.GetGroup(opA);
+        Group *src     = sketch->GetGroup(opA);
         job.loops      = &src->bezierLoops;
-        job.axisPoint  = SK.GetEntity(predef.origin)->PointGetNum();
-        job.axis       = SK.GetEntity(predef.entityB)->VectorGetNum().WithMagnitude(1);
+        job.axisPoint  = sketch->GetEntity(predef.origin)->PointGetNum();
+        job.axis       = sketch->GetEntity(predef.entityB)->VectorGetNum().WithMagnitude(1);
         if(type == Type::LATHE) {
             job.op = KernelJob::Op::LATHE;
         } else if(type == Type::REVOLVE) {
             job.op = KernelJob::Op::REVOLVE;
-            job.anglef = SK.GetParam(h.param(3))->val * 4; // why the 4 is needed?
+            job.anglef = sketch->GetParam(h.param(3))->val * 4; // why the 4 is needed?
             if(subtype != Subtype::ONE_SIDED) {
                 job.anglef *= 0.5;
                 job.angles = -job.anglef;
             }
         } else {
             job.op = KernelJob::Op::HELIX;
-            job.anglef = SK.GetParam(h.param(3))->val * 4; // why the 4 is needed?
-            job.distf  = SK.GetParam(h.param(7))->val * 2; // dist is applied twice
+            job.anglef = sketch->GetParam(h.param(3))->val * 4; // why the 4 is needed?
+            job.distf  = sketch->GetParam(h.param(7))->val * 2; // dist is applied twice
             if(subtype != Subtype::ONE_SIDED) {
                 job.anglef *= 0.5;
                 job.angles = -job.anglef;
@@ -207,7 +207,7 @@ KernelJob Group::BuildKernelJob() {
         for(hEntity he : faces) job.faceNames.push_back(he.v);
         job.outlineOnly = featureOutline != 0;
         for(hEntity he : edges) {
-            Entity *e = SK.entity.FindByIdNoOops(he);
+            Entity *e = sketch->entity.FindByIdNoOops(he);
             if(e == nullptr) continue;
             SBezierList sbl = {};
             e->GenerateBezierCurves(&sbl);
@@ -242,7 +242,7 @@ KernelJob Group::BuildKernelJob() {
         Vector dir;
         double s0, s1;
         job.op    = KernelJob::Op::FIT;
-        job.loops = &SK.GetGroup(opA)->bezierLoops;
+        job.loops = &sketch->GetGroup(opA)->bezierLoops;
         FitExtrusion(&dir, &s0, &s1, &job.size);
         job.tbot = dir.ScaledBy(s0);
         job.ttop = dir.ScaledBy(s1);
@@ -263,7 +263,7 @@ KernelJob Group::BuildKernelJob() {
         job.op   = KernelJob::Op::HOLE;
         job.hole = hole;
         for(hEntity he : points) {
-            Entity *p = SK.entity.FindByIdNoOops(he);
+            Entity *p = sketch->entity.FindByIdNoOops(he);
             if(p == nullptr) continue;
             job.holes.push_back({ p->PointGetNum(), HoleDirection(p),
                                   Remap(he, REMAP_HOLE_SEAT).v });
@@ -272,10 +272,10 @@ KernelJob Group::BuildKernelJob() {
         job.op   = KernelJob::Op::DRAFT;
         job.size = atan(FeatureSize());
         for(hEntity he : faces) {
-            Entity *f = SK.entity.FindByIdNoOops(he);
+            Entity *f = sketch->entity.FindByIdNoOops(he);
             if(f == nullptr) continue;
-            Group *eg = SK.GetGroup(f->group);
-            Vector pull = Vector::From(eg->h.param(0), eg->h.param(1), eg->h.param(2));
+            Group *eg = sketch->GetGroup(f->group);
+            Vector pull = sketch->VectorFrom(eg->h.param(0), eg->h.param(1), eg->h.param(2));
             job.draftFaces.push_back({ he.v, Remap(he, REMAP_DRAFT_FACE).v, f->FaceGetPointNum(),
                                        pull.WithMagnitude(1) });
         }
@@ -295,16 +295,16 @@ KernelJob Group::BuildKernelJob() {
             if(job.impFaceNames.size() <= index) job.impFaceNames.resize(index + 1, 0);
             job.impFaceNames[index] = Remap(ie.h, 0).v;
         }
-        job.offset   = { SK.GetParam(h.param(0))->val, SK.GetParam(h.param(1))->val,
-                         SK.GetParam(h.param(2))->val };
-        job.q        = { SK.GetParam(h.param(3))->val, SK.GetParam(h.param(4))->val,
-                         SK.GetParam(h.param(5))->val, SK.GetParam(h.param(6))->val };
+        job.offset   = { sketch->GetParam(h.param(0))->val, sketch->GetParam(h.param(1))->val,
+                         sketch->GetParam(h.param(2))->val };
+        job.q        = { sketch->GetParam(h.param(3))->val, sketch->GetParam(h.param(4))->val,
+                         sketch->GetParam(h.param(5))->val, sketch->GetParam(h.param(6))->val };
         job.scale    = scale;
     }
 
     job.combine       = KernelCombineFor(srcg->meshCombine);
     job.sourceCombine = job.combine;
-    Group *prevg      = srcg->RunningMeshGroup();
+    Group *prevg      = srcg->RunningMeshGroup(sketch);
     // The first group of a part starts from nothing.
     static const SShell noShell = {};
     static const SMesh  noMesh  = {};
@@ -347,12 +347,14 @@ void Group::ApplyKernelResult(KernelResult *result) {
     displayDirty = true;
 }
 
-void Group::GenerateShellAndMesh() {
-    KernelJob      job = BuildKernelJob();
-    GroupFaceNamer namer(this);
+bool Group::GenerateShellAndMesh(Sketch *sketch) {
+    bool           prevBooleanFailed = booleanFailed;
+    KernelJob      job               = BuildKernelJob(sketch);
+    GroupFaceNamer namer(this, sketch);
     KernelResult   result;
     Kernel().Run(job, namer, &result);
     ApplyKernelResult(&result);
+    return booleanFailed != prevBooleanFailed;
 }
 
 void Group::GenerateDisplayItems() {
@@ -472,10 +474,10 @@ SOutlineList &Group::ShownOutlines() {
     return posed ? posedOutlines : displayOutlines;
 }
 
-Group *Group::PreviousGroup() const {
+Group *Group::PreviousGroup(Sketch *sketch) const {
     Group *prev = nullptr;
-    for(auto const &gh : SK.groupOrder) {
-        Group *g = SK.GetGroup(gh);
+    for(auto const &gh : sketch->groupOrder) {
+        Group *g = sketch->GetGroup(gh);
         if(g->h == h) {
             return prev;
         }
@@ -510,27 +512,31 @@ bool Group::HasRunningSolid() const {
     return runningShape || !runningMesh_.IsEmpty() || !runningShell.IsEmpty();
 }
 
-Group *Group::PreviousGroupInPart() const {
+Group *Group::PreviousGroupInPart(Sketch *sketch) const {
     Group *prev = nullptr;
-    for(auto const &gh : SK.groupOrder) {
-        Group *g = SK.GetGroup(gh);
+    for(auto const &gh : sketch->groupOrder) {
+        Group *g = sketch->GetGroup(gh);
         if(g->h == h) return prev;
         if(g->PartOf() == PartOf()) prev = g;
     }
     return nullptr;
 }
 
-Group *Group::RunningMeshGroup() const {
+Group *Group::RunningMeshGroup(Sketch *sketch) const {
     if(type == Type::TRANSLATE || type == Type::ROTATE) {
-        return SK.GetGroup(opA)->RunningMeshGroup();
+        return sketch->GetGroup(opA)->RunningMeshGroup(sketch);
     } else if(type == Type::SPLIT) {
         // Both halves are cut from the solid split.
-        return SK.GetGroup(opB);
+        return sketch->GetGroup(opB);
     } else {
         // Each part has its own solid (M4a).
-        return PreviousGroupInPart();
+        return PreviousGroupInPart(sketch);
     }
 }
+
+// The same in SK, the sketch being edited.
+Group *Group::PreviousGroupInPart() const { return PreviousGroupInPart(&SK); }
+Group *Group::RunningMeshGroup() const { return RunningMeshGroup(&SK); }
 
 bool Group::IsMeshGroup() {
     switch(type) {
