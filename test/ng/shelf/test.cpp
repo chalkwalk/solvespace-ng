@@ -75,3 +75,18 @@ TEST_CASE(features_have_their_own_shelf_block) {
         CHECK_TRUE(features->items[i].command == want[i]);
     }
 }
+
+// How the window starts: a touch screen always gets the tool shelf (it has no keys), whatever
+// its width (an unfolded phone, a tablet); only a narrow window hides the side panels.
+TEST_CASE(a_touch_screen_starts_with_the_shelf_at_any_width) {
+    StartLayout phone = ChooseStartLayout(400, /*touchScreen=*/true);
+    CHECK_TRUE(phone.compact && phone.shelf && phone.touch);
+    StartLayout unfolded = ChooseStartLayout(900, /*touchScreen=*/true);
+    CHECK_FALSE(unfolded.compact);
+    CHECK_TRUE(unfolded.shelf && unfolded.touch);
+    StartLayout desktop = ChooseStartLayout(1400, /*touchScreen=*/false);
+    CHECK_FALSE(desktop.compact || desktop.shelf || desktop.touch);
+    // A narrow desktop window is still taken for a phone, as before.
+    StartLayout narrow = ChooseStartLayout(500, /*touchScreen=*/false);
+    CHECK_TRUE(narrow.compact && narrow.shelf && narrow.touch);
+}

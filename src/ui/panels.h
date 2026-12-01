@@ -40,8 +40,7 @@ private:
 };
 
 // A phone-sized window (narrower than CompactWidth): the side panels start hidden, unless they
-// were shown before. Call before the panels' Load().
-constexpr float CompactWidth = 600;
+// were shown before. Call before the panels' Load(). (CompactWidth: ui/shelfmodel.h)
 void SetCompactLayout(bool compact);
 bool CompactLayout();
 

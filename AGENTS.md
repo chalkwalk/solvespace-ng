@@ -230,8 +230,10 @@ Panels since the keymap pass: `O` Outliner, `N` Properties, `F8` Problems.
 **Touch screens** (added 2026-10-23, for phones on the web build, as the classic web
 interface does it; `src/platform/sdl/touchgestures.h`): one finger is the left button (a tap
 clicks, a drag drags), two fingers pan and pinch to zoom, three orbit, and a long press is a
-right click (the context menu; it also ends a tool, as Esc does). A window narrower than
-600 px starts with the tool shelf shown and the Outliner and Properties hidden. Menus that
+right click (the context menu; it also ends a tool, as Esc does). A touch screen starts with
+the tool shelf shown at any width (on the web, when the browser's main pointer is coarse; added
+2026-11-30, when the owner's unfolded phone got the desktop layout with no tools), and a window
+narrower than 600 px also hides the Outliner and Properties (`ChooseStartLayout`). Menus that
 don't fit the menu bar go in a More menu. After a touch, the status bar shows the gestures
 instead of keys. On the web, a hidden HTML field brings up the phone's keyboard while an ImGui
 field is being typed in (`ngshell.html`). A phone's browser takes the page's WebGL context away

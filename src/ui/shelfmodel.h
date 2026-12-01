@@ -29,6 +29,19 @@ std::vector<ShelfSection> BuildShelf(const keymap::Keymap &keymap);
 // The shelf's icon for a command (for pies and menus); "" if it has none.
 std::string CommandIcon(Command c);
 
+// Narrower than this, a window is taken for a phone's.
+constexpr float CompactWidth = 600;
+
+// How a window starts. A touch screen has no keys, so it gets the tool shelf and the touch
+// hints in the status bar at any width; a window narrower than CompactWidth also hides the
+// side panels.
+struct StartLayout {
+    bool compact; // the side panels start hidden
+    bool shelf;   // the tool shelf is shown
+    bool touch;   // the status bar shows gestures
+};
+StartLayout ChooseStartLayout(float windowWidth, bool touchScreen);
+
 }
 }
 

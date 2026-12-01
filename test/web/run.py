@@ -123,6 +123,21 @@ def loads_on_a_phone(browser, url, devices):
     page.check_drawn("after taps")
 
 
+def a_wide_touch_screen_gets_the_tools(browser, url, devices):
+    # An unfolded phone or a tablet: as wide as a small desktop, but no keys. The tool shelf is
+    # shown, and the side panels stay.
+    wide = dict(devices[PHONE])
+    wide["viewport"] = wide["screen"] = {"width": 880, "height": 1000}
+    page = Page(browser, url, wide)
+    layout = page.page.evaluate("Module.ngStartLayout")
+    check(layout == {"compact": False, "shelf": True}, "started as %r" % layout)
+    page.check_no_errors("loading")
+    # A desktop of the same width (a mouse) keeps the shelf hidden.
+    page = Page(browser, url, {"viewport": {"width": 880, "height": 1000}})
+    layout = page.page.evaluate("Module.ngStartLayout")
+    check(layout == {"compact": False, "shelf": False}, "a desktop started as %r" % layout)
+
+
 def loads_on_a_desktop(browser, url, devices):
     page = Page(browser, url, {"viewport": {"width": 1280, "height": 800}})
     page.check_no_errors("loading")
@@ -189,7 +204,8 @@ def shows_an_uncaught_exception_on_the_page(browser, url, devices):
     check("a test of the panel" in panel.inner_text(), "the panel lacks the error")
 
 
-SCENARIOS = [loads_on_a_phone, loads_on_a_desktop, comes_back_after_losing_its_webgl_context,
+SCENARIOS = [loads_on_a_phone, loads_on_a_desktop, a_wide_touch_screen_gets_the_tools,
+             comes_back_after_losing_its_webgl_context,
              shows_a_crash_on_the_page_with_its_error, a_crash_report_names_the_functions,
              shows_an_uncaught_exception_on_the_page]
 

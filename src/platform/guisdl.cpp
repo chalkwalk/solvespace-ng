@@ -51,6 +51,7 @@
 #include "ui/menulayout.h"
 #include "ui/shortcuts.h"
 #include "ui/panels.h"
+#include "ui/shelfmodel.h"
 #include "ui/viewcube.h"
 #include "ui/uiactions.h"
 #include "ui/coreactions.h"
@@ -956,11 +957,25 @@ static void InitSdlWindowAndImGui() {
     gShowMenuBar = GetSettings()->ThawBool("NG_ShowMenuBar", true);
     int windowW = 0, windowH = 0;
     SDL_GetWindowSize(gSdlWindow, &windowW, &windowH);
-    Ui::SetCompactLayout(windowW > 0 && windowW < Ui::CompactWidth);
-    if(Ui::CompactLayout()) {
-        SS.showToolbar = true; // a phone has no keys: the tools at hand
-        Ui::SetTouchInput(true);
-    }
+    bool touchScreen = false;
+#if defined(__EMSCRIPTEN__)
+    // The browser says whether the main pointer is a finger (a phone or tablet, folded or not)
+    // rather than a mouse; a touchscreen laptop used with a mouse is a mouse.
+    touchScreen = EM_ASM_INT({
+        return window.matchMedia && window.matchMedia('(pointer: coarse)').matches ? 1 : 0;
+    });
+#endif
+    Ui::StartLayout layout = Ui::ChooseStartLayout((float)windowW, touchScreen);
+    Ui::SetCompactLayout(layout.compact);
+    if(layout.shelf) SS.showToolbar = true; // no keys: the tools at hand
+    if(layout.touch) Ui::SetTouchInput(true);
+#if defined(__EMSCRIPTEN__)
+    EM_ASM({
+        Module.ngStartLayout = {};
+        Module.ngStartLayout.compact = !!$0;
+        Module.ngStartLayout.shelf = !!$1;
+    }, layout.compact, layout.shelf);
+#endif
     Ui::InitNgUi();
     Ui::RegisterCoreUiActions(/*animate=*/true);
     Ui::Actions().Bind("ui.reload-keymap", [] { LoadKeymap(); }); // after a preset change

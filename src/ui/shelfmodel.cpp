@@ -83,5 +83,12 @@ std::vector<ShelfSection> BuildShelf(const keymap::Keymap &keymap) {
     return sections;
 }
 
+StartLayout ChooseStartLayout(float windowWidth, bool touchScreen) {
+    StartLayout l = {};
+    l.compact     = windowWidth > 0 && windowWidth < CompactWidth;
+    l.shelf = l.touch = l.compact || touchScreen;
+    return l;
+}
+
 }
 }
