@@ -107,6 +107,26 @@ TEST_CASE(ctrl_s_saves_through_the_file_dialog) {
     CHECK_FALSE(SS.unsaved);
 }
 
+// A name typed without its extension gets it after the dialog has checked for an existing
+// file: replacing the file with the extension still asks first.
+TEST_CASE(saving_as_a_name_without_its_extension_asks_before_replacing) {
+    CHECK_LOAD("line.slvs");
+    Platform::Path existing = Driver::ConfigDir().Join("kept.slvs");
+    WriteText(existing, "not a sketch: must survive\n");
+    DrawLine(Point2d::From(450, 520), Point2d::From(560, 520));
+    SS.saveFile.Clear();
+    Driver::QueueFile(Driver::ConfigDir().Join("kept")); // as typed, no .slvs
+    Driver::OnMessage([](const Driver::DialogRecord &) {
+        return Platform::MessageDialog::Response::NO; // keep it
+    });
+    Driver::Key("Ctrl+S");
+    CHECK_TRUE(Driver::Dialogs().size() == 2 && Driver::Dialogs()[1].kind == "message");
+    std::string text;
+    ReadFile(existing, &text);
+    CHECK_EQ_STR(text, "not a sketch: must survive\n");
+    CHECK_TRUE(SS.unsaved);
+}
+
 TEST_CASE(ctrl_n_asks_to_save_changes) {
     CHECK_LOAD("line.slvs");
     DrawLine(Point2d::From(450, 520), Point2d::From(560, 520));

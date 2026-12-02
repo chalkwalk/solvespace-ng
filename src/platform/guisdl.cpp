@@ -698,9 +698,9 @@ public:
         if(gDriver) {
             gDialogs.push_back({ isSave ? "save" : "open", title, filename.raw });
             if(gQueuedFiles.empty()) return false;
-            filename = gQueuedFiles.front();
+            std::string chosen = gQueuedFiles.front().raw;
             gQueuedFiles.pop_front();
-            return true;
+            return Chosen(chosen, /*filter=*/-1);
         }
 #if defined(__EMSCRIPTEN__)
         return isSave ? AskWebSaveName(title, filters, &filename) : PickWebFile(&filename);
@@ -740,10 +740,40 @@ public:
         }
         RunNestedLoop([&] { return result.done.load(); });
 
-        std::lock_guard<std::mutex> lock(result.mutex);
-        if(result.path.empty()) return false;
-        std::string chosen = result.path;
-        if(isSave) chosen = EnsureExtension(chosen, filters, result.filter);
+        std::string chosen;
+        int         filter;
+        {
+            std::lock_guard<std::mutex> lock(result.mutex);
+            chosen = result.path;
+            filter = result.filter;
+        }
+        if(chosen.empty()) return false;
+        return Chosen(chosen, filter);
+    }
+
+    // A save's name gets the filter's extension when typed without one. The dialog checked
+    // the name as typed for an existing file, so replacing the file with the extension
+    // asks here.
+    bool Chosen(std::string chosen, int filter) {
+        if(isSave) {
+            std::string named = EnsureExtension(chosen, filters, filter);
+            if(named != chosen) {
+                if(FILE *f = OpenFile(Path::From(named), "rb")) {
+                    fclose(f);
+                    MessageDialogRef ask = CreateMessageDialog(nullptr);
+                    ask->SetType(MessageDialog::Type::QUESTION);
+                    ask->SetTitle(C_("title", "Replace File"));
+                    ask->SetMessage(ssprintf(_("“%s” already exists."),
+                                             Path::From(named).FileName().c_str()));
+                    ask->SetDescription(_("Do you want to replace it?"));
+                    ask->AddButton(C_("button", "&Replace"), MessageDialog::Response::YES);
+                    ask->AddButton(C_("button", "&Cancel"), MessageDialog::Response::CANCEL,
+                                   /*isDefault=*/true);
+                    if(ask->RunModal() != MessageDialog::Response::YES) return false;
+                }
+            }
+            chosen = named;
+        }
         filename = Path::From(chosen);
         return true;
     }
@@ -762,11 +792,15 @@ FileDialogRef CreateSaveFileDialog(WindowRef parentWindow) {
 //-----------------------------------------------------------------------------
 
 std::vector<Path> GetFontFiles() {
-    std::vector<std::string> roots;
+    // As std::filesystem paths, and back to UTF-8: on Windows a narrow string is the ANSI
+    // code page, which a user folder named outside it (José, say) doesn't survive.
+    std::vector<std::filesystem::path> roots;
 #if defined(_WIN32)
-    if(const char *windir = getenv("WINDIR")) roots.push_back(std::string(windir) + "\\Fonts");
-    if(const char *local = getenv("LOCALAPPDATA")) {
-        roots.push_back(std::string(local) + "\\Microsoft\\Windows\\Fonts");
+    if(const wchar_t *windir = _wgetenv(L"WINDIR")) {
+        roots.push_back(std::filesystem::path(windir) / L"Fonts");
+    }
+    if(const wchar_t *local = _wgetenv(L"LOCALAPPDATA")) {
+        roots.push_back(std::filesystem::path(local) / L"Microsoft" / L"Windows" / L"Fonts");
     }
 #elif defined(__APPLE__)
     roots = { "/System/Library/Fonts", "/Library/Fonts" };
@@ -779,14 +813,17 @@ std::vector<Path> GetFontFiles() {
     }
 #endif
     std::vector<Path> fonts;
-    for(const std::string &root : roots) {
+    for(const std::filesystem::path &root : roots) {
         std::error_code ec;
         auto it = std::filesystem::recursive_directory_iterator(
             root, std::filesystem::directory_options::skip_permission_denied, ec);
         for(; !ec && it != std::filesystem::recursive_directory_iterator(); it.increment(ec)) {
-            std::string ext = it->path().extension().string();
+            std::u8string ext8 = it->path().extension().u8string();
+            std::string   ext(ext8.begin(), ext8.end());
             for(char &c : ext) c = (char)tolower((unsigned char)c);
-            if(ext == ".ttf" || ext == ".otf") fonts.push_back(Path::From(it->path().string()));
+            if(ext != ".ttf" && ext != ".otf") continue;
+            std::u8string utf8 = it->path().u8string();
+            fonts.push_back(Path::From(std::string(utf8.begin(), utf8.end())));
         }
     }
     return fonts;
@@ -849,8 +886,7 @@ static void LoadKeymap() {
     Ui::SetKeymapWriter([](const std::string &text) {
         Path path = PrefDir().Join("keymap.txt");
         if(text.empty()) {
-            std::error_code ec;
-            std::filesystem::remove(path.raw, ec);
+            RemoveFile(path); // UTF-8 on Windows too, unlike std::filesystem's narrow paths
         } else {
             WriteFile(path, "# SolveSpace NG keys, changed in Help > Keyboard Shortcuts. This "
                             "file replaces the\n# preset's keys; without it, the preset's are "
@@ -1975,9 +2011,8 @@ void BeginCase() {
     gDriverMods    = SDL_KMOD_NONE;
     gDriverButtons = 0;
     gSettings.reset(); // first: it saves itself when destroyed
-    std::error_code ec;
-    std::filesystem::remove(PrefDir().Join("settings.txt").raw, ec);
-    std::filesystem::remove(PrefDir().Join("keymap.txt").raw, ec);
+    RemoveFile(PrefDir().Join("settings.txt"));
+    RemoveFile(PrefDir().Join("keymap.txt"));
 }
 
 std::vector<std::string> EndCase() {
