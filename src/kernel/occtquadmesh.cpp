@@ -283,6 +283,7 @@ struct QuadMesher {
     // Delaunay by flipping, and pairs of triangles that make a good quad joined (#13: notched
     // strips were long slivers). False if it won't go.
     bool EarClip(std::vector<WirePoint> poly) {
+        if(poly.size() < 3) return false;
         auto cross = [](gp_XY a, gp_XY b, gp_XY c) { return (b - a) ^ (c - b); };
         double area = 0, size = 0;
         std::map<int, gp_XY> uv;

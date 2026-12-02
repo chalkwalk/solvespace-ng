@@ -239,10 +239,16 @@ void CarryNames(Op &op, const std::vector<const FaceMap *> &inputs, FaceMap *out
     for(const FaceMap *in : inputs) {
         for(FaceMap::Iterator it(*in); it.More(); it.Next()) {
             const TopTools_ListOfShape &modified = op.Modified(it.Key());
+            // A face two inputs merged into (coplanar faces, simplified) keeps the first
+            // input's name: the earlier body's, which later sketches were made on.
             if(modified.IsEmpty()) {
-                if(!op.IsDeleted(it.Key())) out->Bind(it.Key(), it.Value());
+                if(!op.IsDeleted(it.Key()) && !out->IsBound(it.Key())) {
+                    out->Bind(it.Key(), it.Value());
+                }
             } else {
-                for(const TopoDS_Shape &m : modified) out->Bind(m, it.Value());
+                for(const TopoDS_Shape &m : modified) {
+                    if(!out->IsBound(m)) out->Bind(m, it.Value());
+                }
             }
         }
     }
@@ -296,6 +302,12 @@ bool Boolean(KernelCombine how, const KernelShape &a, const KernelShape &b, Kern
     if(!op->IsDone() || op->HasErrors()) return false;
     op->SimplifyResult();
     out->shape = op->Shape();
+    // Nothing left (a cut through everything, an intersection of solids that don't meet):
+    // no body, rather than an empty compound later groups would take for one.
+    if(!TopExp_Explorer(out->shape, TopAbs_FACE).More()) {
+        out->shape.Nullify();
+        return true;
+    }
     CarryNames(*op, { &a.faces, &b.faces }, &out->faces);
     return true;
 }
@@ -1125,11 +1137,21 @@ std::vector<Vector> DowelPoints(const TopoDS_Shape &solid, const gp_Pln &pln, do
             BRepExtrema_DistShapeShape dist(BRepBuilderAPI_MakeVertex(q).Vertex(), edges);
             return dist.IsDone() ? dist.Value() : -1.0;
         };
-        // The region's half-length along the axis, each way from the centre.
-        double step = std::max(clear / 16, 1e-3), l[2] = { 0, 0 };
+        // The region's half-length along the axis, each way from the centre: in strides of
+        // half the clearance (a gap narrower than that can't hold a dowel anyway), the last
+        // one halved down to a sixteenth of it. Only the classifier: the distance to the
+        // edges is slow, and a long part took thousands of steps.
+        auto in = [&](const gp_Pnt &q) {
+            return BRepClass_FaceClassifier(face, q, 1e-7).State() == TopAbs_IN;
+        };
+        double stride = std::max(clear / 2, 1e-3), fine = std::max(clear / 16, 1e-3);
+        double l[2] = { 0, 0 };
         for(int s = 0; s < 2; s++) {
             gp_Vec dir = s == 0 ? a : a.Reversed();
-            while(l[s] < reach && inside(c.Translated(dir * (l[s] + step))) >= 0) l[s] += step;
+            while(l[s] < reach && in(c.Translated(dir * (l[s] + stride)))) l[s] += stride;
+            for(double h = stride / 2; h >= fine - 1e-12; h /= 2) {
+                if(in(c.Translated(dir * (l[s] + h)))) l[s] += h;
+            }
         }
         double along = std::min(l[0], l[1]) - clear;
         gp_Pnt p0 = c.Translated(a * along), p1 = c.Translated(a * -along);

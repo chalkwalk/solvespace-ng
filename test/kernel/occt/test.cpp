@@ -249,3 +249,72 @@ TEST_CASE(a_solid_occt_cannot_make_is_a_problem_not_an_exception) {
     CHECK_FALSE(result.problem.empty()); // says why, in Problems
     result.Clear();
 }
+
+// Intersecting with a solid it doesn't meet leaves nothing: no body, not an empty compound
+// the next groups take for one.
+TEST_CASE(an_empty_boolean_result_is_no_body) {
+    CHECK_LOAD("box.slvs");
+    Group *g = nullptr;
+    for(Group &gi : SK.group) {
+        if(gi.type == Group::Type::EXTRUDE) g = &gi;
+    }
+    CHECK_TRUE(g != nullptr);
+    KernelJob job = g->BuildKernelJob(&SK);
+    auto far      = std::make_shared<KernelShape>();
+    far->shape    = BRepPrimAPI_MakeBox(gp_Pnt(100, 100, 100), 5, 5, 5).Shape();
+    job.prevShape = far;
+    job.combine   = KernelCombine::INTERSECTION;
+    SnapshotFaceNamer namer = g->FaceSnapshot();
+    KernelResult      result;
+    Kernel(KernelKind::OCCT).Run(job, namer, &result);
+    CHECK_FALSE(result.running.booleanFailed);
+    CHECK_TRUE(!result.running.shape || result.running.shape->shape.IsNull());
+    result.Clear();
+}
+
+#include "../../group/features.h"
+
+// A block added against the box's side: their tops, coplanar, merge into one face, which
+// keeps the box's name (the earlier body's), so what was sketched on the top stays there.
+TEST_CASE(a_merged_coplanar_face_keeps_the_earlier_bodys_name) {
+    CHECK_LOAD("box.slvs");
+    SS.SetKernel(KernelKind::OCCT);
+    SS.GenerateAll(SolveSpaceUI::Generate::ALL);
+    hEntity top  = Extrusion()->Remap(Entity::NO_ENTITY, Group::REMAP_TOP);
+    hEntity side = Extrusion()->Remap(hRequest{ 6 }.entity(0), Group::REMAP_LINE_TO_FACE);
+    CHECK_TRUE(SK.entity.FindByIdNoOops(side) != nullptr);
+    SS.GW.projRight = Vector::From(0, 1, 0);
+    SS.GW.projUp    = Vector::From(0, 0, 1);
+    Select({ side });
+    Group::MenuGroup(Command::GROUP_WRKPL);
+    SS.GenerateAll(SolveSpaceUI::Generate::ALL);
+    Vector p[4] = { { 10, 0, 0 }, { 10, 20, 0 }, { 10, 20, 30 }, { 10, 0, 30 } };
+    hRequest l[4];
+    for(int i = 0; i < 4; i++) {
+        l[i] = SS.GW.AddRequest(Request::Type::LINE_SEGMENT, /*rememberForUndo=*/false);
+        SS.GenerateAll(SolveSpaceUI::Generate::ALL);
+        SK.GetEntity(l[i].entity(1))->PointForceTo(p[i]);
+        SK.GetEntity(l[i].entity(2))->PointForceTo(p[(i + 1) % 4]);
+    }
+    for(int i = 0; i < 4; i++) {
+        Constraint::ConstrainCoincident(l[i].entity(2), l[(i + 1) % 4].entity(1));
+    }
+    SS.GenerateAll(SolveSpaceUI::Generate::ALL);
+    Group::MenuGroup(Command::GROUP_EXTRUDE);
+    SS.GenerateAll(SolveSpaceUI::Generate::ALL);
+    Group *e = SK.GetGroup(SS.GW.activeGroup);
+    SK.GetParam(e->h.param(0))->val = 2.5;
+    SK.GetParam(e->h.param(1))->val = 0;
+    SK.GetParam(e->h.param(2))->val = 0;
+    SS.MarkGroupDirty(e->h);
+    SS.GenerateAll(SolveSpaceUI::Generate::ALL);
+    e = SK.GetGroup(SS.GW.activeGroup);
+    int onTop = 0, named = 0;
+    for(const STriangle &t : e->RunningMesh().l) {
+        if(t.Normal().WithMagnitude(1).z < 0.99 || fabs(t.a.z - 30) > 1e-6) continue;
+        onTop++;
+        named += t.meta.face == top.v;
+    }
+    CHECK_TRUE(onTop > 0);
+    CHECK_TRUE(named == onTop);
+}
