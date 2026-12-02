@@ -75,3 +75,21 @@ TEST_CASE(a_new_group_pruned_at_once_leaves_a_valid_active_group) {
     CHECK_TRUE(SS.TW.shown.screen != TextWindow::Screen::GROUP_INFO ||
                SK.group.FindByIdNoOops(SS.TW.shown.group) != NULL);
 }
+
+// Step Dimension changes its dimension a step a frame. A dimension deleted in the meantime
+// (undo, a prune) stops it: the steps went on through a pointer to where it had been, which
+// the next constraint added can take. In angle.slvs, constraint 6 is the 100 mm length.
+TEST_CASE(step_dimension_stops_when_its_dimension_is_gone) {
+    CHECK_LOAD("angle.slvs");
+    const hConstraint hlength = { 6 };
+    SS.TW.shown.constraint = hlength;
+    SS.TW.stepDim.finish   = 50;
+    SS.TW.stepDim.steps    = 10;
+    TextWindow::ScreenStepDimGo(0, 0);
+    SS.TW.stepDim.timer->onTimeout();
+    CHECK_TRUE(SS.TW.stepDim.step == 2);
+    CHECK_EQ_EPS(SK.GetConstraint(hlength)->valA, 95);
+    SK.constraint.RemoveById(hlength);
+    SS.TW.stepDim.timer->onTimeout();
+    CHECK_TRUE(SS.TW.stepDim.step == 2); // stopped
+}

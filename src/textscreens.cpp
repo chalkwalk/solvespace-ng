@@ -918,6 +918,9 @@ void TextWindow::ScreenStepDimGo(int link, uint32_t v) {
             SS.TW.stepDim.timer = Platform::CreateTimer();
         }
         SS.TW.stepDim.timer->onTimeout = [=] {
+            // Found again each step: the dimension can be deleted meanwhile (undo, a prune).
+            Constraint *c = SK.constraint.FindByIdNoOops(hc);
+            if(c == NULL) return;
             if(SS.TW.stepDim.step <= SS.TW.stepDim.steps) {
                 c->valA = start + ((finish - start)*SS.TW.stepDim.step)/SS.TW.stepDim.steps;
                 SS.MarkGroupDirty(c->group);
