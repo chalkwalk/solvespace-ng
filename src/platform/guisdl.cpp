@@ -1696,7 +1696,10 @@ static void ShowSoftKeyboard() {
 static void RenderFrame() {
     if(!gSdlWindow) return;
 #if defined(__EMSCRIPTEN__)
-    if(gGlContextLost) return; // until the browser gives it back
+    if(gGlContextLost) {
+        gNeedsFrame = false; // idle until the browser gives it back (that asks for a frame)
+        return;
+    }
 #endif
     gNeedsFrame = false;
 

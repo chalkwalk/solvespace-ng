@@ -39,8 +39,9 @@ static void Display(std::function<void()> *run) {
         if((i + 1) % 4 != 0 && i + 1 < SS.MODEL_COLORS) ImGui::SameLine();
     }
     Field(_("chord tolerance (%)"), "##chord-tolerance", Setting::CHORD_TOLERANCE, run);
+    Group *active = SK.group.FindByIdNoOops(SS.GW.activeGroup);
     ImGui::TextDisabled(_("%g mm, %d triangles"), SS.chordTolCalculated,
-                        SK.GetGroup(SS.GW.activeGroup)->displayMesh.l.n);
+                        active ? active->displayMesh.l.n : 0);
     Field(_("max piecewise linear segments"), "##max-segments", Setting::MAX_SEGMENTS, run);
     Field(_("snap grid spacing"), "##grid-spacing", Setting::GRID_SPACING, run);
     Field(_("digits after the decimal point (distances)"), "##digits",

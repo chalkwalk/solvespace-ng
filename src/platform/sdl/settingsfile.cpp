@@ -2,6 +2,9 @@
 // Platform::Settings stored as a key=value text file, for the SDL backend.
 //-----------------------------------------------------------------------------
 #include "platform/sdl/settingsfile.h"
+#if defined(WIN32)
+#   include <windows.h>
+#endif
 
 namespace SolveSpace {
 namespace Platform {
@@ -54,8 +57,15 @@ bool SettingsFile::Save() {
     for(const auto &kv : values) data += kv.first + "=" + Escape(kv.second) + "\n";
     Path tmp = Path::From(path.raw + ".tmp");
     if(!WriteFile(tmp, data)) return false;
-    remove(path.raw.c_str()); // rename() can't overwrite on Windows
+    // Replace the old file in one step, so a crash never leaves no settings at all.
+#if defined(WIN32)
+    if(!MoveFileExW(Widen(tmp.raw).c_str(), Widen(path.raw).c_str(),
+                    MOVEFILE_REPLACE_EXISTING)) {
+        return false;
+    }
+#else
     if(rename(tmp.raw.c_str(), path.raw.c_str()) != 0) return false;
+#endif
     dirty = false;
     return true;
 }
