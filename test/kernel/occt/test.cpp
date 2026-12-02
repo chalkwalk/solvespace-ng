@@ -224,3 +224,28 @@ TEST_CASE(kernel_outlines_match_the_mesh_search) {
     }
     RegenerateWith(KernelKind::SOLVESPACE);
 }
+
+// Open CASCADE reports what it can't make by throwing; a failure must become a problem on
+// the group, not an exception out of the kernel (which, on the worker, ends the app).
+// box.slvs: a 10 x 20 x 30 box, extruded.
+TEST_CASE(a_solid_occt_cannot_make_is_a_problem_not_an_exception) {
+    CHECK_LOAD("box.slvs");
+    Group *g = nullptr;
+    for(Group &gi : SK.group) {
+        if(gi.type == Group::Type::EXTRUDE) g = &gi;
+    }
+    CHECK_TRUE(g != nullptr);
+    KernelJob job = g->BuildKernelJob(&SK);
+    job.ttop      = job.tbot; // no depth: OCCT can't make a prism of it
+    SnapshotFaceNamer namer = g->FaceSnapshot();
+    KernelResult      result;
+    bool              threw = false;
+    try {
+        Kernel(KernelKind::OCCT).Run(job, namer, &result);
+    } catch(...) {
+        threw = true;
+    }
+    CHECK_FALSE(threw);
+    CHECK_FALSE(result.problem.empty()); // says why, in Problems
+    result.Clear();
+}

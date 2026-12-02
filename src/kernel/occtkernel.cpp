@@ -1520,7 +1520,26 @@ std::shared_ptr<KernelShape> PlaceLinked(const KernelJob &job) {
 
 class OcctKernel final : public IKernel {
 public:
+    // Open CASCADE reports what it can't make (a prism of no depth, a wire it can't close)
+    // by throwing. The group keeps the solid before it and says why, as a failed boolean does.
     void Run(const KernelJob &job, FaceNamer &namer, KernelResult *result) override {
+        try {
+            RunUnguarded(job, namer, result);
+        } catch(const Standard_Failure &) {
+            Failed(job, result);
+        } catch(const std::exception &) {
+            Failed(job, result);
+        }
+    }
+
+    static void Failed(const KernelJob &job, KernelResult *result) {
+        result->Clear();
+        result->problem = N_("Open CASCADE couldn't make this group's solid");
+        result->running.booleanFailed = !IsEmpty(job.prevShape);
+        Finish(job, job.prevShape, result);
+    }
+
+    void RunUnguarded(const KernelJob &job, FaceNamer &namer, KernelResult *result) {
         result->Clear();
         bool prevHasBody = !job.prevMesh->IsEmpty() || !job.prevShell->IsEmpty() ||
                            !IsEmpty(job.prevShape);
