@@ -970,6 +970,7 @@ public:
     bool   ParseJointValue(hJoint hj, const std::string &text, double *value, int dof = 0);
     std::string JointValueString(hJoint hj, double value, int dof = 0);
     void   PruneJoints(); // those whose entities or parts are gone
+    bool   PruneJointsOnce(); // one pass; true if any went
     // Turns or slides a joint across its range (its limits, else a full turn) and measures
     // how close the parts it moves come to the others (B-reps, Open CASCADE): the smallest
     // gap and the joint value there, and the ranges where they touch or overlap.

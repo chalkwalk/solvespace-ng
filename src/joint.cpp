@@ -130,6 +130,24 @@ static std::vector<std::pair<hJoint, double>> Coupled(hJoint hj) {
     return out;
 }
 
+// The range of hj's motion dof that keeps every coupled joint within its limits; false when
+// none limits it. lo > hi when no value suits them all.
+static bool CoupledRange(const std::vector<std::pair<hJoint, double>> &coupled, int dof,
+                         double *lo, double *hi) {
+    bool limited = false;
+    *lo          = VERY_NEGATIVE;
+    *hi          = VERY_POSITIVE;
+    for(const auto &[h, k] : coupled) {
+        Joint *c = SK.GetJoint(h);
+        if(!c->limited[dof] || k == 0) continue;
+        double a = c->lo[dof] / k, b = c->hi[dof] / k;
+        *lo     = std::max(*lo, std::min(a, b));
+        *hi     = std::min(*hi, std::max(a, b));
+        limited = true;
+    }
+    return limited;
+}
+
 // A gear or rack coupling between the joints moving the two picked entities' parts.
 static hJoint MakeCoupling(const std::vector<hEntity> &picked) {
     hJoint joint[2] = {};
@@ -162,12 +180,27 @@ static hJoint MakeCoupling(const std::vector<hEntity> &picked) {
     bool    ca = ea->IsCircle() || ea->type == Entity::Type::ARC_OF_CIRCLE;
     bool    cb = eb->IsCircle() || eb->type == Entity::Type::ARC_OF_CIRCLE;
     double  ratio = 1;
+    // Signs: each joint's value turns or slides along its own axis, so gears whose axes
+    // point opposite turn the same way in values; a rack moves the way the pinion's rim
+    // does where it meets the rack.
+    Vector pa, da, pb, db;
+    bool   axes = Joint::AxisOf(ja->axisA, &pa, &da) && Joint::AxisOf(jb->axisA, &pb, &db);
+    auto rackSign = [&](Entity *pinion, Vector turnAxis, Entity *rack, Vector slide) {
+        if(!axes || rack->type != Entity::Type::LINE_SEGMENT) return 1.0;
+        Vector c  = SK.GetEntity(pinion->point[0])->PointGetNum();
+        Vector r0 = SK.GetEntity(rack->point[0])->PointGetNum();
+        Vector r1 = SK.GetEntity(rack->point[1])->PointGetNum();
+        Vector n  = c.ClosestPointOnLine(r0, r1.Minus(r0)).Minus(c);
+        double s  = turnAxis.Cross(n).Dot(slide);
+        return s < 0 ? -1.0 : 1.0;
+    };
     if(ja->IsAngle(0) && jb->IsAngle(0) && ca && cb) {
         ratio = -ea->CircleGetRadiusNum() / eb->CircleGetRadiusNum();
+        if(axes && da.Dot(db) < 0) ratio = -ratio;
     } else if(ja->IsAngle(0) && !jb->IsAngle(0) && ca) {
-        ratio = ea->CircleGetRadiusNum() * PI / 180;
+        ratio = ea->CircleGetRadiusNum() * PI / 180 * rackSign(ea, da, eb, db);
     } else if(!ja->IsAngle(0) && jb->IsAngle(0) && cb) {
-        ratio = 180 / (PI * eb->CircleGetRadiusNum());
+        ratio = 180 / (PI * eb->CircleGetRadiusNum()) * rackSign(eb, db, ea, da);
     }
     SS.UndoRemember();
     int n = 1;
@@ -292,14 +325,8 @@ void SolveSpaceUI::SetJointValue(hJoint hj, double value, bool remember, int dof
     // Motion 0 moves the joints geared to it too: within every one's limits.
     std::vector<std::pair<hJoint, double>> moved = { { hj, 1 } };
     if(dof == 0) moved = Coupled(hj);
-    double lo = VERY_NEGATIVE, hi = VERY_POSITIVE;
-    for(const auto &[h, k] : moved) {
-        Joint *c = SK.GetJoint(h);
-        if(!c->limited[dof] || k == 0) continue;
-        double a = c->lo[dof] / k, b = c->hi[dof] / k;
-        lo = std::max(lo, std::min(a, b));
-        hi = std::min(hi, std::max(a, b));
-    }
+    double lo, hi;
+    CoupledRange(moved, dof, &lo, &hi);
     if(lo > hi) return; // no value suits them all
     value       = std::max(lo, std::min(hi, value));
     bool change = false;
@@ -334,6 +361,8 @@ void SolveSpaceUI::SetJointLimits(hJoint hj, bool limited, double lo, double hi,
     j->lo[dof]      = lo;
     j->hi[dof]      = hi;
     j->value[dof]   = j->Clamp(j->value[dof], dof);
+    // The joints geared to it fall into step, within their own limits.
+    if(dof == 0) SetJointValue(hj, j->value[0], /*remember=*/false);
     GW.Invalidate();
     ScheduleShowTW();
 }
@@ -384,6 +413,13 @@ void SolveSpaceUI::DesignPose() {
 }
 
 void SolveSpaceUI::PruneJoints() {
+    // Until nothing more goes: a coupling goes with a joint removed in the pass before.
+    for(bool any = true; any;) {
+        any = PruneJointsOnce();
+    }
+}
+
+bool SolveSpaceUI::PruneJointsOnce() {
     SK.joint.ClearTags();
     bool any = false;
     for(Joint &j : SK.joint) {
@@ -409,6 +445,7 @@ void SolveSpaceUI::PruneJoints() {
         }
     }
     if(any) SK.joint.RemoveTagged();
+    return any;
 }
 
 // The parts a joint moves: its child and the parts under it.
@@ -481,8 +518,16 @@ SolveSpaceUI::ClearanceSweep SolveSpaceUI::SweepClearance(hJoint hj, int samples
     FlushRegeneration();
     Joint *j = SK.joint.FindByIdNoOops(hj);
     if(j == nullptr || dof < 0 || dof >= j->Motions()) return sweep;
-    bool   revolute = j->IsAngle(dof), limited = j->limited[dof];
-    double lo = j->lo[dof], hi = j->hi[dof];
+    // Motion 0 turns the joints geared to it too, and their limits bound it.
+    std::vector<std::pair<hJoint, double>> coupled = { { hj, 1 } };
+    if(dof == 0) coupled = Coupled(hj);
+    bool   revolute = j->IsAngle(dof);
+    double lo, hi;
+    bool   limited = CoupledRange(coupled, dof, &lo, &hi);
+    if(limited && lo > hi) {
+        sweep.text = _("The geared joints' limits leave no range to sweep.");
+        return sweep;
+    }
     if(!limited) {
         if(!revolute) {
             sweep.text = _("Set the slide's limits first: the sweep runs between them.");
@@ -491,9 +536,6 @@ SolveSpaceUI::ClearanceSweep SolveSpaceUI::SweepClearance(hJoint hj, int samples
         lo = 0;
         hi = 360;
     }
-    // Motion 0 turns the joints geared to it too.
-    std::vector<std::pair<hJoint, double>> coupled = { { hj, 1 } };
-    if(dof == 0) coupled = Coupled(hj);
     std::vector<Group *> moving, still;
     for(hPart hp : PartOrder()) {
         Group *g = PartSolid(hp);

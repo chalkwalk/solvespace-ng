@@ -28,7 +28,7 @@ hEntity Circle(Vector centre, double r) {
 // On the box's top: two axles (the box's part), gear A (r 2) on the first and gear B (r 4)
 // on the second, each its own part turning on its axle, and a rack sliding along the front.
 struct Train {
-    hEntity a, b, rackLine;
+    hEntity a, b, rackLine, rail;
     hJoint  ja, jb, jr;
     hPart   pa, pb, pr;
 };
@@ -56,7 +56,8 @@ Train MakeTrain() {
     Select({ axleB, t.b });
     t.jb = SS.MakeJoint(Joint::Type::REVOLUTE);
     Select({ rail, t.rackLine });
-    t.jr = SS.MakeJoint(Joint::Type::SLIDER);
+    t.jr   = SS.MakeJoint(Joint::Type::SLIDER);
+    t.rail = rail;
     return t;
 }
 
@@ -139,4 +140,48 @@ TEST_CASE(a_coupling_survives_save_and_goes_with_its_joints) {
     SS.DeleteJoint(t.ja);
     CHECK_TRUE(SK.joint.FindByIdNoOops(g) == nullptr);
     CHECK_TRUE(SK.joint.FindByIdNoOops(t.jb) != nullptr);
+}
+
+// A rack on the far side of its pinion moves the other way for the same turn.
+TEST_CASE(a_rack_beyond_its_pinion_slides_the_other_way) {
+    CHECK_LOAD("box.slvs");
+    Train t = MakeTrain();
+    Select({ Cap(Group::REMAP_TOP) });
+    SS.NewPart();
+    hEntity far = AddLine({ 0, 7, 30 }, { 10, 7, 30 }).entity(0); // above gear A (y 5, r 2)
+    Select({ t.rail, far });
+    hJoint jf = SS.MakeJoint(Joint::Type::SLIDER);
+    CHECK_TRUE(jf.v != 0);
+    Select({ t.a, far });
+    hJoint g = SS.MakeJoint(Joint::Type::GEAR);
+    CHECK_TRUE(g.v != 0);
+    CHECK_EQ_EPS(SK.GetJoint(g)->ratio, -2 * PI / 180);
+    SS.SetJointValue(t.ja, 90);
+    CHECK_EQ_EPS(Value(jf), -PI);
+}
+
+// New limits on one joint of a pair bring its partner into step.
+TEST_CASE(limits_on_a_geared_joint_move_its_partner_too) {
+    CHECK_LOAD("box.slvs");
+    Train t = MakeTrain();
+    Select({ t.a, t.b });
+    CHECK_TRUE(SS.MakeJoint(Joint::Type::GEAR).v != 0);
+    SS.SetJointValue(t.ja, 90);
+    CHECK_EQ_EPS(Value(t.jb), -45);
+    SS.SetJointLimits(t.jb, true, -30, 30);
+    CHECK_EQ_EPS(Value(t.jb), -30);
+    CHECK_EQ_EPS(Value(t.ja), 60);
+}
+
+// A joint pruned for its part (a file whose part record is missing) takes its couplings.
+TEST_CASE(a_joint_pruned_for_its_part_takes_its_couplings) {
+    CHECK_LOAD("box.slvs");
+    Train t = MakeTrain();
+    Select({ t.a, t.b });
+    hJoint g = SS.MakeJoint(Joint::Type::GEAR);
+    CHECK_TRUE(g.v != 0);
+    SK.GetJoint(t.ja)->child = hPart{ 0x7777 };
+    SS.PruneJoints();
+    CHECK_TRUE(SK.joint.FindByIdNoOops(t.ja) == nullptr);
+    CHECK_TRUE(SK.joint.FindByIdNoOops(g) == nullptr);
 }
