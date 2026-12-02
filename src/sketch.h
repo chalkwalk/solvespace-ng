@@ -677,6 +677,14 @@ public:
 
     SPolygon GetPolygon();
 
+    // The u axis of a workplane on a face with unit normal n (pointing to the viewer): along
+    // or square to a world axis lying in the face, else to the longest of the face's straight
+    // edges (directions with lengths; a direction and its reverse add up), else the view's
+    // right; of those, the one most along the screen's right, pointing right.
+    static Vector FaceAxisU(Vector n, const std::vector<std::pair<Vector, double>> &edges,
+                            Vector right, Vector up);
+    // The outline edges of a face of the solids shown, as directions with lengths.
+    static std::vector<std::pair<Vector, double>> FaceEdges(hEntity face);
     static void MenuGroup(Command id);
     static void MenuGroup(Command id, Platform::Path linkFile);
 };

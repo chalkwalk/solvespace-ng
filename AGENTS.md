@@ -439,7 +439,12 @@ unnamed (picked and measured only), and so are all of them with SolveSpace's ker
 face of the solid, an extrusion's cap or side or any feature's derived face, and optionally a
 point for the origin (`WORKPLANE_BY_FACE`, stock's long-stubbed subtype). The workplane follows
 the face's plane every regeneration; its normal points to the viewer as the face was picked
-(`predef.negateV`), its axes keep the view's (`predef.q`, re-projected).
+(`predef.negateV`). Its axes (decided by the owner, 2026-12-02, so Horizontal and Vertical
+mean on a face what they mean on the parallel world plane, whatever the view): along or square
+to a world axis lying in the face, else to the face's longest straight edge (total length per
+direction), else the view's; of those, the one nearest the screen's right is u, pointing right
+(`Group::FaceAxisU`, `FaceEdges`). They are kept in `predef.q` and re-projected onto the face
+each regeneration, so older files keep the axes they were made with.
 
 **Feature sizes as solver parameters (M3h, 2026-10-21, after review 5):** a fillet's radius, a
 chamfer's distance, a shell's thickness and a draft's angle (as its tangent) are their

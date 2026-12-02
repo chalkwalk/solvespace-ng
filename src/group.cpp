@@ -7,6 +7,8 @@
 // Copyright 2008-2013 Jonathan Westhues.
 //-----------------------------------------------------------------------------
 #include "solvespace.h"
+#include <array>
+#include <map>
 
 namespace SolveSpace {
 
@@ -124,6 +126,94 @@ static double EdgeLength(Entity *e) {
     return length;
 }
 
+Vector Group::FaceAxisU(Vector n, const std::vector<std::pair<Vector, double>> &edges,
+                        Vector right, Vector up) {
+    std::vector<Vector> candidates;
+    for(Vector axis : { Vector::From(1, 0, 0), Vector::From(0, 1, 0), Vector::From(0, 0, 1) }) {
+        if(fabs(axis.Dot(n)) < LENGTH_EPS) candidates.push_back(axis);
+    }
+    if(candidates.empty()) {
+        std::vector<std::pair<Vector, double>> dirs;
+        for(const auto &edge : edges) {
+            Vector d = edge.first.Minus(n.ScaledBy(n.Dot(edge.first)));
+            if(d.Magnitude() < LENGTH_EPS) continue;
+            d          = d.WithMagnitude(1);
+            bool added = false;
+            for(auto &dir : dirs) {
+                if(fabs(fabs(dir.first.Dot(d)) - 1) < 1e-4) {
+                    dir.second += edge.second;
+                    added = true;
+                    break;
+                }
+            }
+            if(!added) dirs.push_back({ d, edge.second });
+        }
+        const std::pair<Vector, double> *longest = nullptr;
+        for(const auto &dir : dirs) {
+            if(dir.second > LENGTH_EPS && (!longest || dir.second > longest->second)) {
+                longest = &dir;
+            }
+        }
+        if(longest) candidates.push_back(longest->first);
+    }
+    if(candidates.empty()) {
+        Vector u = right.Minus(n.ScaledBy(n.Dot(right)));
+        if(u.Magnitude() < LENGTH_EPS) u = up.Minus(n.ScaledBy(n.Dot(up)));
+        return u.Magnitude() < LENGTH_EPS ? n.Normal(0) : u.WithMagnitude(1);
+    }
+    Vector best;
+    double bestScore = -1;
+    for(Vector d : candidates) {
+        for(Vector e : { d, n.Cross(d).WithMagnitude(1) }) {
+            double score = fabs(right.Dot(e));
+            if(score > bestScore + LENGTH_EPS) {
+                best      = e;
+                bestScore = score;
+            }
+        }
+    }
+    if(bestScore > LENGTH_EPS) {
+        if(right.Dot(best) < 0) best = best.ScaledBy(-1);
+    } else if(n.Cross(best).Dot(up) < 0) {
+        best = best.ScaledBy(-1); // seen edge on: v points up instead
+    }
+    return best;
+}
+
+std::vector<std::pair<Vector, double>> Group::FaceEdges(hEntity face) {
+    // A triangle edge of the face that no other triangle of it shares is on its outline.
+    std::map<std::pair<std::array<int64_t, 3>, std::array<int64_t, 3>>, std::pair<int, Vector>>
+        count;
+    auto key = [](Vector p) {
+        return std::array<int64_t, 3>{ (int64_t)llround(p.x / LENGTH_EPS),
+                                       (int64_t)llround(p.y / LENGTH_EPS),
+                                       (int64_t)llround(p.z / LENGTH_EPS) };
+    };
+    std::vector<Group *> solids = SS.GW.OtherPartSolids();
+    if(Group *active = SK.group.FindByIdNoOops(SS.GW.activeGroup)) solids.push_back(active);
+    for(Group *g : solids) {
+        g->GenerateDisplayItems(); // the solid as of g in the design pose, as faces name it
+        for(const STriangle &tr : g->displayMesh.l) {
+            if(tr.meta.face != face.v) continue;
+            Vector p[3] = { tr.a, tr.b, tr.c };
+            for(int i = 0; i < 3; i++) {
+                Vector a = p[i], b = p[(i + 1) % 3];
+                auto   ka = key(a), kb = key(b);
+                auto   k  = ka < kb ? std::make_pair(ka, kb) : std::make_pair(kb, ka);
+                auto  &c  = count[k];
+                c.first++;
+                c.second = b.Minus(a);
+            }
+        }
+    }
+    std::vector<std::pair<Vector, double>> edges;
+    for(const auto &c : count) {
+        double len = c.second.second.Magnitude();
+        if(c.second.first == 1 && len > LENGTH_EPS) edges.push_back({ c.second.second, len });
+    }
+    return edges;
+}
+
 void Group::MenuGroup(Command id)  {
     if(id == Command::PART_NEW) {
         SS.NewPart();
@@ -229,7 +319,8 @@ void Group::MenuGroup(Command id, Platform::Path linkFile) {
                 g.predef.origin = gs.point[0];
             } else if(gs.faces == 1 && (gs.n == 1 || (gs.n == 2 && gs.points == 1))) {
                 // On a face: it follows the face. Its normal points to the viewer, out of the
-                // face picked; its axes keep the view's.
+                // face picked; its axes are the world's in the face, else its longest edge's
+                // (so Horizontal means what it would on the parallel world plane).
                 Entity *face     = SK.GetEntity(gs.face[0]);
                 Vector  n        = face->FaceGetNormalNum().WithMagnitude(1);
                 Vector  toViewer = SS.GW.projRight.Cross(SS.GW.projUp);
@@ -238,11 +329,7 @@ void Group::MenuGroup(Command id, Platform::Path linkFile) {
                 g.predef.origin  = gs.points == 1 ? gs.point[0] : Entity::NO_ENTITY;
                 g.predef.negateV = n.Dot(toViewer) < 0;
                 if(g.predef.negateV) n = n.ScaledBy(-1);
-                Vector u = SS.GW.projRight.Minus(n.ScaledBy(n.Dot(SS.GW.projRight)));
-                if(u.Magnitude() < LENGTH_EPS) {
-                    u = SS.GW.projUp.Minus(n.ScaledBy(n.Dot(SS.GW.projUp)));
-                }
-                u          = u.WithMagnitude(1);
+                Vector u   = FaceAxisU(n, FaceEdges(gs.face[0]), SS.GW.projRight, SS.GW.projUp);
                 g.predef.q = Quaternion::From(u, n.Cross(u));
             //} else if(gs.faces == 1 && gs.points == 1 && gs.n == 2) {
             //    g.subtype = Subtype::WORKPLANE_BY_POINT_FACE;

@@ -74,3 +74,31 @@ TEST_CASE(ng_sketches_on_a_picked_face) {
     CHECK_TRUE(SS.MassProperties(&mp));
     CHECK_TRUE(mp.volume > 6000 + 1);
 }
+
+// A sketch on a face made from an orbited view still has the world's axes: a line drawn askew and
+// made Horizontal runs along X, as it would on the XY plane (it ran across the face before).
+TEST_CASE(ng_a_face_sketch_from_an_orbited_view_keeps_horizontal) {
+    CHECK_LOAD("box.slvs");
+    // Orbited to look down at the box turned 30° about Z.
+    Vector toViewer   = Vector::From(0.2, -0.3, 0.93).WithMagnitude(1);
+    SS.GW.projRight = Vector::From(cos(PI / 6), sin(PI / 6), 0);
+    SS.GW.projRight = SS.GW.projRight.Minus(toViewer.ScaledBy(toViewer.Dot(SS.GW.projRight)))
+                          .WithMagnitude(1);
+    SS.GW.projUp    = toViewer.Cross(SS.GW.projRight);
+    SS.GW.Invalidate();
+    Driver::Key("Escape");
+    SS.GW.MakeSelected(Face(Group::REMAP_TOP)); // a click there hits edges seen through it
+    Driver::Key("Alt+W");
+    CHECK_TRUE(Active()->subtype == Group::Subtype::WORKPLANE_BY_FACE);
+    hRequest line = DrawLine(At({ 1, 12, 30 }), At({ 6, 16, 30 }));
+    Driver::Key("Escape");
+    ClickAt(AtMiddle(line));
+    CHECK_TRUE(SS.GW.IsSelected(line.entity(0)));
+    Driver::Key("H");
+    CHECK_TRUE(CountConstraints(Constraint::Type::HORIZONTAL) == 1);
+    Vector a = SK.GetEntity(line.entity(1))->PointGetNum();
+    Vector b = SK.GetEntity(line.entity(2))->PointGetNum();
+    CHECK_EQ_EPS(a.y, b.y);
+    CHECK_TRUE(fabs(a.x - b.x) > 1);
+    CHECK_EQ_EPS(a.z, 30);
+}
