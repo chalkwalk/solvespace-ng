@@ -230,4 +230,48 @@ TEST_CASE(a_fit_joint_needs_a_closed_profile_and_two_parts) {
     Group::MenuGroup(Command::GROUP_FIT);
     CHECK_TRUE(SK.groupOrder.n == before);
 }
+// A profile sketched before a part's solid (made, say, before the lid): the fit's groups go
+// after both parts' solids, so the pocket is still cut.
+TEST_CASE(a_fit_from_an_earlier_sketch_goes_after_the_parts_solids) {
+    CHECK_LOAD("box.slvs");
+    SS.SetKernel(KernelKind::OCCT);
+    SS.GW.projRight = Vector::From(1, 0, 0);
+    SS.GW.projUp    = Vector::From(0, 1, 0);
+    // The profile first, on the box's top.
+    Select({ Cap(Group::REMAP_TOP) });
+    Group::MenuGroup(Command::GROUP_WRKPL);
+    SS.GenerateAll(SolveSpaceUI::Generate::ALL);
+    hGroup profile = SS.GW.activeGroup;
+    Circle({ 5, 10, 30 }, 2);
+    // Then the lid, a part of its own.
+    Select({ Cap(Group::REMAP_TOP) });
+    hPart lid = SS.NewPart();
+    Rectangle({ 0, 0, 30 }, { 10, 20, 30 });
+    Group::MenuGroup(Command::GROUP_EXTRUDE);
+    SS.GenerateAll(SolveSpaceUI::Generate::ALL);
+    Group *e = SK.GetGroup(SS.GW.activeGroup);
+    SK.GetParam(e->h.param(0))->val = 0;
+    SK.GetParam(e->h.param(1))->val = 0;
+    SK.GetParam(e->h.param(2))->val = 2.5;
+    SS.GenerateAll(SolveSpaceUI::Generate::ALL);
+    hEntity lidTop = SK.GetGroup(SS.GW.activeGroup)->Remap(Entity::NO_ENTITY, Group::REMAP_TOP);
+    // Back to the profile; the fit joint from it.
+    SS.GW.ActivateGroup(profile);
+    SS.GenerateAll(SolveSpaceUI::Generate::ALL);
+    Select({ Cap(Group::REMAP_TOP), lidTop });
+    int before = SK.groupOrder.n;
+    Group::MenuGroup(Command::GROUP_FIT);
+    SS.GenerateAll(SolveSpaceUI::Generate::ALL);
+    CHECK_TRUE(SK.groupOrder.n == before + 2);
+    hGroup female = {};
+    for(Group &g : SK.group) {
+        if(g.type == Group::Type::FIT && g.fit.female) female = g.h;
+    }
+    CHECK_TRUE(female.v != 0);
+    if(female.v == 0) return;
+    SetDepth(female, 3);
+    double pocket = PI * 2.2 * 2.2 * 3.2;
+    CHECK_TRUE(fabs(PartVolume(lid) - (1000 - pocket)) < 0.15);
+    CHECK_TRUE(fabs(PartVolume(Part::FIRST) - (6000 + PI * 4 * 3)) < 1e-6);
+}
 #endif

@@ -167,7 +167,12 @@ void SolveSpaceUI::MakeFitJoint() {
     UndoRemember();
     // Adding a group can move the others: keep the sketch's handle, not the pointer.
     hGroup hsketch = sketch->h;
-    int    base    = sketch->order;
+    // After the sketch and after both parts' groups: a profile sketched before a part's
+    // solid (a skeleton sketch) would otherwise peg or pocket nothing.
+    int base = sketch->order;
+    for(Group &g : SK.group) {
+        if(g.PartOf() == part[0] || g.PartOf() == part[1]) base = std::max(base, g.order);
+    }
     for(Group &g : SK.group) {
         if(g.order > base) g.order += 2;
     }
