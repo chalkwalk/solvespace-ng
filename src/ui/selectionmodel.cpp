@@ -334,6 +334,8 @@ static void DescribeConstraint(Constraint *c, SelectionModel *m) {
             m->valueText = SS.MmToString(value, true);
             m->unit      = SS.UnitName();
         }
+        // In named parameters: the expression, as the canvas editor shows it.
+        if(c->HasExpression()) m->valueText = c->expression;
         m->isDiameter = c->type == Constraint::Type::DIAMETER;
         m->showAsRadius = c->other;
     } else {

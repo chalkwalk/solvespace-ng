@@ -173,3 +173,16 @@ TEST_CASE(an_edge_of_the_solid_shows_its_length) {
     CHECK_TRUE(length != nullptr && length->value.find("30") != std::string::npos);
 }
 #endif
+
+// A dimension given as an expression in named parameters shows the expression, as the
+// canvas editor does, so editing it in Properties doesn't turn it into a plain number.
+TEST_CASE(a_dimension_with_an_expression_shows_the_expression) {
+    CHECK_LOAD("line.slvs");
+    hConstraint dim = Dimension(Line(), 12.5);
+    SK.GetConstraint(dim)->expression = "w*2";
+    GraphicsWindow::Selection sel = {};
+    sel.constraint = dim;
+    SS.GW.selection.Add(&sel);
+    SelectionModel m = BuildSelection();
+    CHECK_EQ_STR(m.valueText, "w*2");
+}
