@@ -73,3 +73,18 @@ TEST_CASE(colour_and_opacity) {
     CHECK_TRUE(SK.GetGroup(hg)->color.alpha == 127);
     CHECK_TRUE(SK.GetGroup(hg)->color.red == 255); // the colour stays
 }
+
+// Every edit in Properties is its own undo step: the scale (a link's) and a helix's pitch too.
+TEST_CASE(scale_and_pitch_edits_undo) {
+    CHECK_LOAD("extrude.slvs");
+    hGroup hg     = FirstOfType(Group::Type::EXTRUDE)->h;
+    double scale0 = SK.GetGroup(hg)->scale, pitch0 = SK.GetGroup(hg)->valB;
+    CHECK_TRUE(SS.SetGroupScale(hg, "2"));
+    CHECK_EQ_EPS(SK.GetGroup(hg)->scale, 2);
+    SS.UndoUndo();
+    CHECK_EQ_EPS(SK.GetGroup(hg)->scale, scale0);
+    CHECK_TRUE(SS.SetHelixPitch(hg, "7"));
+    CHECK_EQ_EPS(SK.GetGroup(hg)->valB, 7);
+    SS.UndoUndo();
+    CHECK_EQ_EPS(SK.GetGroup(hg)->valB, pitch0);
+}

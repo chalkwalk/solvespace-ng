@@ -89,6 +89,7 @@ bool SolveSpaceUI::SetGroupScale(hGroup hg, const std::string &expr) {
         Error(_("Scale cannot be zero."));
         return false;
     }
+    UndoRemember();
     SK.GetGroup(hg)->scale = ev;
     MarkGroupDirty(hg);
     return true;
@@ -97,6 +98,7 @@ bool SolveSpaceUI::SetGroupScale(hGroup hg, const std::string &expr) {
 bool SolveSpaceUI::SetHelixPitch(hGroup hg, const std::string &expr) {
     Expr *e = Expr::From(expr, /*popUpError=*/true);
     if(!e) return false;
+    UndoRemember();
     SK.GetGroup(hg)->valB = e->Eval() * MmPerUnit(); // stored in valB
     MarkGroupDirty(hg);
     return true;
@@ -317,6 +319,7 @@ bool SolveSpaceUI::SetHoleField(hGroup hg, HoleField field, const std::string &t
 }
 
 void SolveSpaceUI::ToggleHelixPitchFixed(hGroup hg) {
+    UndoRemember();
     Group *g = SK.GetGroup(hg);
     if(g->valB == 0.0) {
         g->valB = SK.GetParam(g->h.param(7))->val * PI / SK.GetParam(g->h.param(3))->val;
