@@ -49,3 +49,15 @@ TEST_CASE(typed_fields_use_display_units) {
     CHECK_EQ_EPS(*f.ValueMm(0), 25.4);
     SS.viewUnits = saved;
 }
+
+// A line drawn free in 3D has a length field and no angle field; asking for the angle (as
+// the line tool's Enter does) is "nothing typed", not a read past the fields.
+TEST_CASE(typed_fields_have_no_value_past_the_last) {
+    TypedFields f({"length"});
+    f.HandleChord(C("2"));
+    f.HandleChord(C("5"));
+    CHECK_EQ_EPS(*f.ValueRaw(0), 25.0);
+    CHECK_FALSE(f.ValueRaw(1).has_value());
+    CHECK_FALSE(f.ValueMm(1).has_value());
+    CHECK_FALSE(f.ValueRaw(-1).has_value());
+}

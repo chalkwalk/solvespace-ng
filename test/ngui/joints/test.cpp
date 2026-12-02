@@ -96,6 +96,18 @@ TEST_CASE(ng_hinges_a_lid_and_turns_it) {
     Driver::Move(onLid.x, onLid.y);
     CHECK_TRUE(SS.GW.hover.entity.v != 0 &&
                SK.GetGroup(SK.GetEntity(SS.GW.hover.entity)->group)->h == lid);
+    // A typed turn is in degrees whatever the length unit (inches once made 30 into 762).
+    SS.viewUnits = Unit::INCHES;
+    Driver::Key("G");
+    CHECK_TRUE(SS.GW.pending.operation == GraphicsWindow::Pending::GRABBING && SS.GW.grab.joint == hj);
+    Driver::Type("30");
+    Driver::Key("Return");
+    CHECK_EQ_EPS(SK.GetJoint(hj)->value[0], 75);
+    SS.viewUnits = Unit::MM;
+    SS.UndoUndo();
+    CHECK_EQ_EPS(SK.GetJoint(hj)->value[0], 45);
+    Driver::Move(onLid.x + 1, onLid.y);
+    Driver::Move(onLid.x, onLid.y);
     Driver::Key("G");
     CHECK_TRUE(SS.GW.pending.operation == GraphicsWindow::Pending::GRABBING && SS.GW.grab.joint == hj);
     Driver::Move(At({ 5, 0, 34 }).x, At({ 5, 0, 34 }).y);

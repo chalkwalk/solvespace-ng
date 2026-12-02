@@ -174,7 +174,9 @@ void GraphicsWindow::GrabMouseMoved(Point2d mouse) {
         Vector moved = grab.freeDelta.Minus(grab.jointFrom);
         Vector n     = projRight.Cross(projUp);
         if(grab.typedMm) {
-            value[std::max(dof, 0)] += *grab.typedMm;
+            // Typed values arrive in mm, from the length unit; a turn's are degrees.
+            int d = std::max(dof, 0);
+            value[d] += j->IsAngle(d) ? *grab.typedMm / SS.MmPerUnit() : *grab.typedMm;
         } else if(dof < 0 && j->type == Joint::Type::PLANAR) {
             // In the plane, under the mouse (along the view direction onto it).
             Vector pn;

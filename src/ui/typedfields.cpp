@@ -54,14 +54,16 @@ void TypedFields::Clear() {
 }
 
 std::optional<double> TypedFields::ValueRaw(int i) const {
-    if(texts[i].empty()) return std::nullopt;
+    // A field that isn't there (a line free in 3D has no angle) has nothing typed.
+    if(i < 0 || i >= (int)texts.size() || texts[i].empty()) return std::nullopt;
     Expr *e = Expr::From(texts[i], /*popUpError=*/false);
     if(!e) return std::nullopt;
     return e->Eval();
 }
 
 std::optional<double> TypedFields::ValueMm(int i) const {
-    if(texts[i].empty()) return std::nullopt;
+    // A field that isn't there (a line free in 3D has no angle) has nothing typed.
+    if(i < 0 || i >= (int)texts.size() || texts[i].empty()) return std::nullopt;
     Expr *e = Expr::From(texts[i], /*popUpError=*/false);
     if(!e) return std::nullopt;
     return SS.ExprToMm(e);
