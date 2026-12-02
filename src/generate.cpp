@@ -75,17 +75,33 @@ bool Sketch::PruneGroup(Group *g) {
     bool hadEdges = !g->edges.empty() ||
                     ((g->type == Group::Type::DRAFT || g->type == Group::Type::FILLET ||
                       g->type == Group::Type::CHAMFER) && !g->faces.empty());
+    // The edges' cached faces stay beside their edges.
+    if(g->edgeFaces.size() == g->edges.size()) {
+        size_t kept = 0;
+        for(size_t i = 0; i < g->edges.size(); i++) {
+            if(!gone(g->edges[i])) g->edgeFaces[kept++] = g->edgeFaces[i];
+        }
+        g->edgeFaces.resize(kept);
+    } else {
+        g->edgeFaces.clear();
+    }
     g->edges.erase(std::remove_if(g->edges.begin(), g->edges.end(), gone), g->edges.end());
     g->faces.erase(std::remove_if(g->faces.begin(), g->faces.end(), gone), g->faces.end());
     hadEdges = hadEdges || !g->points.empty();
     g->points.erase(std::remove_if(g->points.begin(), g->points.end(), gone), g->points.end());
     hadEdges = hadEdges || !g->profiles.empty();
+    // A sweep's first pick is its profile, the rest its path; a loft needs two profiles.
+    // Without them the group goes, rather than sweeping a path curve as the profile.
+    bool profilesGone =
+        (g->type == Group::Type::SWEEP && (g->profiles.empty() || gone(g->profiles[0])));
     g->profiles.erase(std::remove_if(g->profiles.begin(), g->profiles.end(), gone),
                       g->profiles.end());
+    profilesGone = profilesGone || (g->type == Group::Type::SWEEP && g->profiles.size() < 2) ||
+                   (g->type == Group::Type::LOFT && g->profiles.size() < 2);
     // A fit joint's groups go together.
     bool partnerGone = (g->type == Group::Type::FIT || g->type == Group::Type::SPLIT) &&
                        !group.FindByIdNoOops(g->fit.partner);
-    if(!partnerGone && GroupsInOrder(g->opA, hg) &&
+    if(!partnerGone && !profilesGone && GroupsInOrder(g->opA, hg) &&
        (!hadEdges || !g->edges.empty() || !g->faces.empty() || !g->points.empty() ||
         !g->profiles.empty()) &&
        EntityExists(g->predef.origin) &&

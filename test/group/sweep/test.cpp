@@ -147,4 +147,19 @@ TEST_CASE(a_profile_with_a_hole_sweeps_a_tube) {
     CHECK_TRUE(SK.GetGroup(hg)->featureProblem.empty());
     CHECK_TRUE(fabs(ExactVolume() - 3 * PI * (7 + 7 + PI / 2 * 3)) < 1e-3);
 }
+// A sweep whose profile is deleted goes, rather than sweeping its path's first curve.
+TEST_CASE(a_sweep_goes_with_its_profile) {
+    CHECK_LOAD("sketch.slvs");
+    hEntity c = Circle(1);
+    Group::MenuGroup(Command::GROUP_3D);
+    hEntity a = Line3D({ 0, 0, 0 }, { 0, 0, 10 }), b = Line3D({ 0, 0, 10 }, { 0, 10, 10 });
+    Group  *g = MakeFeature(Command::GROUP_SWEEP, { c, a, b });
+    CHECK_TRUE(g != nullptr);
+    if(g == nullptr) return;
+    hGroup hg = g->h;
+    SK.request.RemoveById(c.request());
+    SS.GenerateAll(SolveSpaceUI::Generate::ALL);
+    CHECK_TRUE(SK.group.FindByIdNoOops(hg) == nullptr);
+}
+
 #endif
