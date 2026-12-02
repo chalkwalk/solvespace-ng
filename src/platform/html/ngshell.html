@@ -55,15 +55,29 @@
       var k = document.getElementById('keyboard');
       // SDL hides everything but the canvas, in a hidden div, when it fills the page.
       if(k.parentElement !== document.body) document.body.appendChild(k);
+      Module.ngKeyboardWanted = show;
       if(show) { k.value = ' '; k.focus(); } else { k.blur(); }
     },
     // File ▸ Open: the browser's file picker. Sets Module.ngPicked to {name, data} or null,
     // which the app waits for (guisdl.cpp, PickWebFile).
     ngPickFile: function() {
+      // Each picker answers only for itself: a cancelled one's late focus timer must not
+      // answer for the next (a big file still being read when it fires).
+      var token = Module.ngPickToken = (Module.ngPickToken || 0) + 1;
       var input = document.createElement('input');
       input.type = 'file';
+      // In the page, hidden: some browsers (iOS Safari) send no change event otherwise.
+      input.style.display = 'none';
+      document.body.appendChild(input);
       var picked = false;
-      var done = function(v) { if(Module.ngPicked === undefined) Module.ngPicked = v; };
+      var onFocus = function() {
+        setTimeout(function() { if(!picked) done(null); }, 1500);
+      };
+      var done = function(v) {
+        window.removeEventListener('focus', onFocus);
+        input.remove();
+        if(Module.ngPickToken === token && Module.ngPicked === undefined) Module.ngPicked = v;
+      };
       input.addEventListener('change', function() {
         picked = true;
         var f = input.files[0];
@@ -71,11 +85,9 @@
         f.arrayBuffer().then(function(b) { done({ name: f.name, data: new Uint8Array(b) }); },
                              function() { done(null); });
       });
-      input.addEventListener('cancel', function() { done(null); });
+      input.addEventListener('cancel', function() { picked = true; done(null); });
       // Browsers without the cancel event: the page gets the focus back on a cancel.
-      window.addEventListener('focus', function() {
-        setTimeout(function() { if(!picked) done(null); }, 1500);
-      }, { once: true });
+      window.addEventListener('focus', onFocus, { once: true });
       input.click();
     },
     // Saves and exports: hands a file the app wrote to the browser as a download.
@@ -158,14 +170,40 @@
   });
   (function() {
     var k = document.getElementById('keyboard');
-    k.addEventListener('input', function(e) {
+    var push = function(text) {
       var q = Module.ngTyped = Module.ngTyped || [];
+      for(var ch of text) q.push(ch.codePointAt(0));
+    };
+    // A phone's keyboard (Android's) composes a word, sending it whole on each letter: take
+    // it once, when the composition ends, and leave the field alone meanwhile.
+    var composing = false;
+    k.addEventListener('compositionstart', function() { composing = true; });
+    k.addEventListener('compositionend', function(e) {
+      composing = false;
+      if(e.data) push(e.data);
+      k.value = ' ';
+    });
+    k.addEventListener('input', function(e) {
+      if(composing || e.isComposing || e.inputType === 'insertCompositionText') return;
       if(e.inputType === 'deleteContentBackward') {
-        q.push(-1);
+        (Module.ngTyped = Module.ngTyped || []).push(-1);
       } else if(e.data) {
-        for(var ch of e.data) q.push(ch.codePointAt(0));
+        push(e.data);
       }
       k.value = ' ';
+    });
+    // The person closed the keyboard while a field still wants it: the next tap brings it
+    // back (in the tap itself, which a phone requires to show a keyboard).
+    Module.canvas.addEventListener('touchend', function() {
+      if(!Module.ngKeyboardWanted) return;
+      // Android hides its keyboard and keeps the field focused; the visible part of the
+      // page then fills the window again.
+      var vv = window.visualViewport;
+      var hidden = document.activeElement !== k || (vv && vv.height > window.innerHeight * 0.9);
+      if(!hidden) return;
+      if(document.activeElement === k) k.blur();
+      k.value = ' ';
+      k.focus();
     });
     k.addEventListener('keydown', function(e) {
       var key = { Enter: -2, Escape: -3, Tab: -4 }[e.key];

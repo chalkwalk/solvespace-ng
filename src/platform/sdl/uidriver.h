@@ -70,6 +70,10 @@ void    Tap(double x, double y);
 void    LongPress(double x, double y); // held still: a right click
 void    TouchDrag(const std::vector<Point2d> &from, const std::vector<Point2d> &to,
                   int steps = 8);
+// As TouchDrag, but the fingers stay down (a touch the system then takes away).
+void    TouchHold(const std::vector<Point2d> &from, const std::vector<Point2d> &to,
+                  int steps = 8);
+void    LoseFocus(); // the window loses the keyboard focus (another app, the tab hidden)
 Point2d MousePos();
 Point2d WindowSize();
 void    Resize(int width, int height); // as if the person resized the window

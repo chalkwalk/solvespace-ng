@@ -204,10 +204,31 @@ def shows_an_uncaught_exception_on_the_page(browser, url, devices):
     check("a test of the panel" in panel.inner_text(), "the panel lacks the error")
 
 
+def a_phone_keyboards_composed_word_is_typed_once(browser, url, devices):
+    # Android's keyboard composes a word and sends it whole on every letter; the page takes it
+    # once, when the composition ends. Taken in one go, before the app reads the queue.
+    page = Page(browser, url, devices[PHONE])
+    typed = page.page.evaluate("""() => {
+        var k = document.getElementById('keyboard');
+        Module.ngTyped = [];
+        var input = (data, type, composing) => k.dispatchEvent(new InputEvent('input',
+            { data: data, inputType: type, isComposing: composing }));
+        k.dispatchEvent(new CompositionEvent('compositionstart', { data: '' }));
+        input('2', 'insertCompositionText', true);
+        input('25', 'insertCompositionText', true);
+        k.dispatchEvent(new CompositionEvent('compositionend', { data: '25' }));
+        input('.', 'insertText', false);
+        return String.fromCodePoint(...Module.ngTyped);
+    }""")
+    check(typed == "25.", "typed %r, not '25.'" % typed)
+    page.check_no_errors("typing")
+
+
 SCENARIOS = [loads_on_a_phone, loads_on_a_desktop, a_wide_touch_screen_gets_the_tools,
              comes_back_after_losing_its_webgl_context,
              shows_a_crash_on_the_page_with_its_error, a_crash_report_names_the_functions,
-             shows_an_uncaught_exception_on_the_page]
+             shows_an_uncaught_exception_on_the_page,
+             a_phone_keyboards_composed_word_is_typed_once]
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):

@@ -124,6 +124,9 @@ static Path gConfigDir; // the test driver's; empty = the user's
 // and when the settings change (PersistWebStorage).
 static const char *WebFolder = "/data";
 
+static void PersistWebStorage();
+static void StoreWebStateNow();
+
 static void MountWebStorage() {
     EM_ASM({
         try { FS.mkdir(UTF8ToString($0)); } catch(e) {}
@@ -135,6 +138,13 @@ static void MountWebStorage() {
         });
     }, WebFolder);
     while(!EM_ASM_INT({ return Module.ngLoaded ? 1 : 0; })) emscripten_sleep(10);
+    // A phone's browser drops a background tab without warning, and a closed tab never quits:
+    // store the settings and files whenever the page is hidden.
+    emscripten_set_visibilitychange_callback(
+        nullptr, false, [](int, const EmscriptenVisibilityChangeEvent *e, void *) -> EM_BOOL {
+            if(e->hidden) StoreWebStateNow();
+            return false;
+        });
 }
 
 // Writes the folder back to IndexedDB, once more after a write still under way finishes.
@@ -655,6 +665,12 @@ static void DownloadWebFiles() {
 
 // Settings are saved when the app quits, which a closed browser tab never does: save them
 // every couple of seconds while they have changed.
+static void StoreWebStateNow() {
+    SS.SaveSettings();
+    if(gSettings && gSettings->Dirty()) gSettings->Save();
+    PersistWebStorage();
+}
+
 static void SaveWebSettings() {
     static Uint64 last = 0;
     Uint64        now  = SDL_GetTicks();
@@ -1254,6 +1270,11 @@ static void HandleEvent(const SDL_Event &ev) {
             Ui::SetTouchInput(true);
             HandleFinger(ev); // DispatchTouch() sends its mouse events once a batch
             return;
+        case SDL_EVENT_WINDOW_FOCUS_LOST:
+            // A touch the system took away (a notification, the app switcher, the tab
+            // hidden) may never get its finger-up: end it, or the next taps add to it.
+            if(gTouch.Active()) gTouch.Cancel();
+            break;
         case SDL_EVENT_MOUSE_MOTION:
             if(ev.motion.which != SDL_TOUCH_MOUSEID) Ui::SetTouchInput(false);
             ForwardToMainWindow(ev);
@@ -1294,7 +1315,9 @@ static void PumpEventsOnce(bool wait) {
     DispatchTouch();
 #if defined(__EMSCRIPTEN__)
     TakeSoftKeyboardInput();
-    DownloadWebFiles();
+    // Not inside a dialog's loop: a dialog an export opens (a message) would hand over the
+    // files written so far and forget the rest.
+    if(gModalDepth == 0) DownloadWebFiles();
     SaveWebSettings();
 #endif
 }
@@ -2214,6 +2237,27 @@ void TouchDrag(const std::vector<Point2d> &from, const std::vector<Point2d> &to,
         Frame(1);
     }
     for(size_t i = 0; i < from.size(); i++) PushFinger(SDL_EVENT_FINGER_UP, (int)i, to[i]);
+    Settle();
+}
+
+void TouchHold(const std::vector<Point2d> &from, const std::vector<Point2d> &to, int steps) {
+    for(size_t i = 0; i < from.size(); i++) PushFinger(SDL_EVENT_FINGER_DOWN, (int)i, from[i]);
+    Frame(1);
+    for(int k = 1; k <= steps; k++) {
+        double t = (double)k / steps;
+        for(size_t i = 0; i < from.size(); i++) {
+            PushFinger(SDL_EVENT_FINGER_MOTION, (int)i, from[i].Plus(to[i].Minus(from[i]).ScaledBy(t)));
+        }
+        Frame(1);
+    }
+    Settle();
+}
+
+void LoseFocus() {
+    SDL_Event ev       = {};
+    ev.type            = SDL_EVENT_WINDOW_FOCUS_LOST;
+    ev.window.windowID = SDL_GetWindowID(gSdlWindow);
+    SDL_PushEvent(&ev);
     Settle();
 }
 

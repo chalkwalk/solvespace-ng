@@ -77,6 +77,19 @@ TEST_CASE(one_finger_drags_a_point) {
     CHECK_TRUE(Near(AtPoint(line.entity(1)), a.Plus(Point2d::From(40, -60))));
 }
 
+// A touch the system takes away (a notification, the app switcher) without its finger-up
+// ends with the focus: the drag stops where it got to, and the next tap is a tap.
+TEST_CASE(losing_the_focus_ends_a_touch) {
+    CHECK_LOAD("line.slvs");
+    hRequest line = DrawLine(Point2d::From(450, 520), Point2d::From(600, 520));
+    Point2d a = AtPoint(line.entity(1)), b = a.Plus(Point2d::From(40, -60));
+    Driver::TouchHold({ a }, { b });
+    CHECK_TRUE(SS.GW.pending.operation != GraphicsWindow::Pending::NONE);
+    Driver::LoseFocus();
+    CHECK_TRUE(SS.GW.pending.operation == GraphicsWindow::Pending::NONE);
+    CHECK_TRUE(Near(AtPoint(line.entity(1)), b));
+}
+
 TEST_CASE(two_fingers_pan_the_view) {
     CHECK_LOAD("line.slvs");
     Point2d o = At(Vector::From(0, 0, 0));
