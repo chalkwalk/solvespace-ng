@@ -1808,6 +1808,15 @@ static void RenderFrame() {
     gDeferred.RunAll();
     // ImGui spreads a burst of input (fast typing) over several frames; render until it's done.
     if(ImGui::GetCurrentContext()->InputEventsQueue.Size > 0) gNeedsFrame = true;
+    // A tooltip waiting out its hover delay (the shelf's buttons) shows when the delay ends,
+    // with the mouse held still: frames until then, as nothing else asks for one.
+    {
+        ImGuiContext &g = *GImGui;
+        if(g.HoverItemDelayId != 0 && g.HoverItemDelayId == g.HoveredIdPreviousFrame &&
+           g.HoverItemDelayTimer < g.Style.HoverDelayNormal + 0.1f) {
+            gNeedsFrame = true;
+        }
+    }
     // A window that sizes itself to its contents (the tool shelf) is hidden while it measures
     // them and takes its size on a later frame; without more frames it would stay blank or
     // clipped until the next input.

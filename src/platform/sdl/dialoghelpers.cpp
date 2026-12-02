@@ -2,6 +2,7 @@
 // Pure helpers for the SDL backend's file dialogs.
 //-----------------------------------------------------------------------------
 #include "platform/sdl/dialoghelpers.h"
+#include <cctype>
 
 namespace SolveSpace {
 namespace Platform {
@@ -11,7 +12,18 @@ std::string EnsureExtension(const std::string &path, const std::vector<FileFilte
     if(filters.empty()) return path;
     size_t slash = path.find_last_of("/\\");
     size_t dot   = path.find_last_of('.');
-    if(dot != std::string::npos && (slash == std::string::npos || dot > slash)) return path;
+    if(dot != std::string::npos && (slash == std::string::npos || dot > slash)) {
+        // An extension one of the filters names (any case) stays; another dot ("part.v2")
+        // is part of the name.
+        std::string ext = path.substr(dot + 1);
+        for(char &c : ext) c = (char)tolower((unsigned char)c);
+        for(const FileFilter &ff : filters) {
+            for(std::string known : ff.extensions) {
+                for(char &c : known) c = (char)tolower((unsigned char)c);
+                if(known == ext || known == "*") return path;
+            }
+        }
+    }
     const FileFilter &f =
         filters[(filterIndex >= 0 && filterIndex < (int)filters.size()) ? filterIndex : 0];
     if(f.extensions.empty()) return path;

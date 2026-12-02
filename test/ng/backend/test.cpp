@@ -50,6 +50,9 @@ TEST_CASE(ensure_extension) {
     CHECK_EQ_STR(EnsureExtension("/a/b.slvs", f, 1), "/a/b.slvs");
     CHECK_EQ_STR(EnsureExtension("/a.dir/b", f, 0), "/a.dir/b.slvs");
     CHECK_EQ_STR(EnsureExtension("/a/b", {}, 0), "/a/b");
+    // A dot that isn't one of the filters' extensions is part of the name.
+    CHECK_EQ_STR(EnsureExtension("/a/part.v2", f, 1), "/a/part.v2.stl");
+    CHECK_EQ_STR(EnsureExtension("/a/b.OBJ", f, 0), "/a/b.OBJ");
     CHECK_EQ_STR(SdlFilterPattern(f[1]), "stl;obj");
 }
 

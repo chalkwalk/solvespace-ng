@@ -2,6 +2,8 @@
 #include "../uitest.h"
 #include "platform/sdl/icontextures.h"
 #include "ui/shelf.h"
+#include "imgui.h"
+#include "imgui_internal.h"
 #include "harness.h"
 
 using namespace SolveSpace::UiTest;
@@ -150,4 +152,20 @@ TEST_CASE(icons_follow_the_light_theme) {
         for(int x = (int)b->x0; x < (int)b->x1; x++) dark += px->GetPixel(x, y).red < 90;
     }
     CHECK_TRUE(dark > 5);
+}
+
+// A button's tooltip shows after the hover delay with the mouse held still: the app renders
+// through the delay, rather than waiting for the next mouse move.
+TEST_CASE(a_shelf_tooltip_shows_with_the_mouse_still) {
+    CHECK_LOAD("line.slvs");
+    CHECK_TRUE(ShowShelf());
+    std::optional<Driver::Item> line = Driver::FindItem("Line");
+    CHECK_TRUE(line.has_value());
+    if(!line) return;
+    Driver::Move(line->Center().x, line->Center().y);
+    bool tooltip = false;
+    for(ImGuiWindow *w : ImGui::GetCurrentContext()->Windows) {
+        if((w->Flags & ImGuiWindowFlags_Tooltip) && w->WasActive) tooltip = true;
+    }
+    CHECK_TRUE(tooltip);
 }
