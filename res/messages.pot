@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SolveSpace 3.3\n"
 "Report-Msgid-Bugs-To: phkahler@gmail.com\n"
-"POT-Creation-Date: 2026-11-30 12:33-0800\n"
+"POT-Creation-Date: 2026-12-02 13:48-0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -310,7 +310,7 @@ msgid ""
 "Alternatively select the end points of both curves at which you want the curves to be tangent."
 msgstr ""
 
-#: constraint.cpp:342
+#: constraint.cpp:355
 msgid ""
 "Bad selection for distance / diameter constraint. This constraint can apply to:\n"
 "\n"
@@ -323,7 +323,7 @@ msgid ""
 "    * a circle or an arc (diameter)\n"
 msgstr ""
 
-#: constraint.cpp:413
+#: constraint.cpp:426
 msgid ""
 "Bad selection for on point / curve / plane constraint. This constraint can apply to:\n"
 "\n"
@@ -335,7 +335,7 @@ msgid ""
 "    * a point and one to three plane faces (point on face(s))\n"
 msgstr ""
 
-#: constraint.cpp:497
+#: constraint.cpp:505
 msgid ""
 "Bad selection for equal length / radius constraint. This constraint can apply to:\n"
 "\n"
@@ -347,7 +347,7 @@ msgid ""
 "    * a line segment and an arc (line segment length equals arc length)\n"
 msgstr ""
 
-#: constraint.cpp:550
+#: constraint.cpp:558
 msgid ""
 "Bad selection for length ratio constraint. This constraint can apply to:\n"
 "\n"
@@ -356,7 +356,7 @@ msgid ""
 "    * one arc and one line segment\n"
 msgstr ""
 
-#: constraint.cpp:585
+#: constraint.cpp:593
 msgid ""
 "Bad selection for length difference constraint. This constraint can apply to:\n"
 "\n"
@@ -365,7 +365,7 @@ msgid ""
 "    * one arc and one line segment\n"
 msgstr ""
 
-#: constraint.cpp:620
+#: constraint.cpp:628
 msgid ""
 "Bad selection for at midpoint constraint. This constraint can apply to:\n"
 "\n"
@@ -373,7 +373,7 @@ msgid ""
 "    * a line segment and a workplane (line's midpoint on plane)\n"
 msgstr ""
 
-#: constraint.cpp:678
+#: constraint.cpp:686
 msgid ""
 "Bad selection for symmetric constraint. This constraint can apply to:\n"
 "\n"
@@ -382,17 +382,17 @@ msgid ""
 "    * workplane, and two points or a line segment (symmetric about workplane)\n"
 msgstr ""
 
-#: constraint.cpp:693
+#: constraint.cpp:701
 msgid "A workplane must be active when constraining symmetric without an explicit symmetry plane."
 msgstr ""
 
-#: constraint.cpp:733
+#: constraint.cpp:741
 msgid ""
 "Activate a workplane (with Sketch -> In Workplane) before applying a horizontal or vertical "
 "constraint."
 msgstr ""
 
-#: constraint.cpp:749
+#: constraint.cpp:757
 msgid ""
 "Bad selection for horizontal / vertical constraint. This constraint can apply to:\n"
 "\n"
@@ -400,22 +400,22 @@ msgid ""
 "    * one or more line segments\n"
 msgstr ""
 
-#: constraint.cpp:767
+#: constraint.cpp:775
 msgid ""
 "Bad selection for same orientation constraint. This constraint can apply to:\n"
 "\n"
 "    * two normals\n"
 msgstr ""
 
-#: constraint.cpp:818
+#: constraint.cpp:826
 msgid "Must select an angle constraint."
 msgstr ""
 
-#: constraint.cpp:832
+#: constraint.cpp:840
 msgid "Must select a constraint with associated label."
 msgstr ""
 
-#: constraint.cpp:855
+#: constraint.cpp:863
 msgid ""
 "Bad selection for angle constraint. This constraint can apply to:\n"
 "\n"
@@ -429,11 +429,11 @@ msgid ""
 "    * three line segments or normals (equal angle between A,B and B,C)\n"
 msgstr ""
 
-#: constraint.cpp:955
+#: constraint.cpp:963
 msgid "Curve-curve tangency must apply in workplane."
 msgstr ""
 
-#: constraint.cpp:970
+#: constraint.cpp:978
 msgid ""
 "Bad selection for parallel / tangent constraint. This constraint can apply to:\n"
 "\n"
@@ -447,7 +447,7 @@ msgid ""
 "the curve(s) (tangent)\n"
 msgstr ""
 
-#: constraint.cpp:998
+#: constraint.cpp:1006
 msgid ""
 "Bad selection for perpendicular constraint. This constraint can apply to:\n"
 "\n"
@@ -457,22 +457,22 @@ msgid ""
 "    * two normals\n"
 msgstr ""
 
-#: constraint.cpp:1015
+#: constraint.cpp:1023
 msgid ""
 "Bad selection for lock point where dragged constraint. This constraint can apply to:\n"
 "\n"
 "    * a point\n"
 msgstr ""
 
-#: constraint.cpp:1030 mouse.cpp:1281
+#: constraint.cpp:1038 mouse.cpp:1281
 msgid "NEW COMMENT -- DOUBLE-CLICK TO EDIT"
 msgstr ""
 
-#: constraint.cpp:1036
+#: constraint.cpp:1044
 msgid "click center of comment text"
 msgstr ""
 
-#: constraint.cpp:1052
+#: constraint.cpp:1060
 msgid "click center of relation text"
 msgstr ""
 
@@ -539,36 +539,36 @@ msgstr ""
 msgid "PDF page size exceeds 200 by 200 inches; many viewers may reject this file."
 msgstr ""
 
-#: file.cpp:51 group.cpp:168
+#: file.cpp:52 group.cpp:168
 msgctxt "group-name"
 msgid "sketch-in-plane"
 msgstr ""
 
-#: file.cpp:69
+#: file.cpp:70
 msgctxt "group-name"
 msgid "#references"
 msgstr ""
 
-#: file.cpp:714
+#: file.cpp:719
 msgid "The file is empty. It may be corrupt."
 msgstr ""
 
-#: file.cpp:719
+#: file.cpp:724
 msgid "Unrecognized data in file. This file may be corrupt, or from a newer version of the program."
 msgstr ""
 
-#: file.cpp:1441
+#: file.cpp:1446
 msgctxt "title"
 msgid "Missing File"
 msgstr ""
 
-#: file.cpp:1442
+#: file.cpp:1447
 #, c-format
 msgctxt "dialog"
 msgid "The linked file “%s” is not present."
 msgstr ""
 
-#: file.cpp:1444
+#: file.cpp:1449
 msgctxt "dialog"
 msgid ""
 "Do you want to locate it manually?\n"
@@ -576,48 +576,48 @@ msgid ""
 "If you decline, any geometry that depends on the missing file will be permanently removed."
 msgstr ""
 
-#: file.cpp:1447
+#: file.cpp:1452
 msgctxt "button"
 msgid "&Yes"
 msgstr ""
 
-#: file.cpp:1449
+#: file.cpp:1454
 msgctxt "button"
 msgid "&No"
 msgstr ""
 
-#: file.cpp:1451 solvespace.cpp:712
+#: file.cpp:1456 platform/guisdl.cpp:786 solvespace.cpp:713
 msgctxt "button"
 msgid "&Cancel"
 msgstr ""
 
-#: fit.cpp:86
+#: fit.cpp:88
 #, c-format
 msgid "The fit '%s' is used by the fit joint '%s'."
 msgstr ""
 
-#: fit.cpp:134
+#: fit.cpp:136
 msgid ""
 "A fit joint is made from the active sketch: a closed profile in a workplane, drawn where the "
 "parts meet. Sketch it, then pick something on the male part and on the female part."
 msgstr ""
 
-#: fit.cpp:144
+#: fit.cpp:146
 msgid ""
 "Pick something on the male part, then on the female part: the peg goes on the first, the pocket "
 "in the second."
 msgstr ""
 
-#: fit.cpp:149
+#: fit.cpp:151
 msgid "Fit joints need the Open CASCADE kernel, which this build lacks."
 msgstr ""
 
-#: fit.cpp:178
+#: fit.cpp:185
 msgctxt "group-name"
 msgid "fit-peg"
 msgstr ""
 
-#: fit.cpp:178
+#: fit.cpp:185
 msgctxt "group-name"
 msgid "fit-pocket"
 msgstr ""
@@ -1517,7 +1517,7 @@ msgctxt "group-name"
 msgid "sweep"
 msgstr ""
 
-#: group.cpp:756
+#: group.cpp:763
 msgid "(unnamed)"
 msgstr ""
 
@@ -1545,60 +1545,60 @@ msgstr ""
 msgid "Can't repeat more than 999 times."
 msgstr ""
 
-#: groupprops.cpp:113
+#: groupprops.cpp:115
 msgid "The draft angle must be between -89 and 89 degrees, and not zero."
 msgstr ""
 
-#: groupprops.cpp:130
+#: groupprops.cpp:132
 msgid "The radius or distance must be greater than zero."
 msgstr ""
 
-#: groupprops.cpp:172
+#: groupprops.cpp:174
 msgid "This feature needs it; delete the group instead."
 msgstr ""
 
-#: groupprops.cpp:192
+#: groupprops.cpp:194
 msgid "The corner radius must be zero (sharp corners) or more."
 msgstr ""
 
-#: groupprops.cpp:229
+#: groupprops.cpp:231
 msgid "A thread needs a pitch smaller than its diameter."
 msgstr ""
 
-#: groupprops.cpp:231
+#: groupprops.cpp:233
 msgid "The hole's diameter must be greater than zero."
 msgstr ""
 
-#: groupprops.cpp:233
+#: groupprops.cpp:235
 msgid "The print clearance must be zero or more."
 msgstr ""
 
-#: groupprops.cpp:235
+#: groupprops.cpp:237
 msgid "The hole's depth must be zero (through all) or more."
 msgstr ""
 
-#: groupprops.cpp:237
+#: groupprops.cpp:239
 msgid "The head's diameter must be greater than the hole's."
 msgstr ""
 
-#: groupprops.cpp:239
+#: groupprops.cpp:241
 msgid "The counterbore's depth must be greater than zero."
 msgstr ""
 
-#: groupprops.cpp:242
+#: groupprops.cpp:244
 msgid "The countersink's angle must be between 0 and 180 degrees."
 msgstr ""
 
-#: groupprops.cpp:287
+#: groupprops.cpp:289
 msgid "Write the thread as M4, M4x0.5, or none."
 msgstr ""
 
-#: groupprops.cpp:292
+#: groupprops.cpp:294
 #, c-format
 msgid "M%g has no standard coarse pitch; write it as M%gx<pitch>."
 msgstr ""
 
-#: groupprops.cpp:342
+#: groupprops.cpp:345
 msgid "Opacity must be between zero and one."
 msgstr ""
 
@@ -1606,176 +1606,184 @@ msgstr ""
 msgid "Text-formated STL files are not currently supported"
 msgstr ""
 
-#: joint.cpp:144
+#: joint.cpp:162
 msgid ""
 "Pick something on each of two parts that revolute, slider or cylindrical joints move: the gears' "
 "pitch circles, or a pinion's and its rack."
 msgstr ""
 
-#: joint.cpp:149
+#: joint.cpp:167
 msgid "The two picks are moved by the same joint."
 msgstr ""
 
-#: joint.cpp:154
+#: joint.cpp:172
 msgid "Those two joints are coupled already."
 msgstr ""
 
-#: joint.cpp:203
+#: joint.cpp:236
 msgid "Select the ball joint's centre on each part: points, circles or arcs."
 msgstr ""
 
-#: joint.cpp:209
+#: joint.cpp:242
 msgid "Select the joint's plane on each part: faces, or lines along its normal."
 msgstr ""
 
-#: joint.cpp:211
+#: joint.cpp:244
 msgid "Select two axes for the joint, one on each part: line segments, circles, arcs or faces."
 msgstr ""
 
-#: joint.cpp:218
+#: joint.cpp:251
 msgid "The two picks are on the same part; a joint moves one part against another."
 msgstr ""
 
-#: joint.cpp:234
+#: joint.cpp:267
 msgid "The two centres aren't the same point; a ball joint turns about one centre."
 msgstr ""
 
-#: joint.cpp:239
+#: joint.cpp:272
 msgid "The two planes aren't parallel."
 msgstr ""
 
-#: joint.cpp:240
+#: joint.cpp:273
 msgid "The two axes aren't parallel."
 msgstr ""
 
-#: joint.cpp:245
+#: joint.cpp:278
 msgid "The two axes aren't the same line; the joint turns about one axis."
 msgstr ""
 
-#: joint.cpp:249
+#: joint.cpp:282
 #, c-format
 msgid "Part '%s' already has a joint to move it."
 msgstr ""
 
-#: joint.cpp:488
+#: joint.cpp:528
+msgid "The geared joints' limits leave no range to sweep."
+msgstr ""
+
+#: joint.cpp:533
 msgid "Set the slide's limits first: the sweep runs between them."
 msgstr ""
 
-#: joint.cpp:506
+#: joint.cpp:548
 msgid "The joint moves no solid past another; there is nothing to sweep."
 msgstr ""
 
-#: joint.cpp:543
+#: joint.cpp:585
 msgid "The clearance sweep needs the Open CASCADE kernel's solids."
 msgstr ""
 
-#: joint.cpp:594
+#: joint.cpp:636
 #, c-format
 msgid "Minimum gap %s mm at %s."
 msgstr ""
 
-#: joint.cpp:597
+#: joint.cpp:639
 msgid "The parts touch or overlap"
 msgstr ""
 
-#: joint.cpp:602
+#: joint.cpp:644
 #, c-format
 msgid "at %s"
 msgstr ""
 
-#: joint.cpp:603
+#: joint.cpp:645
 #, c-format
 msgid "from %s to %s"
 msgstr ""
 
-#: kernel/occtkernel.cpp:485
+#: kernel/occtkernel.cpp:497
 msgid "the fit's clearance couldn't be added to the profile"
 msgstr ""
 
-#: kernel/occtkernel.cpp:776
+#: kernel/occtkernel.cpp:788
 #, c-format
 msgid "%d of the %d edges were not found on the solid"
 msgstr ""
 
-#: kernel/occtkernel.cpp:989 kernel/occtkernel.cpp:1031
+#: kernel/occtkernel.cpp:1001 kernel/occtkernel.cpp:1043
 #, c-format
 msgid "%d of the %d faces were not found on the solid"
 msgstr ""
 
-#: kernel/occtkernel.cpp:1012
+#: kernel/occtkernel.cpp:1024
 msgid "the draft failed on a face it cannot taper"
 msgstr ""
 
-#: kernel/occtkernel.cpp:1020
+#: kernel/occtkernel.cpp:1032
 msgid "none of the faces were found on the solid"
 msgstr ""
 
-#: kernel/occtkernel.cpp:1027
+#: kernel/occtkernel.cpp:1039
 msgid "the draft failed; the angle may be too big for the solid"
 msgstr ""
 
-#: kernel/occtkernel.cpp:1151
+#: kernel/occtkernel.cpp:1173
 msgid "the split's plane is gone"
 msgstr ""
 
-#: kernel/occtkernel.cpp:1167
+#: kernel/occtkernel.cpp:1189
 msgid "the solid couldn't be split"
 msgstr ""
 
-#: kernel/occtkernel.cpp:1174
+#: kernel/occtkernel.cpp:1196
 msgid "the cut is too small for a dowel this size"
 msgstr ""
 
-#: kernel/occtkernel.cpp:1186
+#: kernel/occtkernel.cpp:1208
 msgid "the dowel pockets couldn't be cut"
 msgstr ""
 
-#: kernel/occtkernel.cpp:1230
+#: kernel/occtkernel.cpp:1252
 msgid "the thread could not be made"
 msgstr ""
 
-#: kernel/occtkernel.cpp:1237
+#: kernel/occtkernel.cpp:1259
 msgid "the holes could not be made"
 msgstr ""
 
-#: kernel/occtkernel.cpp:1253 kernel/occtkernel.cpp:1391 kernel/occtkernel.cpp:1492
+#: kernel/occtkernel.cpp:1275 kernel/occtkernel.cpp:1413 kernel/occtkernel.cpp:1514
 msgid "the holes could not be cut"
 msgstr ""
 
-#: kernel/occtkernel.cpp:1258
+#: kernel/occtkernel.cpp:1280
 msgid "the holes miss the solid"
 msgstr ""
 
-#: kernel/occtkernel.cpp:1365 kernel/occtkernel.cpp:1393
+#: kernel/occtkernel.cpp:1387 kernel/occtkernel.cpp:1415
 msgid "the loft failed"
 msgstr ""
 
-#: kernel/occtkernel.cpp:1376
+#: kernel/occtkernel.cpp:1398
 msgid "holes are lofted only when every profile has as many; these are left out"
 msgstr ""
 
-#: kernel/occtkernel.cpp:1384
+#: kernel/occtkernel.cpp:1406
 msgid "the holes could not be lofted"
 msgstr ""
 
-#: kernel/occtkernel.cpp:1402
+#: kernel/occtkernel.cpp:1424
 msgid "the sweep has no profile or no path"
 msgstr ""
 
-#: kernel/occtkernel.cpp:1429
+#: kernel/occtkernel.cpp:1451
 msgid "the path's corners are too tight for that radius; they stay sharp"
 msgstr ""
 
-#: kernel/occtkernel.cpp:1460
+#: kernel/occtkernel.cpp:1482
 msgid "the sweep's path is not connected"
 msgstr ""
 
-#: kernel/occtkernel.cpp:1477 kernel/occtkernel.cpp:1494
+#: kernel/occtkernel.cpp:1499 kernel/occtkernel.cpp:1516
 msgid "the sweep failed"
 msgstr ""
 
-#: kernel/occtkernel.cpp:1480
+#: kernel/occtkernel.cpp:1502
 msgid "the holes could not be swept"
+msgstr ""
+
+#: kernel/occtkernel.cpp:1559
+msgid "Open CASCADE couldn't make this group's solid"
 msgstr ""
 
 #: kernel/solvespacekernel.cpp:244
@@ -1954,7 +1962,7 @@ msgstr ""
 msgid "Can't draw image in 3d; first, activate a workplane with Sketch -> In Workplane."
 msgstr ""
 
-#: platform/gui.cpp:85 platform/gui.cpp:90 solvespace.cpp:643
+#: platform/gui.cpp:85 platform/gui.cpp:90 solvespace.cpp:644
 msgctxt "file-type"
 msgid "SolveSpace models"
 msgstr ""
@@ -2014,7 +2022,7 @@ msgctxt "file-type"
 msgid "Quad mesh for Blender, with creases (USD)"
 msgstr ""
 
-#: platform/gui.cpp:110 platform/gui.cpp:117 platform/gui.cpp:124 solvespace.cpp:878
+#: platform/gui.cpp:110 platform/gui.cpp:117 platform/gui.cpp:124 solvespace.cpp:879
 msgctxt "file-type"
 msgid "STEP file"
 msgstr ""
@@ -2059,11 +2067,30 @@ msgctxt "file-type"
 msgid "Comma-separated values"
 msgstr ""
 
-#: platform/guisdl.cpp:616
+#: platform/guisdl.cpp:629
 msgid "Save as"
 msgstr ""
 
-#: preferences.cpp:77 styleedit.cpp:90 textscreens.cpp:1054
+#: platform/guisdl.cpp:781
+msgctxt "title"
+msgid "Replace File"
+msgstr ""
+
+#: platform/guisdl.cpp:782
+#, c-format
+msgid "“%s” already exists."
+msgstr ""
+
+#: platform/guisdl.cpp:784
+msgid "Do you want to replace it?"
+msgstr ""
+
+#: platform/guisdl.cpp:785
+msgctxt "button"
+msgid "&Replace"
+msgstr ""
+
+#: preferences.cpp:77 styleedit.cpp:90 textscreens.cpp:1057
 msgid "Bad format: specify color as r, g, b"
 msgstr ""
 
@@ -2101,124 +2128,124 @@ msgid ""
 "The perspective factor will have no effect until you enable View -> Use Perspective Projection."
 msgstr ""
 
-#: solvespace.cpp:197
+#: solvespace.cpp:198
 msgctxt "title"
 msgid "Autosave Available"
 msgstr ""
 
-#: solvespace.cpp:198
+#: solvespace.cpp:199
 msgctxt "dialog"
 msgid "An autosave file is available for this sketch."
 msgstr ""
 
-#: solvespace.cpp:199
+#: solvespace.cpp:200
 msgctxt "dialog"
 msgid "Do you want to load the autosave file instead?"
 msgstr ""
 
-#: solvespace.cpp:200
+#: solvespace.cpp:201
 msgctxt "button"
 msgid "&Load autosave"
 msgstr ""
 
-#: solvespace.cpp:202
+#: solvespace.cpp:203
 msgctxt "button"
 msgid "Do&n't Load"
 msgstr ""
 
-#: solvespace.cpp:700
+#: solvespace.cpp:701
 msgctxt "title"
 msgid "Modified File"
 msgstr ""
 
-#: solvespace.cpp:702
+#: solvespace.cpp:703
 #, c-format
 msgctxt "dialog"
 msgid "Do you want to save the changes you made to the sketch “%s”?"
 msgstr ""
 
-#: solvespace.cpp:705
+#: solvespace.cpp:706
 msgctxt "dialog"
 msgid "Do you want to save the changes you made to the new sketch?"
 msgstr ""
 
-#: solvespace.cpp:708
+#: solvespace.cpp:709
 msgctxt "dialog"
 msgid "Your changes will be lost if you don't save them."
 msgstr ""
 
-#: solvespace.cpp:709
+#: solvespace.cpp:710
 msgctxt "button"
 msgid "&Save"
 msgstr ""
 
-#: solvespace.cpp:711
+#: solvespace.cpp:712
 msgctxt "button"
 msgid "Do&n't Save"
 msgstr ""
 
-#: solvespace.cpp:732
+#: solvespace.cpp:733
 msgctxt "title"
 msgid "(new sketch)"
 msgstr ""
 
-#: solvespace.cpp:743
+#: solvespace.cpp:744
 msgctxt "title"
 msgid "Property Browser"
 msgstr ""
 
-#: solvespace.cpp:806
+#: solvespace.cpp:807
 msgid ""
 "Constraints are currently shown, and will be exported in the toolpath. This is probably not what "
 "you want; hide them by clicking the link at the top of the text window."
 msgstr ""
 
-#: solvespace.cpp:862
+#: solvespace.cpp:863
 msgctxt "file-type"
 msgid "STL mesh, one per part"
 msgstr ""
 
-#: solvespace.cpp:863
+#: solvespace.cpp:864
 msgctxt "file-type"
 msgid "3MF, an object per part"
 msgstr ""
 
-#: solvespace.cpp:864
+#: solvespace.cpp:865
 msgctxt "file-type"
 msgid "STEP file, one per part"
 msgstr ""
 
-#: solvespace.cpp:872
+#: solvespace.cpp:873
 #, c-format
 msgid "Exported %d parts:%s"
 msgstr ""
 
-#: solvespace.cpp:884
+#: solvespace.cpp:885
 msgid "The assembly needs the Open CASCADE kernel and a solid to export as STEP."
 msgstr ""
 
-#: solvespace.cpp:935
+#: solvespace.cpp:936
 #, c-format
 msgid "Can't identify file type from file extension of filename '%s'; try .dxf or .dwg."
 msgstr ""
 
-#: solvespace.cpp:967
+#: solvespace.cpp:968
 msgid "Can't step a dimension that is set by an expression."
 msgstr ""
 
-#: solvespace.cpp:990
+#: solvespace.cpp:991
 msgid "Constraint must have a label, and must not be a reference dimension."
 msgstr ""
 
-#: solvespace.cpp:994
+#: solvespace.cpp:995
 msgid "Bad selection for step dimension; select a constraint."
 msgstr ""
 
-#: solvespace.cpp:1018
+#: solvespace.cpp:1019
 msgid "The assembly does not interfere, good."
 msgstr ""
 
-#: solvespace.cpp:1050
+#: solvespace.cpp:1051
 #, c-format
 msgid ""
 "The volume of the solid model is:\n"
@@ -2226,7 +2253,7 @@ msgid ""
 "    %s"
 msgstr ""
 
-#: solvespace.cpp:1060
+#: solvespace.cpp:1061
 #, c-format
 msgid ""
 "\n"
@@ -2235,7 +2262,7 @@ msgid ""
 "    %s"
 msgstr ""
 
-#: solvespace.cpp:1065 solvespace.cpp:1411
+#: solvespace.cpp:1066 solvespace.cpp:1412
 msgid ""
 "\n"
 "\n"
@@ -2243,7 +2270,7 @@ msgid ""
 "This introduces error, typically of around 1%."
 msgstr ""
 
-#: solvespace.cpp:1080
+#: solvespace.cpp:1081
 #, c-format
 msgid ""
 "The surface area of the selected faces is:\n"
@@ -2254,13 +2281,13 @@ msgid ""
 "This introduces error, typically of around 1%%."
 msgstr ""
 
-#: solvespace.cpp:1089
+#: solvespace.cpp:1090
 msgid ""
 "This group does not contain a correctly-formed 2d closed area. It is open, not coplanar, or self-"
 "intersecting."
 msgstr ""
 
-#: solvespace.cpp:1101
+#: solvespace.cpp:1102
 #, c-format
 msgid ""
 "The area of the region sketched in this group is:\n"
@@ -2271,7 +2298,7 @@ msgid ""
 "This introduces error, typically of around 1%%."
 msgstr ""
 
-#: solvespace.cpp:1121
+#: solvespace.cpp:1122
 #, c-format
 msgid ""
 "The total length of the selected entities is:\n"
@@ -2282,36 +2309,36 @@ msgid ""
 "This introduces error, typically of around 1%%."
 msgstr ""
 
-#: solvespace.cpp:1127
+#: solvespace.cpp:1128
 msgid "Bad selection for perimeter; select line segments, arcs, and curves."
 msgstr ""
 
-#: solvespace.cpp:1143
+#: solvespace.cpp:1144
 msgid "Bad selection for trace; select a single point."
 msgstr ""
 
-#: solvespace.cpp:1170
+#: solvespace.cpp:1171
 #, c-format
 msgid "Couldn't write to '%s'"
 msgstr ""
 
-#: solvespace.cpp:1200
+#: solvespace.cpp:1201
 msgid "The mesh is self-intersecting (NOT okay, invalid)."
 msgstr ""
 
-#: solvespace.cpp:1201
+#: solvespace.cpp:1202
 msgid "The mesh is not self-intersecting (okay, valid)."
 msgstr ""
 
-#: solvespace.cpp:1203
+#: solvespace.cpp:1204
 msgid "The mesh has naked edges (NOT okay, invalid)."
 msgstr ""
 
-#: solvespace.cpp:1204
+#: solvespace.cpp:1205
 msgid "The mesh is watertight (okay, valid)."
 msgstr ""
 
-#: solvespace.cpp:1207
+#: solvespace.cpp:1208
 #, c-format
 msgid ""
 "\n"
@@ -2319,7 +2346,7 @@ msgid ""
 "The model contains %d triangles, from %d surfaces."
 msgstr ""
 
-#: solvespace.cpp:1211
+#: solvespace.cpp:1212
 #, c-format
 msgid ""
 "%s\n"
@@ -2329,7 +2356,7 @@ msgid ""
 "Zero problematic edges, good.%s"
 msgstr ""
 
-#: solvespace.cpp:1214
+#: solvespace.cpp:1215
 #, c-format
 msgid ""
 "%s\n"
@@ -2339,7 +2366,7 @@ msgid ""
 "%d problematic edges, bad.%s"
 msgstr ""
 
-#: solvespace.cpp:1227
+#: solvespace.cpp:1228
 #, c-format
 msgid ""
 "This is SolveSpace version %s.\n"
@@ -2356,11 +2383,11 @@ msgid ""
 "© 2008-%d Jonathan Westhues and other authors.\n"
 msgstr ""
 
-#: solvespace.cpp:1397
+#: solvespace.cpp:1398
 msgid "There is no solid in the active group."
 msgstr ""
 
-#: solvespace.cpp:1405
+#: solvespace.cpp:1406
 #, c-format
 msgid ""
 "Volume:  %s\n"
@@ -2369,31 +2396,31 @@ msgid ""
 "Center of mass:  (%s, %s, %s)"
 msgstr ""
 
-#: solvespace.cpp:1450
+#: solvespace.cpp:1451
 msgid "A part's name can't be empty."
 msgstr ""
 
-#: solvespace.cpp:1536
+#: solvespace.cpp:1537
 msgid "No part has a solid yet."
 msgstr ""
 
-#: solvespace.cpp:1540
+#: solvespace.cpp:1541
 #, c-format
 msgid "%s%s:  %s, %s, %.2f g;  %s x %s x %s\n"
 msgstr ""
 
-#: solvespace.cpp:1547
+#: solvespace.cpp:1548
 #, c-format
 msgid ""
 "\n"
 "%d parts, %.2f g in all."
 msgstr ""
 
-#: solvespace.cpp:1649
+#: solvespace.cpp:1659
 msgid "Parts export as STL, 3MF or STEP; choose a .stl, .3mf or .step file name."
 msgstr ""
 
-#: solvespace.cpp:1684
+#: solvespace.cpp:1699
 #, c-format
 msgid "STEP needs the Open CASCADE kernel; part '%s' was not written."
 msgstr ""
@@ -2430,21 +2457,21 @@ msgid ""
 "This parameter is set by an expression, so it stays locked. Give it a number instead to unlock it."
 msgstr ""
 
-#: textscreens.cpp:1067
+#: textscreens.cpp:1070
 msgid "A parameter name must start with a letter, and contain only letters and digits."
 msgstr ""
 
-#: textscreens.cpp:1070
+#: textscreens.cpp:1073
 #, c-format
 msgid "'%s' is the name of a function or constant."
 msgstr ""
 
-#: textscreens.cpp:1072
+#: textscreens.cpp:1075
 #, c-format
 msgid "This group already has a parameter named '%s'."
 msgstr ""
 
-#: textscreens.cpp:1165
+#: textscreens.cpp:1168
 msgid "Radius cannot be zero or negative."
 msgstr ""
 
@@ -2589,25 +2616,25 @@ msgid "Align view to active workplane"
 msgstr ""
 
 #: ui/drawtool.cpp:27 ui/properties.cpp:706 ui/properties.cpp:708 ui/properties.cpp:709
-#: ui/selectionmodel.cpp:449 ui/selectionmodel.cpp:459 ui/stylespanel.cpp:116
+#: ui/selectionmodel.cpp:451 ui/selectionmodel.cpp:461 ui/stylespanel.cpp:116
 msgid "angle"
 msgstr ""
 
 #: ui/drawtool.cpp:27 ui/drawtool.cpp:28 ui/properties.cpp:176 ui/selectionmodel.cpp:160
-#: ui/selectionmodel.cpp:382
+#: ui/selectionmodel.cpp:384
 msgid "length"
 msgstr ""
 
 #: ui/drawtool.cpp:30 ui/properties.cpp:174 ui/properties.cpp:382 ui/selectionmodel.cpp:187
-#: ui/selectionmodel.cpp:196 ui/selectionmodel.cpp:402
+#: ui/selectionmodel.cpp:196 ui/selectionmodel.cpp:404
 msgid "diameter"
 msgstr ""
 
-#: ui/drawtool.cpp:31 ui/prefspanel.cpp:103 ui/stylespanel.cpp:109
+#: ui/drawtool.cpp:31 ui/prefspanel.cpp:104 ui/stylespanel.cpp:109
 msgid "height"
 msgstr ""
 
-#: ui/drawtool.cpp:31 ui/prefspanel.cpp:102 ui/stylespanel.cpp:75
+#: ui/drawtool.cpp:31 ui/prefspanel.cpp:103 ui/stylespanel.cpp:75
 msgid "width"
 msgstr ""
 
@@ -2699,7 +2726,7 @@ msgstr ""
 msgid "Import..."
 msgstr ""
 
-#: ui/menulayout.cpp:60 ui/prefspanel.cpp:158
+#: ui/menulayout.cpp:60 ui/prefspanel.cpp:159
 msgid "Export"
 msgstr ""
 
@@ -3203,7 +3230,7 @@ msgstr ""
 msgid "Website / Manual"
 msgstr ""
 
-#: ui/menulayout.cpp:186 ui/prefspanel.cpp:165
+#: ui/menulayout.cpp:186 ui/prefspanel.cpp:166
 msgid "About"
 msgstr ""
 
@@ -3267,11 +3294,11 @@ msgstr ""
 msgid "Isolate"
 msgstr ""
 
-#: ui/outlinermodel.cpp:60
+#: ui/outlinermodel.cpp:61
 msgid "Origin"
 msgstr ""
 
-#: ui/outlinermodel.cpp:83
+#: ui/outlinermodel.cpp:84
 msgid "Skeleton"
 msgstr ""
 
@@ -3311,231 +3338,231 @@ msgstr ""
 msgid "chord tolerance (%)"
 msgstr ""
 
-#: ui/prefspanel.cpp:42
+#: ui/prefspanel.cpp:43
 #, c-format
 msgid "%g mm, %d triangles"
 msgstr ""
 
-#: ui/prefspanel.cpp:44 ui/prefspanel.cpp:72
+#: ui/prefspanel.cpp:45 ui/prefspanel.cpp:73
 msgid "max piecewise linear segments"
 msgstr ""
 
-#: ui/prefspanel.cpp:45
+#: ui/prefspanel.cpp:46
 msgid "snap grid spacing"
 msgstr ""
 
-#: ui/prefspanel.cpp:46
+#: ui/prefspanel.cpp:47
 msgid "digits after the decimal point (distances)"
 msgstr ""
 
-#: ui/prefspanel.cpp:48 ui/prefspanel.cpp:51
+#: ui/prefspanel.cpp:49 ui/prefspanel.cpp:52
 #, c-format
 msgid "e.g. %s"
 msgstr ""
 
-#: ui/prefspanel.cpp:49
+#: ui/prefspanel.cpp:50
 msgid "digits after the decimal point (angles)"
 msgstr ""
 
-#: ui/prefspanel.cpp:52
+#: ui/prefspanel.cpp:53
 msgid "use SI prefixes for distances"
 msgstr ""
 
-#: ui/prefspanel.cpp:53
+#: ui/prefspanel.cpp:54
 msgid "draw triangle back faces in red"
 msgstr ""
 
-#: ui/prefspanel.cpp:54
+#: ui/prefspanel.cpp:55
 msgid "check sketch for closed contour"
 msgstr ""
 
-#: ui/prefspanel.cpp:55
+#: ui/prefspanel.cpp:56
 msgid "show areas of closed contours"
 msgstr ""
 
-#: ui/prefspanel.cpp:56
+#: ui/prefspanel.cpp:57
 msgid "enable automatic line constraints"
 msgstr ""
 
-#: ui/prefspanel.cpp:57
+#: ui/prefspanel.cpp:58
 msgid "edit newly added dimensions"
 msgstr ""
 
-#: ui/prefspanel.cpp:58
+#: ui/prefspanel.cpp:59
 msgid "arc default is diameter"
 msgstr ""
 
-#: ui/prefspanel.cpp:59
+#: ui/prefspanel.cpp:60
 msgid "display the full path in the title bar"
 msgstr ""
 
-#: ui/prefspanel.cpp:63
+#: ui/prefspanel.cpp:64
 msgid "use camera mouse navigation"
 msgstr ""
 
-#: ui/prefspanel.cpp:64
+#: ui/prefspanel.cpp:65
 msgid "use turntable mouse navigation"
 msgstr ""
 
-#: ui/prefspanel.cpp:65
+#: ui/prefspanel.cpp:66
 msgid "animation speed (ms; 0 to disable)"
 msgstr ""
 
-#: ui/prefspanel.cpp:70
+#: ui/prefspanel.cpp:71
 msgid "chord tolerance (mm)"
 msgstr ""
 
-#: ui/prefspanel.cpp:74
+#: ui/prefspanel.cpp:75
 msgid "scale factor 1: (1:1 = mm, 1:25.4 = inch)"
 msgstr ""
 
-#: ui/prefspanel.cpp:76
+#: ui/prefspanel.cpp:77
 msgid "cutter radius offset (0 = none)"
 msgstr ""
 
-#: ui/prefspanel.cpp:77
+#: ui/prefspanel.cpp:78
 msgid "export shaded 2d triangles"
 msgstr ""
 
-#: ui/prefspanel.cpp:79
+#: ui/prefspanel.cpp:80
 msgid "curves as piecewise linear (the cutter radius is not zero)"
 msgstr ""
 
-#: ui/prefspanel.cpp:81
+#: ui/prefspanel.cpp:82
 msgid "export curves as piecewise linear"
 msgstr ""
 
-#: ui/prefspanel.cpp:83
+#: ui/prefspanel.cpp:84
 msgid "fix white exported lines"
 msgstr ""
 
-#: ui/prefspanel.cpp:84
+#: ui/prefspanel.cpp:85
 msgid "export background color"
 msgstr ""
 
-#: ui/prefspanel.cpp:85
+#: ui/prefspanel.cpp:86
 msgid "lay parts flat on export"
 msgstr ""
 
-#: ui/prefspanel.cpp:87
+#: ui/prefspanel.cpp:88
 msgid "canvas size"
 msgstr ""
 
-#: ui/prefspanel.cpp:89
+#: ui/prefspanel.cpp:90
 msgid "fixed"
 msgstr ""
 
-#: ui/prefspanel.cpp:93
+#: ui/prefspanel.cpp:94
 msgid "auto (margins)"
 msgstr ""
 
-#: ui/prefspanel.cpp:97 ui/stylespanel.cpp:121
+#: ui/prefspanel.cpp:98 ui/stylespanel.cpp:121
 msgid "left"
 msgstr ""
 
-#: ui/prefspanel.cpp:98 ui/stylespanel.cpp:125
+#: ui/prefspanel.cpp:99 ui/stylespanel.cpp:125
 msgid "right"
 msgstr ""
 
-#: ui/prefspanel.cpp:99 ui/stylespanel.cpp:126
+#: ui/prefspanel.cpp:100 ui/stylespanel.cpp:126
 msgid "bottom"
 msgstr ""
 
-#: ui/prefspanel.cpp:100 ui/stylespanel.cpp:130
+#: ui/prefspanel.cpp:101 ui/stylespanel.cpp:130
 msgid "top"
 msgstr ""
 
-#: ui/prefspanel.cpp:104
+#: ui/prefspanel.cpp:105
 msgid "offset x"
 msgstr ""
 
-#: ui/prefspanel.cpp:105
+#: ui/prefspanel.cpp:106
 msgid "offset y"
 msgstr ""
 
-#: ui/prefspanel.cpp:108
+#: ui/prefspanel.cpp:109
 msgid "g code"
 msgstr ""
 
-#: ui/prefspanel.cpp:109 ui/properties.cpp:117
+#: ui/prefspanel.cpp:110 ui/properties.cpp:117
 msgid "depth"
 msgstr ""
 
-#: ui/prefspanel.cpp:110
+#: ui/prefspanel.cpp:111
 msgid "passes"
 msgstr ""
 
-#: ui/prefspanel.cpp:111
+#: ui/prefspanel.cpp:112
 msgid "feed"
 msgstr ""
 
-#: ui/prefspanel.cpp:112
+#: ui/prefspanel.cpp:113
 msgid "plunge feed"
 msgstr ""
 
-#: ui/prefspanel.cpp:117
+#: ui/prefspanel.cpp:118
 msgid "dark theme"
 msgstr ""
 
-#: ui/prefspanel.cpp:119
+#: ui/prefspanel.cpp:120
 msgid "light theme"
 msgstr ""
 
-#: ui/prefspanel.cpp:122
+#: ui/prefspanel.cpp:123
 msgid "classic keys"
 msgstr ""
 
-#: ui/prefspanel.cpp:122
+#: ui/prefspanel.cpp:123
 msgid "modern keys"
 msgstr ""
 
-#: ui/prefspanel.cpp:133
+#: ui/prefspanel.cpp:134
 msgid "colour constraints by state"
 msgstr ""
 
-#: ui/prefspanel.cpp:135
+#: ui/prefspanel.cpp:136
 msgid "matcap shading"
 msgstr ""
 
-#: ui/prefspanel.cpp:137
+#: ui/prefspanel.cpp:138
 msgid "material for mass properties"
 msgstr ""
 
-#: ui/prefspanel.cpp:148
+#: ui/prefspanel.cpp:149
 msgid "density (g/cm³)"
 msgstr ""
 
-#: ui/prefspanel.cpp:156
+#: ui/prefspanel.cpp:157
 msgid "Display"
 msgstr ""
 
-#: ui/prefspanel.cpp:157
+#: ui/prefspanel.cpp:158
 msgid "Navigation"
 msgstr ""
 
-#: ui/prefspanel.cpp:159
+#: ui/prefspanel.cpp:160
 msgid "Solver and files"
 msgstr ""
 
-#: ui/prefspanel.cpp:160
+#: ui/prefspanel.cpp:161
 msgid "redundant constraint timeout (ms)"
 msgstr ""
 
-#: ui/prefspanel.cpp:162
+#: ui/prefspanel.cpp:163
 msgid "autosave interval (minutes)"
-msgstr ""
-
-#: ui/prefspanel.cpp:168
-#, c-format
-msgid "gl vendor   %s"
 msgstr ""
 
 #: ui/prefspanel.cpp:169
 #, c-format
-msgid "gl renderer %s"
+msgid "gl vendor   %s"
 msgstr ""
 
 #: ui/prefspanel.cpp:170
+#, c-format
+msgid "gl renderer %s"
+msgstr ""
+
+#: ui/prefspanel.cpp:171
 #, c-format
 msgid "gl version  %s"
 msgstr ""
@@ -3596,66 +3623,66 @@ msgstr ""
 msgid "These use names that aren't defined."
 msgstr ""
 
-#: ui/problemsmodel.cpp:66
+#: ui/problemsmodel.cpp:67
 msgid "not closed contour, or not all same style"
 msgstr ""
 
-#: ui/problemsmodel.cpp:67
+#: ui/problemsmodel.cpp:68
 msgid "points not all coplanar"
 msgstr ""
 
-#: ui/problemsmodel.cpp:68
+#: ui/problemsmodel.cpp:69
 msgid "contour is self-intersecting"
 msgstr ""
 
-#: ui/problemsmodel.cpp:69
+#: ui/problemsmodel.cpp:70
 msgid "zero-length edge"
 msgstr ""
 
-#: ui/problemsmodel.cpp:72
+#: ui/problemsmodel.cpp:73
 msgid "The sketch shows where."
 msgstr ""
 
-#: ui/problemsmodel.cpp:73
+#: ui/problemsmodel.cpp:74
 #, c-format
 msgid "In %s."
 msgstr ""
 
-#: ui/problemsmodel.cpp:88
+#: ui/problemsmodel.cpp:89
 msgid "the Boolean operation failed"
 msgstr ""
 
-#: ui/problemsmodel.cpp:89
+#: ui/problemsmodel.cpp:90
 msgid "Forcing NURBS surfaces to a triangle mesh may fix it."
-msgstr ""
-
-#: ui/problemsmodel.cpp:106
-#, c-format
-msgid "%d edge has no lines to constrain"
 msgstr ""
 
 #: ui/problemsmodel.cpp:107
 #, c-format
+msgid "%d edge has no lines to constrain"
+msgstr ""
+
+#: ui/problemsmodel.cpp:108
+#, c-format
 msgid "%d edges have no lines to constrain"
 msgstr ""
 
-#: ui/problemsmodel.cpp:109
+#: ui/problemsmodel.cpp:110
 msgid ""
 "It is curved, or a face beside it is: what it makes has no closed form, so it can be snapped to "
 "but not constrained."
 msgstr ""
 
-#: ui/problemsmodel.cpp:120
+#: ui/problemsmodel.cpp:121
 #, c-format
 msgid "%d edge is held by where it is"
 msgstr ""
 
-#: ui/problemsmodel.cpp:121
+#: ui/problemsmodel.cpp:122
 #, c-format
 msgid "%d edges are held by where they are"
 msgstr ""
 
-#: ui/problemsmodel.cpp:122
+#: ui/problemsmodel.cpp:123
 msgid ""
 "No sketch or feature line describes it, so it is found again by its place: if the model changes "
 "there it may be lost, and nothing can be constrained to it."
@@ -3809,8 +3836,8 @@ msgstr ""
 msgid "face"
 msgstr ""
 
-#: ui/properties.cpp:228 ui/selectionmodel.cpp:400 ui/selectionmodel.cpp:410
-#: ui/selectionmodel.cpp:432
+#: ui/properties.cpp:228 ui/selectionmodel.cpp:402 ui/selectionmodel.cpp:412
+#: ui/selectionmodel.cpp:434
 msgid "point"
 msgstr ""
 
@@ -3932,13 +3959,13 @@ msgid "hole centres"
 msgstr ""
 
 #: ui/properties.cpp:421 ui/selectionmodel.cpp:188 ui/selectionmodel.cpp:197
-#: ui/selectionmodel.cpp:403 ui/toolpanels.cpp:147
+#: ui/selectionmodel.cpp:405 ui/toolpanels.cpp:147
 msgid "radius"
 msgstr ""
 
 #: ui/properties.cpp:422 ui/properties.cpp:707 ui/properties.cpp:708 ui/selectionmodel.cpp:317
-#: ui/selectionmodel.cpp:391 ui/selectionmodel.cpp:404 ui/selectionmodel.cpp:413
-#: ui/selectionmodel.cpp:466
+#: ui/selectionmodel.cpp:393 ui/selectionmodel.cpp:406 ui/selectionmodel.cpp:415
+#: ui/selectionmodel.cpp:468
 msgid "distance"
 msgstr ""
 
@@ -4160,11 +4187,11 @@ msgstr ""
 msgid "limits"
 msgstr ""
 
-#: ui/properties.cpp:750 ui/selectionmodel.cpp:158 ui/selectionmodel.cpp:389
+#: ui/properties.cpp:750 ui/selectionmodel.cpp:158 ui/selectionmodel.cpp:391
 msgid "from"
 msgstr ""
 
-#: ui/properties.cpp:756 ui/selectionmodel.cpp:159 ui/selectionmodel.cpp:390
+#: ui/properties.cpp:756 ui/selectionmodel.cpp:159 ui/selectionmodel.cpp:392
 msgid "to"
 msgstr ""
 
@@ -4321,12 +4348,12 @@ msgstr ""
 msgid "Lock"
 msgstr ""
 
-#: ui/selectionmodel.cpp:67 ui/selectionmodel.cpp:340
+#: ui/selectionmodel.cpp:67 ui/selectionmodel.cpp:342
 msgid "Constraint"
 msgstr ""
 
 #: ui/selectionmodel.cpp:114 ui/selectionmodel.cpp:115 ui/selectionmodel.cpp:249
-#: ui/selectionmodel.cpp:346 ui/selectionmodel.cpp:439
+#: ui/selectionmodel.cpp:348 ui/selectionmodel.cpp:441
 msgid "workplane"
 msgstr ""
 
@@ -4374,7 +4401,7 @@ msgstr ""
 msgid "Arc of a circle"
 msgstr ""
 
-#: ui/selectionmodel.cpp:184 ui/selectionmodel.cpp:195 ui/selectionmodel.cpp:401
+#: ui/selectionmodel.cpp:184 ui/selectionmodel.cpp:195 ui/selectionmodel.cpp:403
 #: ui/stylespanel.cpp:123
 msgid "center"
 msgstr ""
@@ -4465,7 +4492,7 @@ msgstr ""
 msgid "attached to"
 msgstr ""
 
-#: ui/selectionmodel.cpp:318 ui/selectionmodel.cpp:392
+#: ui/selectionmodel.cpp:318 ui/selectionmodel.cpp:394
 msgid "offset (x, y, z)"
 msgstr ""
 
@@ -4477,122 +4504,122 @@ msgstr ""
 msgid "Reference"
 msgstr ""
 
-#: ui/selectionmodel.cpp:342
+#: ui/selectionmodel.cpp:344
 msgid "type"
 msgstr ""
 
-#: ui/selectionmodel.cpp:346
+#: ui/selectionmodel.cpp:348
 msgid "none (not projected)"
 msgstr ""
 
-#: ui/selectionmodel.cpp:353
+#: ui/selectionmodel.cpp:355
 msgid "constrains"
 msgstr ""
 
-#: ui/selectionmodel.cpp:353
+#: ui/selectionmodel.cpp:355
 msgid "measures"
 msgstr ""
 
-#: ui/selectionmodel.cpp:381
+#: ui/selectionmodel.cpp:383
 msgid "Edge of the solid"
 msgstr ""
 
-#: ui/selectionmodel.cpp:388
+#: ui/selectionmodel.cpp:390
 msgid "Two points"
 msgstr ""
 
-#: ui/selectionmodel.cpp:398
+#: ui/selectionmodel.cpp:400
 msgid "Point and a circle"
 msgstr ""
 
-#: ui/selectionmodel.cpp:399
+#: ui/selectionmodel.cpp:401
 msgid "Point and an arc"
 msgstr ""
 
-#: ui/selectionmodel.cpp:409
+#: ui/selectionmodel.cpp:411
 msgid "A point and a plane face"
 msgstr ""
 
-#: ui/selectionmodel.cpp:411
+#: ui/selectionmodel.cpp:413
 msgid "plane normal"
 msgstr ""
 
-#: ui/selectionmodel.cpp:412
+#: ui/selectionmodel.cpp:414
 msgid "plane through"
 msgstr ""
 
-#: ui/selectionmodel.cpp:418
+#: ui/selectionmodel.cpp:420
 msgid "Two points and a vector"
 msgstr ""
 
-#: ui/selectionmodel.cpp:419
+#: ui/selectionmodel.cpp:421
 msgid "point A"
 msgstr ""
 
-#: ui/selectionmodel.cpp:420
+#: ui/selectionmodel.cpp:422
 msgid "point B"
 msgstr ""
 
-#: ui/selectionmodel.cpp:421
+#: ui/selectionmodel.cpp:423
 msgid "vector"
 msgstr ""
 
-#: ui/selectionmodel.cpp:422
+#: ui/selectionmodel.cpp:424
 msgid "projected distance"
 msgstr ""
 
-#: ui/selectionmodel.cpp:429
+#: ui/selectionmodel.cpp:431
 msgid "Line segment and point"
 msgstr ""
 
-#: ui/selectionmodel.cpp:430
+#: ui/selectionmodel.cpp:432
 msgid "line through"
 msgstr ""
 
-#: ui/selectionmodel.cpp:433
+#: ui/selectionmodel.cpp:435
 msgid "distance to line"
 msgstr ""
 
-#: ui/selectionmodel.cpp:446
+#: ui/selectionmodel.cpp:448
 msgid "Two vectors"
 msgstr ""
 
-#: ui/selectionmodel.cpp:447
+#: ui/selectionmodel.cpp:449
 msgid "vector A"
 msgstr ""
 
-#: ui/selectionmodel.cpp:448
+#: ui/selectionmodel.cpp:450
 msgid "vector B"
 msgstr ""
 
-#: ui/selectionmodel.cpp:449 ui/selectionmodel.cpp:459
+#: ui/selectionmodel.cpp:451 ui/selectionmodel.cpp:461
 #, c-format
 msgid "%.2f degrees"
 msgstr ""
 
-#: ui/selectionmodel.cpp:452 ui/selectionmodel.cpp:462
+#: ui/selectionmodel.cpp:454 ui/selectionmodel.cpp:464
 #, c-format
 msgid "%.2f (mod 180)"
 msgstr ""
 
-#: ui/selectionmodel.cpp:452 ui/selectionmodel.cpp:462
+#: ui/selectionmodel.cpp:454 ui/selectionmodel.cpp:464
 msgid "or"
 msgstr ""
 
-#: ui/selectionmodel.cpp:454
+#: ui/selectionmodel.cpp:456
 msgid "Two plane faces"
 msgstr ""
 
-#: ui/selectionmodel.cpp:469
+#: ui/selectionmodel.cpp:471
 msgid "Three plane faces"
 msgstr ""
 
-#: ui/selectionmodel.cpp:474
+#: ui/selectionmodel.cpp:476
 #, c-format
 msgid "%d item"
 msgstr ""
 
-#: ui/selectionmodel.cpp:474
+#: ui/selectionmodel.cpp:476
 #, c-format
 msgid "%d items"
 msgstr ""

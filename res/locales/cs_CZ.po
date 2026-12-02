@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SolveSpace 3.1\n"
 "Report-Msgid-Bugs-To: phkahler@gmail.com\n"
-"POT-Creation-Date: 2026-11-30 12:33-0800\n"
+"POT-Creation-Date: 2026-12-02 13:48-0800\n"
 "PO-Revision-Date: 2022-06-19 20:16+0200\n"
 "Last-Translator: Pavel Stržínek <pavel.strzinek@gmail.com>\n"
 "Language-Team: none\n"
@@ -345,7 +345,7 @@ msgstr ""
 "\n"
 "Případně vyberte koncové body obou křivek, v nichž mají být vůči sobě tečné"
 
-#: constraint.cpp:342
+#: constraint.cpp:355
 msgid ""
 "Bad selection for distance / diameter constraint. This constraint can apply "
 "to:\n"
@@ -369,7 +369,7 @@ msgstr ""
 "    * rovinnou plochu a bod (minimální vzdálenost)\n"
 "    * kružnici nebo oblouk (průměr)\n"
 
-#: constraint.cpp:413
+#: constraint.cpp:426
 #, fuzzy
 msgid ""
 "Bad selection for on point / curve / plane constraint. This constraint can "
@@ -392,7 +392,7 @@ msgstr ""
 "    * bod a kružnici nebo oblouk (bod na křivce)\n"
 "    * bod a jednu až tři rovinné plochy (bod na ploše/plochách)\n"
 
-#: constraint.cpp:497
+#: constraint.cpp:505
 msgid ""
 "Bad selection for equal length / radius constraint. This constraint can "
 "apply to:\n"
@@ -415,7 +415,7 @@ msgstr ""
 "    * dvě a více kružnic nebo oblouků (stejný poloměr)\n"
 "    * úsečku a oblouk (délka úsečky se rovná délce oblouku)\n"
 
-#: constraint.cpp:550
+#: constraint.cpp:558
 msgid ""
 "Bad selection for length ratio constraint. This constraint can apply to:\n"
 "\n"
@@ -429,7 +429,7 @@ msgstr ""
 "    * dva oblouky\n"
 "    * jeden oblouk a jednu úsečku\n"
 
-#: constraint.cpp:585
+#: constraint.cpp:593
 msgid ""
 "Bad selection for length difference constraint. This constraint can apply "
 "to:\n"
@@ -444,7 +444,7 @@ msgstr ""
 "    * dva oblouky\n"
 "    * jeden oblouk a jednu úsečku\n"
 
-#: constraint.cpp:620
+#: constraint.cpp:628
 msgid ""
 "Bad selection for at midpoint constraint. This constraint can apply to:\n"
 "\n"
@@ -456,7 +456,7 @@ msgstr ""
 "    * úsečku a bod (bod ve středovém bodě)\n"
 "    * úsečku a pracovní rovinu (střed úsečky v rovině)\n"
 
-#: constraint.cpp:678
+#: constraint.cpp:686
 msgid ""
 "Bad selection for symmetric constraint. This constraint can apply to:\n"
 "\n"
@@ -474,7 +474,7 @@ msgstr ""
 "    * úsečku a dva body nebo úsečku (symetrická k úsečce)\n"
 "    * pracovní rovinu a dva body nebo úsečku (symetrická k pracovní rovině)\n"
 
-#: constraint.cpp:693
+#: constraint.cpp:701
 msgid ""
 "A workplane must be active when constraining symmetric without an explicit "
 "symmetry plane."
@@ -482,7 +482,7 @@ msgstr ""
 "Pracovní rovina musí být aktivní, pokud je omezena symetricky bez explicitní "
 "symetrické roviny."
 
-#: constraint.cpp:733
+#: constraint.cpp:741
 msgid ""
 "Activate a workplane (with Sketch -> In Workplane) before applying a "
 "horizontal or vertical constraint."
@@ -490,7 +490,7 @@ msgstr ""
 "Aktivuj pracovní rovinu (pomocí Náčrt -> V pracovní rovině) před použitím "
 "omezení horizontály nebo vertikály."
 
-#: constraint.cpp:749
+#: constraint.cpp:757
 msgid ""
 "Bad selection for horizontal / vertical constraint. This constraint can "
 "apply to:\n"
@@ -504,7 +504,7 @@ msgstr ""
 "    * dva a více bodů\n"
 "    * jednu a více úseček\n"
 
-#: constraint.cpp:767
+#: constraint.cpp:775
 msgid ""
 "Bad selection for same orientation constraint. This constraint can apply "
 "to:\n"
@@ -515,15 +515,15 @@ msgstr ""
 " \n"
 "    * dvě normály\n"
 
-#: constraint.cpp:818
+#: constraint.cpp:826
 msgid "Must select an angle constraint."
 msgstr "Je nutné vybrat omezení úhlu."
 
-#: constraint.cpp:832
+#: constraint.cpp:840
 msgid "Must select a constraint with associated label."
 msgstr "Je nutné vybrat omezení s přiřazeným štítkem."
 
-#: constraint.cpp:855
+#: constraint.cpp:863
 msgid ""
 "Bad selection for angle constraint. This constraint can apply to:\n"
 "\n"
@@ -547,11 +547,11 @@ msgstr ""
 "    * čtyři úsečky nebo normály (shodný úhel mezi A,B a C,D)\n"
 "    * tři úsečky nebo normály (shodný úhel mezi A,B a B,C)\n"
 
-#: constraint.cpp:955
+#: constraint.cpp:963
 msgid "Curve-curve tangency must apply in workplane."
 msgstr "Tečnost dvou křivek musí být použita v pracovní rovině."
 
-#: constraint.cpp:970
+#: constraint.cpp:978
 #, fuzzy
 msgid ""
 "Bad selection for parallel / tangent constraint. This constraint can apply "
@@ -578,7 +578,7 @@ msgstr ""
 "    * dvě úsečky, oblouky nebo beziéry, které nemají společný koncový bod, a "
 "koncový(é) bod(y) křivky(ek) (tečné)\n"
 
-#: constraint.cpp:998
+#: constraint.cpp:1006
 msgid ""
 "Bad selection for perpendicular constraint. This constraint can apply to:\n"
 "\n"
@@ -594,7 +594,7 @@ msgstr ""
 "    * úsečku a normálu\n"
 "    * dvě normály\n"
 
-#: constraint.cpp:1015
+#: constraint.cpp:1023
 msgid ""
 "Bad selection for lock point where dragged constraint. This constraint can "
 "apply to:\n"
@@ -606,15 +606,15 @@ msgstr ""
 "\n"
 "    * bod\n"
 
-#: constraint.cpp:1030 mouse.cpp:1281
+#: constraint.cpp:1038 mouse.cpp:1281
 msgid "NEW COMMENT -- DOUBLE-CLICK TO EDIT"
 msgstr "NOVÝ KOMENTÁŘ -- UPRAVIT DVOJKLIKEM"
 
-#: constraint.cpp:1036
+#: constraint.cpp:1044
 msgid "click center of comment text"
 msgstr "klikni na střed textu komentáře"
 
-#: constraint.cpp:1052
+#: constraint.cpp:1060
 #, fuzzy
 msgid "click center of relation text"
 msgstr "klikněte na střed textu vztahu"
@@ -703,21 +703,21 @@ msgstr ""
 "Velikost stránky PDF přesahuje 200 x 200 palců; mnoho prohlížečů může tento "
 "soubor odmítnout."
 
-#: file.cpp:51 group.cpp:168
+#: file.cpp:52 group.cpp:168
 msgctxt "group-name"
 msgid "sketch-in-plane"
 msgstr "náčrt-v-rovině"
 
-#: file.cpp:69
+#: file.cpp:70
 msgctxt "group-name"
 msgid "#references"
 msgstr "#odkazy"
 
-#: file.cpp:714
+#: file.cpp:719
 msgid "The file is empty. It may be corrupt."
 msgstr "Soubor je prázdný. Může být poškozený."
 
-#: file.cpp:719
+#: file.cpp:724
 msgid ""
 "Unrecognized data in file. This file may be corrupt, or from a newer version "
 "of the program."
@@ -725,18 +725,18 @@ msgstr ""
 "Nerozpoznaná data v souboru. Tento soubor může být poškozený nebo pochází z "
 "novější verze programu."
 
-#: file.cpp:1441
+#: file.cpp:1446
 msgctxt "title"
 msgid "Missing File"
 msgstr "Chybějící soubor"
 
-#: file.cpp:1442
+#: file.cpp:1447
 #, c-format
 msgctxt "dialog"
 msgid "The linked file “%s” is not present."
 msgstr "Odkazovaný soubor “%s” není k dispozici."
 
-#: file.cpp:1444
+#: file.cpp:1449
 msgctxt "dialog"
 msgid ""
 "Do you want to locate it manually?\n"
@@ -749,27 +749,27 @@ msgstr ""
 "Pokud odmítneš, všechny geometrie, které závisí na chybějícím souboru, budou "
 "trvale odstraněny."
 
-#: file.cpp:1447
+#: file.cpp:1452
 msgctxt "button"
 msgid "&Yes"
 msgstr "&Ano"
 
-#: file.cpp:1449
+#: file.cpp:1454
 msgctxt "button"
 msgid "&No"
 msgstr "&Ne"
 
-#: file.cpp:1451 solvespace.cpp:712
+#: file.cpp:1456 platform/guisdl.cpp:786 solvespace.cpp:713
 msgctxt "button"
 msgid "&Cancel"
 msgstr "&Zrušit"
 
-#: fit.cpp:86
+#: fit.cpp:88
 #, fuzzy, c-format
 msgid "The fit '%s' is used by the fit joint '%s'."
 msgstr "Lícování '%s' používá lícovaný spoj '%s'."
 
-#: fit.cpp:134
+#: fit.cpp:136
 #, fuzzy
 msgid ""
 "A fit joint is made from the active sketch: a closed profile in a workplane, "
@@ -780,7 +780,7 @@ msgstr ""
 "rovině, nakresleného tam, kde se části stýkají. Nakresli ho a pak vyber něco "
 "na části s čepem a něco na části s kapsou."
 
-#: fit.cpp:144
+#: fit.cpp:146
 #, fuzzy
 msgid ""
 "Pick something on the male part, then on the female part: the peg goes on "
@@ -789,19 +789,19 @@ msgstr ""
 "Vyber něco na části s čepem a pak na části s kapsou: čep patří do první, "
 "kapsa do druhé."
 
-#: fit.cpp:149
+#: fit.cpp:151
 #, fuzzy
 msgid "Fit joints need the Open CASCADE kernel, which this build lacks."
 msgstr ""
 "Lícované spoje vyžadují jádro Open CASCADE, které tato sestavení nemají."
 
-#: fit.cpp:178
+#: fit.cpp:185
 #, fuzzy
 msgctxt "group-name"
 msgid "fit-peg"
 msgstr "lícovací-čep"
 
-#: fit.cpp:178
+#: fit.cpp:185
 #, fuzzy
 msgctxt "group-name"
 msgid "fit-pocket"
@@ -1838,7 +1838,7 @@ msgctxt "group-name"
 msgid "sweep"
 msgstr "tažení"
 
-#: group.cpp:756
+#: group.cpp:763
 msgid "(unnamed)"
 msgstr "(nepojmenované)"
 
@@ -1866,72 +1866,72 @@ msgstr "Nelze opakovat méně než 1krát."
 msgid "Can't repeat more than 999 times."
 msgstr "Nelze opakovat více než 999krát."
 
-#: groupprops.cpp:113
+#: groupprops.cpp:115
 #, fuzzy
 msgid "The draft angle must be between -89 and 89 degrees, and not zero."
 msgstr "Úhel úkosu musí být mezi -89 a 89 stupni a nesmí být nulový."
 
-#: groupprops.cpp:130
+#: groupprops.cpp:132
 #, fuzzy
 msgid "The radius or distance must be greater than zero."
 msgstr "Poloměr nebo vzdálenost musí být větší než nula."
 
-#: groupprops.cpp:172
+#: groupprops.cpp:174
 #, fuzzy
 msgid "This feature needs it; delete the group instead."
 msgstr "Tento prvek to potřebuje; místo toho smaž skupinu."
 
-#: groupprops.cpp:192
+#: groupprops.cpp:194
 #, fuzzy
 msgid "The corner radius must be zero (sharp corners) or more."
 msgstr "Poloměr rohu musí být nula (ostré rohy) nebo více."
 
-#: groupprops.cpp:229
+#: groupprops.cpp:231
 #, fuzzy
 msgid "A thread needs a pitch smaller than its diameter."
 msgstr "Závit potřebuje stoupání menší než jeho průměr."
 
-#: groupprops.cpp:231
+#: groupprops.cpp:233
 #, fuzzy
 msgid "The hole's diameter must be greater than zero."
 msgstr "Průměr díry musí být větší než nula."
 
-#: groupprops.cpp:233
+#: groupprops.cpp:235
 #, fuzzy
 msgid "The print clearance must be zero or more."
 msgstr "Tisková vůle musí být nula nebo více."
 
-#: groupprops.cpp:235
+#: groupprops.cpp:237
 #, fuzzy
 msgid "The hole's depth must be zero (through all) or more."
 msgstr "Hloubka díry musí být nula (skrz celé těleso) nebo více."
 
-#: groupprops.cpp:237
+#: groupprops.cpp:239
 #, fuzzy
 msgid "The head's diameter must be greater than the hole's."
 msgstr "Průměr hlavy musí být větší než průměr díry."
 
-#: groupprops.cpp:239
+#: groupprops.cpp:241
 #, fuzzy
 msgid "The counterbore's depth must be greater than zero."
 msgstr "Hloubka zahloubení musí být větší než nula."
 
-#: groupprops.cpp:242
+#: groupprops.cpp:244
 #, fuzzy
 msgid "The countersink's angle must be between 0 and 180 degrees."
 msgstr "Úhel záhlubu musí být mezi 0 a 180 stupni."
 
-#: groupprops.cpp:287
+#: groupprops.cpp:289
 #, fuzzy
 msgid "Write the thread as M4, M4x0.5, or none."
 msgstr "Závit zapiš jako M4, M4x0.5, nebo žádný."
 
-#: groupprops.cpp:292
+#: groupprops.cpp:294
 #, fuzzy, c-format
 msgid "M%g has no standard coarse pitch; write it as M%gx<pitch>."
 msgstr "M%g nemá standardní hrubé stoupání; zapiš jej jako M%gx<stoupání>."
 
-#: groupprops.cpp:342
+#: groupprops.cpp:345
 msgid "Opacity must be between zero and one."
 msgstr "Neprůhlednost musí být mezi nulou a jedničkou."
 
@@ -1939,7 +1939,7 @@ msgstr "Neprůhlednost musí být mezi nulou a jedničkou."
 msgid "Text-formated STL files are not currently supported"
 msgstr "Textové soubory STL nejsou v této chvíli podporovány."
 
-#: joint.cpp:144
+#: joint.cpp:162
 #, fuzzy
 msgid ""
 "Pick something on each of two parts that revolute, slider or cylindrical "
@@ -1948,23 +1948,23 @@ msgstr ""
 "Vyber něco na každé ze dvou částí, které pohybují rotační, posuvné nebo "
 "válcové klouby: roztečné kružnice ozubených kol, nebo pastorek a jeho hřeben."
 
-#: joint.cpp:149
+#: joint.cpp:167
 #, fuzzy
 msgid "The two picks are moved by the same joint."
 msgstr "Oba výběry pohybuje tentýž kloub."
 
-#: joint.cpp:154
+#: joint.cpp:172
 #, fuzzy
 msgid "Those two joints are coupled already."
 msgstr "Tyto dva klouby už jsou spojeny."
 
-#: joint.cpp:203
+#: joint.cpp:236
 #, fuzzy
 msgid "Select the ball joint's centre on each part: points, circles or arcs."
 msgstr ""
 "Vyber střed kulového kloubu na každé části: body, kružnice nebo oblouky."
 
-#: joint.cpp:209
+#: joint.cpp:242
 #, fuzzy
 msgid ""
 "Select the joint's plane on each part: faces, or lines along its normal."
@@ -1972,7 +1972,7 @@ msgstr ""
 "Vyber rovinu kloubu na každé části: plochy, nebo přímky ve směru její "
 "normály."
 
-#: joint.cpp:211
+#: joint.cpp:244
 #, fuzzy
 msgid ""
 "Select two axes for the joint, one on each part: line segments, circles, "
@@ -1981,186 +1981,196 @@ msgstr ""
 "Vyber dvě osy kloubu, každou na jiné části: úsečky, kružnice, oblouky nebo "
 "plochy."
 
-#: joint.cpp:218
+#: joint.cpp:251
 #, fuzzy
 msgid ""
 "The two picks are on the same part; a joint moves one part against another."
 msgstr "Oba výběry jsou na téže části; kloub pohybuje jednu část vůči druhé."
 
-#: joint.cpp:234
+#: joint.cpp:267
 #, fuzzy
 msgid ""
 "The two centres aren't the same point; a ball joint turns about one centre."
 msgstr ""
 "Oba středy nejsou stejný bod; kulový kloub se otáčí kolem jednoho středu."
 
-#: joint.cpp:239
+#: joint.cpp:272
 #, fuzzy
 msgid "The two planes aren't parallel."
 msgstr "Obě roviny nejsou rovnoběžné."
 
-#: joint.cpp:240
+#: joint.cpp:273
 #, fuzzy
 msgid "The two axes aren't parallel."
 msgstr "Obě osy nejsou rovnoběžné."
 
-#: joint.cpp:245
+#: joint.cpp:278
 #, fuzzy
 msgid "The two axes aren't the same line; the joint turns about one axis."
 msgstr "Obě osy nejsou stejná přímka; kloub se otáčí kolem jedné osy."
 
-#: joint.cpp:249
+#: joint.cpp:282
 #, fuzzy, c-format
 msgid "Part '%s' already has a joint to move it."
 msgstr "Část '%s' už má kloub, který ji pohybuje."
 
-#: joint.cpp:488
+#: joint.cpp:528
+#, fuzzy
+msgid "The geared joints' limits leave no range to sweep."
+msgstr "Meze ozubených kloubů neponechávají žádný rozsah k procházení."
+
+#: joint.cpp:533
 #, fuzzy
 msgid "Set the slide's limits first: the sweep runs between them."
 msgstr "Nejprve nastav meze posuvu: prověřování probíhá mezi nimi."
 
-#: joint.cpp:506
+#: joint.cpp:548
 #, fuzzy
 msgid "The joint moves no solid past another; there is nothing to sweep."
 msgstr "Kloub nepřesouvá žádné těleso za jiné; není co prověřit."
 
-#: joint.cpp:543
+#: joint.cpp:585
 #, fuzzy
 msgid "The clearance sweep needs the Open CASCADE kernel's solids."
 msgstr "Prověření vůle vyžaduje tělesa jádra Open CASCADE."
 
-#: joint.cpp:594
+#: joint.cpp:636
 #, fuzzy, c-format
 msgid "Minimum gap %s mm at %s."
 msgstr "Nejmenší mezera %s mm při %s."
 
-#: joint.cpp:597
+#: joint.cpp:639
 #, fuzzy
 msgid "The parts touch or overlap"
 msgstr "Části se dotýkají nebo překrývají"
 
-#: joint.cpp:602
+#: joint.cpp:644
 #, fuzzy, c-format
 msgid "at %s"
 msgstr "při %s"
 
-#: joint.cpp:603
+#: joint.cpp:645
 #, fuzzy, c-format
 msgid "from %s to %s"
 msgstr "od %s do %s"
 
-#: kernel/occtkernel.cpp:485
+#: kernel/occtkernel.cpp:497
 #, fuzzy
 msgid "the fit's clearance couldn't be added to the profile"
 msgstr "vůli uložení se nepodařilo přidat k profilu"
 
-#: kernel/occtkernel.cpp:776
+#: kernel/occtkernel.cpp:788
 #, fuzzy, c-format
 msgid "%d of the %d edges were not found on the solid"
 msgstr "%d z %d hran se na tělese nenašlo"
 
-#: kernel/occtkernel.cpp:989 kernel/occtkernel.cpp:1031
+#: kernel/occtkernel.cpp:1001 kernel/occtkernel.cpp:1043
 #, fuzzy, c-format
 msgid "%d of the %d faces were not found on the solid"
 msgstr "%d z %d ploch se na tělese nenašlo"
 
-#: kernel/occtkernel.cpp:1012
+#: kernel/occtkernel.cpp:1024
 #, fuzzy
 msgid "the draft failed on a face it cannot taper"
 msgstr "úkos selhal na ploše, kterou nelze naklonit"
 
-#: kernel/occtkernel.cpp:1020
+#: kernel/occtkernel.cpp:1032
 #, fuzzy
 msgid "none of the faces were found on the solid"
 msgstr "žádná z ploch se na tělese nenašla"
 
-#: kernel/occtkernel.cpp:1027
+#: kernel/occtkernel.cpp:1039
 #, fuzzy
 msgid "the draft failed; the angle may be too big for the solid"
 msgstr "úkos selhal; úhel je možná pro těleso příliš velký"
 
-#: kernel/occtkernel.cpp:1151
+#: kernel/occtkernel.cpp:1173
 #, fuzzy
 msgid "the split's plane is gone"
 msgstr "rovina dělení už neexistuje"
 
-#: kernel/occtkernel.cpp:1167
+#: kernel/occtkernel.cpp:1189
 #, fuzzy
 msgid "the solid couldn't be split"
 msgstr "těleso se nepodařilo rozdělit"
 
-#: kernel/occtkernel.cpp:1174
+#: kernel/occtkernel.cpp:1196
 #, fuzzy
 msgid "the cut is too small for a dowel this size"
 msgstr "řez je na kolík této velikosti příliš malý"
 
-#: kernel/occtkernel.cpp:1186
+#: kernel/occtkernel.cpp:1208
 #, fuzzy
 msgid "the dowel pockets couldn't be cut"
 msgstr "kapsy pro kolíky se nepodařilo vyříznout"
 
-#: kernel/occtkernel.cpp:1230
+#: kernel/occtkernel.cpp:1252
 #, fuzzy
 msgid "the thread could not be made"
 msgstr "závit se nepodařilo vytvořit"
 
-#: kernel/occtkernel.cpp:1237
+#: kernel/occtkernel.cpp:1259
 #, fuzzy
 msgid "the holes could not be made"
 msgstr "díry se nepodařilo vytvořit"
 
-#: kernel/occtkernel.cpp:1253 kernel/occtkernel.cpp:1391
-#: kernel/occtkernel.cpp:1492
+#: kernel/occtkernel.cpp:1275 kernel/occtkernel.cpp:1413
+#: kernel/occtkernel.cpp:1514
 #, fuzzy
 msgid "the holes could not be cut"
 msgstr "díry se nepodařilo vyříznout"
 
-#: kernel/occtkernel.cpp:1258
+#: kernel/occtkernel.cpp:1280
 #, fuzzy
 msgid "the holes miss the solid"
 msgstr "díry míjejí těleso"
 
-#: kernel/occtkernel.cpp:1365 kernel/occtkernel.cpp:1393
+#: kernel/occtkernel.cpp:1387 kernel/occtkernel.cpp:1415
 #, fuzzy
 msgid "the loft failed"
 msgstr "šablonování selhalo"
 
-#: kernel/occtkernel.cpp:1376
+#: kernel/occtkernel.cpp:1398
 #, fuzzy
 msgid ""
 "holes are lofted only when every profile has as many; these are left out"
 msgstr ""
 "díry se šablonují, jen když má každý profil stejný počet; tyto jsou vynechány"
 
-#: kernel/occtkernel.cpp:1384
+#: kernel/occtkernel.cpp:1406
 #, fuzzy
 msgid "the holes could not be lofted"
 msgstr "díry se nepodařilo šablonovat"
 
-#: kernel/occtkernel.cpp:1402
+#: kernel/occtkernel.cpp:1424
 #, fuzzy
 msgid "the sweep has no profile or no path"
 msgstr "tažení nemá profil nebo trasu"
 
-#: kernel/occtkernel.cpp:1429
+#: kernel/occtkernel.cpp:1451
 #, fuzzy
 msgid "the path's corners are too tight for that radius; they stay sharp"
 msgstr "rohy trasy jsou na tento poloměr příliš ostré; zůstanou ostré"
 
-#: kernel/occtkernel.cpp:1460
+#: kernel/occtkernel.cpp:1482
 #, fuzzy
 msgid "the sweep's path is not connected"
 msgstr "trasa tažení není souvislá"
 
-#: kernel/occtkernel.cpp:1477 kernel/occtkernel.cpp:1494
+#: kernel/occtkernel.cpp:1499 kernel/occtkernel.cpp:1516
 #, fuzzy
 msgid "the sweep failed"
 msgstr "tažení selhalo"
 
-#: kernel/occtkernel.cpp:1480
+#: kernel/occtkernel.cpp:1502
 #, fuzzy
 msgid "the holes could not be swept"
 msgstr "díry se nepodařilo táhnout"
+
+#: kernel/occtkernel.cpp:1559
+#, fuzzy
+msgid "Open CASCADE couldn't make this group's solid"
+msgstr "Open CASCADE nedokázal vytvořit těleso této skupiny"
 
 #: kernel/solvespacekernel.cpp:244
 #, fuzzy
@@ -2369,7 +2379,7 @@ msgstr ""
 "Nelze nakreslit obrázek ve 3d; nejprve aktivuj pracovní rovinu pomocí Náčrt "
 "-> V pracovní rovině."
 
-#: platform/gui.cpp:85 platform/gui.cpp:90 solvespace.cpp:643
+#: platform/gui.cpp:85 platform/gui.cpp:90 solvespace.cpp:644
 msgctxt "file-type"
 msgid "SolveSpace models"
 msgstr "SolveSpace modely"
@@ -2432,7 +2442,7 @@ msgid "Quad mesh for Blender, with creases (USD)"
 msgstr "Čtyřúhelníková síť pro Blender s hranami (USD)"
 
 #: platform/gui.cpp:110 platform/gui.cpp:117 platform/gui.cpp:124
-#: solvespace.cpp:878
+#: solvespace.cpp:879
 msgctxt "file-type"
 msgid "STEP file"
 msgstr "STEP soubor"
@@ -2477,12 +2487,34 @@ msgctxt "file-type"
 msgid "Comma-separated values"
 msgstr "CSV soubor"
 
-#: platform/guisdl.cpp:616
+#: platform/guisdl.cpp:629
 #, fuzzy
 msgid "Save as"
 msgstr "Uložit jako"
 
-#: preferences.cpp:77 styleedit.cpp:90 textscreens.cpp:1054
+#: platform/guisdl.cpp:781
+#, fuzzy
+msgctxt "title"
+msgid "Replace File"
+msgstr "Nahradit soubor"
+
+#: platform/guisdl.cpp:782
+#, fuzzy, c-format
+msgid "“%s” already exists."
+msgstr "„%s“ již existuje."
+
+#: platform/guisdl.cpp:784
+#, fuzzy
+msgid "Do you want to replace it?"
+msgstr "Chcete jej nahradit?"
+
+#: platform/guisdl.cpp:785
+#, fuzzy
+msgctxt "button"
+msgid "&Replace"
+msgstr "&Nahradit"
+
+#: preferences.cpp:77 styleedit.cpp:90 textscreens.cpp:1057
 msgid "Bad format: specify color as r, g, b"
 msgstr "Chybný formát: zadej barvu jako r, g, b"
 
@@ -2524,73 +2556,73 @@ msgstr ""
 "Faktor perspektivy nebude mít žádný vliv, dokud nezvolíš Pohled -> Použít "
 "perspektivní projekci."
 
-#: solvespace.cpp:197
+#: solvespace.cpp:198
 msgctxt "title"
 msgid "Autosave Available"
 msgstr "Dostupné automatické ukládání"
 
-#: solvespace.cpp:198
+#: solvespace.cpp:199
 msgctxt "dialog"
 msgid "An autosave file is available for this sketch."
 msgstr "Pro tento náčrt je k dispozici automatické ukládání souboru."
 
-#: solvespace.cpp:199
+#: solvespace.cpp:200
 msgctxt "dialog"
 msgid "Do you want to load the autosave file instead?"
 msgstr "Chceš místo toho načíst automaticky uložený soubor?"
 
-#: solvespace.cpp:200
+#: solvespace.cpp:201
 msgctxt "button"
 msgid "&Load autosave"
 msgstr "&Načíst automaticky uložený"
 
-#: solvespace.cpp:202
+#: solvespace.cpp:203
 msgctxt "button"
 msgid "Do&n't Load"
 msgstr "&Nenačítat"
 
-#: solvespace.cpp:700
+#: solvespace.cpp:701
 msgctxt "title"
 msgid "Modified File"
 msgstr "Upravený soubor"
 
-#: solvespace.cpp:702
+#: solvespace.cpp:703
 #, c-format
 msgctxt "dialog"
 msgid "Do you want to save the changes you made to the sketch “%s”?"
 msgstr "Chceš uložit změny, které jsi provedl v náčrtu “%s”?"
 
-#: solvespace.cpp:705
+#: solvespace.cpp:706
 msgctxt "dialog"
 msgid "Do you want to save the changes you made to the new sketch?"
 msgstr "Chceš provedené změny uložit do nového náčrtu?"
 
-#: solvespace.cpp:708
+#: solvespace.cpp:709
 msgctxt "dialog"
 msgid "Your changes will be lost if you don't save them."
 msgstr "Pokud změny neuložíš, budou ztraceny."
 
-#: solvespace.cpp:709
+#: solvespace.cpp:710
 msgctxt "button"
 msgid "&Save"
 msgstr "&Uložit"
 
-#: solvespace.cpp:711
+#: solvespace.cpp:712
 msgctxt "button"
 msgid "Do&n't Save"
 msgstr "&Neukládat"
 
-#: solvespace.cpp:732
+#: solvespace.cpp:733
 msgctxt "title"
 msgid "(new sketch)"
 msgstr "(nový náčrt)"
 
-#: solvespace.cpp:743
+#: solvespace.cpp:744
 msgctxt "title"
 msgid "Property Browser"
 msgstr "Parametry"
 
-#: solvespace.cpp:806
+#: solvespace.cpp:807
 msgid ""
 "Constraints are currently shown, and will be exported in the toolpath. This "
 "is probably not what you want; hide them by clicking the link at the top of "
@@ -2600,30 +2632,30 @@ msgstr ""
 "pravděpodobně není to, co chceš; skryj je kliknutím na odkaz v horní části "
 "textového okna."
 
-#: solvespace.cpp:862
+#: solvespace.cpp:863
 #, fuzzy
 msgctxt "file-type"
 msgid "STL mesh, one per part"
 msgstr "Síť STL, jedna na část"
 
-#: solvespace.cpp:863
+#: solvespace.cpp:864
 #, fuzzy
 msgctxt "file-type"
 msgid "3MF, an object per part"
 msgstr "3MF, jeden objekt na část"
 
-#: solvespace.cpp:864
+#: solvespace.cpp:865
 #, fuzzy
 msgctxt "file-type"
 msgid "STEP file, one per part"
 msgstr "Soubor STEP, jeden na část"
 
-#: solvespace.cpp:872
+#: solvespace.cpp:873
 #, fuzzy, c-format
 msgid "Exported %d parts:%s"
 msgstr "Exportováno částí %d:%s"
 
-#: solvespace.cpp:884
+#: solvespace.cpp:885
 #, fuzzy
 msgid ""
 "The assembly needs the Open CASCADE kernel and a solid to export as STEP."
@@ -2631,7 +2663,7 @@ msgstr ""
 "Sestava potřebuje jádro Open CASCADE a těleso, aby se dala exportovat jako "
 "STEP."
 
-#: solvespace.cpp:935
+#: solvespace.cpp:936
 #, c-format
 msgid ""
 "Can't identify file type from file extension of filename '%s'; try .dxf "
@@ -2640,24 +2672,24 @@ msgstr ""
 "Nelze určit typ souboru podle přípony názvu souboru '%s'; zkus .dxf "
 "nebo .dwg."
 
-#: solvespace.cpp:967
+#: solvespace.cpp:968
 #, fuzzy
 msgid "Can't step a dimension that is set by an expression."
 msgstr "Kótu nastavenou výrazem nelze krokovat."
 
-#: solvespace.cpp:990
+#: solvespace.cpp:991
 msgid "Constraint must have a label, and must not be a reference dimension."
 msgstr "Omezení musí mít popisek a nesmí být referenčním rozměrem."
 
-#: solvespace.cpp:994
+#: solvespace.cpp:995
 msgid "Bad selection for step dimension; select a constraint."
 msgstr "Chybný výběr rozměru kroku; vyber omezení."
 
-#: solvespace.cpp:1018
+#: solvespace.cpp:1019
 msgid "The assembly does not interfere, good."
 msgstr "V pořádku, sestava se nepřekrývá."
 
-#: solvespace.cpp:1050
+#: solvespace.cpp:1051
 #, c-format
 msgid ""
 "The volume of the solid model is:\n"
@@ -2668,7 +2700,7 @@ msgstr ""
 "\n"
 "    %s"
 
-#: solvespace.cpp:1060
+#: solvespace.cpp:1061
 #, c-format
 msgid ""
 "\n"
@@ -2681,7 +2713,7 @@ msgstr ""
 "\n"
 "    %s"
 
-#: solvespace.cpp:1065 solvespace.cpp:1411
+#: solvespace.cpp:1066 solvespace.cpp:1412
 msgid ""
 "\n"
 "\n"
@@ -2693,7 +2725,7 @@ msgstr ""
 "Zakřivené plochy byly aproximovány jako trojúhelníky.\n"
 "To přináší chybu, obvykle kolem 1%%."
 
-#: solvespace.cpp:1080
+#: solvespace.cpp:1081
 #, c-format
 msgid ""
 "The surface area of the selected faces is:\n"
@@ -2710,7 +2742,7 @@ msgstr ""
 "Křivky byly aproximovány jako po částech lineární.\n"
 "To přináší chybu, obvykle kolem 1%%."
 
-#: solvespace.cpp:1089
+#: solvespace.cpp:1090
 msgid ""
 "This group does not contain a correctly-formed 2d closed area. It is open, "
 "not coplanar, or self-intersecting."
@@ -2718,7 +2750,7 @@ msgstr ""
 "Tato skupina neobsahuje správně vytvořenou uzavřenou 2D oblast. Je otevřená, "
 "není koplanární ani se neprotíná."
 
-#: solvespace.cpp:1101
+#: solvespace.cpp:1102
 #, c-format
 msgid ""
 "The area of the region sketched in this group is:\n"
@@ -2735,7 +2767,7 @@ msgstr ""
 "Křivky byly aproximovány jako po částech lineární.\n"
 "To přináší chybu, obvykle kolem 1%%."
 
-#: solvespace.cpp:1121
+#: solvespace.cpp:1122
 #, c-format
 msgid ""
 "The total length of the selected entities is:\n"
@@ -2752,36 +2784,36 @@ msgstr ""
 "Křivky byly aproximovány jako po částech lineární.\n"
 "To přináší chybu, obvykle kolem 1%%."
 
-#: solvespace.cpp:1127
+#: solvespace.cpp:1128
 msgid "Bad selection for perimeter; select line segments, arcs, and curves."
 msgstr "Chybný výběr obvodu; vyber úsečky, oblouky a křivky."
 
-#: solvespace.cpp:1143
+#: solvespace.cpp:1144
 msgid "Bad selection for trace; select a single point."
 msgstr "Chybný výběr pro trasování; vyber jeden bod."
 
-#: solvespace.cpp:1170
+#: solvespace.cpp:1171
 #, c-format
 msgid "Couldn't write to '%s'"
 msgstr "Nelze zapisovat do '%s'"
 
-#: solvespace.cpp:1200
+#: solvespace.cpp:1201
 msgid "The mesh is self-intersecting (NOT okay, invalid)."
 msgstr "Síť se sama protíná (NENÍ v pořádku, je neplatná)."
 
-#: solvespace.cpp:1201
+#: solvespace.cpp:1202
 msgid "The mesh is not self-intersecting (okay, valid)."
 msgstr "Síť se sama neprotíná (je v pořádku, je platná)."
 
-#: solvespace.cpp:1203
+#: solvespace.cpp:1204
 msgid "The mesh has naked edges (NOT okay, invalid)."
 msgstr "Síť má obnažené hrany (NENÍ v pořádku, je neplatná)."
 
-#: solvespace.cpp:1204
+#: solvespace.cpp:1205
 msgid "The mesh is watertight (okay, valid)."
 msgstr "Síť je vodotěsná (je v pořádku, je platná)."
 
-#: solvespace.cpp:1207
+#: solvespace.cpp:1208
 #, c-format
 msgid ""
 "\n"
@@ -2792,7 +2824,7 @@ msgstr ""
 "\n"
 "Model obsahuje %d trojúhelníků z %d povrchů."
 
-#: solvespace.cpp:1211
+#: solvespace.cpp:1212
 #, c-format
 msgid ""
 "%s\n"
@@ -2807,7 +2839,7 @@ msgstr ""
 "\n"
 "Žádné problematické hrany, v pořádku.%s"
 
-#: solvespace.cpp:1214
+#: solvespace.cpp:1215
 #, c-format
 msgid ""
 "%s\n"
@@ -2822,7 +2854,7 @@ msgstr ""
 "\n"
 "Chyba, počet problematických hran: %d.%s"
 
-#: solvespace.cpp:1227
+#: solvespace.cpp:1228
 #, c-format
 msgid ""
 "This is SolveSpace version %s.\n"
@@ -2851,12 +2883,12 @@ msgstr ""
 "\n"
 "© 2008-%d Jonathan Westhues a další autoři.\n"
 
-#: solvespace.cpp:1397
+#: solvespace.cpp:1398
 #, fuzzy
 msgid "There is no solid in the active group."
 msgstr "V aktivní skupině není žádné těleso."
 
-#: solvespace.cpp:1405
+#: solvespace.cpp:1406
 #, fuzzy, c-format
 msgid ""
 "Volume:  %s\n"
@@ -2869,22 +2901,22 @@ msgstr ""
 "Hmotnost:  %s (%s)\n"
 "Těžiště:  (%s, %s, %s)"
 
-#: solvespace.cpp:1450
+#: solvespace.cpp:1451
 #, fuzzy
 msgid "A part's name can't be empty."
 msgstr "Název části nesmí být prázdný."
 
-#: solvespace.cpp:1536
+#: solvespace.cpp:1537
 #, fuzzy
 msgid "No part has a solid yet."
 msgstr "Žádná část zatím nemá těleso."
 
-#: solvespace.cpp:1540
+#: solvespace.cpp:1541
 #, fuzzy, c-format
 msgid "%s%s:  %s, %s, %.2f g;  %s x %s x %s\n"
 msgstr "%s%s:  %s, %s, %.2f g;  %s x %s x %s\n"
 
-#: solvespace.cpp:1547
+#: solvespace.cpp:1548
 #, fuzzy, c-format
 msgid ""
 "\n"
@@ -2893,7 +2925,7 @@ msgstr ""
 "\n"
 "%d částí, %.2f g celkem."
 
-#: solvespace.cpp:1649
+#: solvespace.cpp:1659
 #, fuzzy
 msgid ""
 "Parts export as STL, 3MF or STEP; choose a .stl, .3mf or .step file name."
@@ -2901,7 +2933,7 @@ msgstr ""
 "Části se exportují jako STL, 3MF nebo STEP; zvol název souboru .stl, .3mf "
 "nebo .step."
 
-#: solvespace.cpp:1684
+#: solvespace.cpp:1699
 #, fuzzy, c-format
 msgid "STEP needs the Open CASCADE kernel; part '%s' was not written."
 msgstr "STEP vyžaduje jádro Open CASCADE; část '%s' nebyla zapsána."
@@ -2951,7 +2983,7 @@ msgstr ""
 "Tento parametr je nastaven výrazem, a proto zůstává uzamčen. Chcete-li jej "
 "odemknout, zadejte místo toho číslo."
 
-#: textscreens.cpp:1067
+#: textscreens.cpp:1070
 #, fuzzy
 msgid ""
 "A parameter name must start with a letter, and contain only letters and "
@@ -2959,17 +2991,17 @@ msgid ""
 msgstr ""
 "Název parametru musí začínat písmenem a obsahovat pouze písmena a číslice."
 
-#: textscreens.cpp:1070
+#: textscreens.cpp:1073
 #, fuzzy, c-format
 msgid "'%s' is the name of a function or constant."
 msgstr "'%s' je název funkce nebo konstanty."
 
-#: textscreens.cpp:1072
+#: textscreens.cpp:1075
 #, fuzzy, c-format
 msgid "This group already has a parameter named '%s'."
 msgstr "Tato skupina již má parametr s názvem '%s'."
 
-#: textscreens.cpp:1165
+#: textscreens.cpp:1168
 msgid "Radius cannot be zero or negative."
 msgstr "Poloměr nemůže být nulový nebo záporný."
 
@@ -3115,31 +3147,31 @@ msgid "Align view to active workplane"
 msgstr "Zarovnat pohled na aktivní pracovní rovinu"
 
 #: ui/drawtool.cpp:27 ui/properties.cpp:706 ui/properties.cpp:708
-#: ui/properties.cpp:709 ui/selectionmodel.cpp:449 ui/selectionmodel.cpp:459
+#: ui/properties.cpp:709 ui/selectionmodel.cpp:451 ui/selectionmodel.cpp:461
 #: ui/stylespanel.cpp:116
 #, fuzzy
 msgid "angle"
 msgstr "úhel"
 
 #: ui/drawtool.cpp:27 ui/drawtool.cpp:28 ui/properties.cpp:176
-#: ui/selectionmodel.cpp:160 ui/selectionmodel.cpp:382
+#: ui/selectionmodel.cpp:160 ui/selectionmodel.cpp:384
 #, fuzzy
 msgid "length"
 msgstr "délka"
 
 #: ui/drawtool.cpp:30 ui/properties.cpp:174 ui/properties.cpp:382
 #: ui/selectionmodel.cpp:187 ui/selectionmodel.cpp:196
-#: ui/selectionmodel.cpp:402
+#: ui/selectionmodel.cpp:404
 #, fuzzy
 msgid "diameter"
 msgstr "průměr"
 
-#: ui/drawtool.cpp:31 ui/prefspanel.cpp:103 ui/stylespanel.cpp:109
+#: ui/drawtool.cpp:31 ui/prefspanel.cpp:104 ui/stylespanel.cpp:109
 #, fuzzy
 msgid "height"
 msgstr "výška"
 
-#: ui/drawtool.cpp:31 ui/prefspanel.cpp:102 ui/stylespanel.cpp:75
+#: ui/drawtool.cpp:31 ui/prefspanel.cpp:103 ui/stylespanel.cpp:75
 #, fuzzy
 msgid "width"
 msgstr "šířka"
@@ -3255,7 +3287,7 @@ msgstr "Uložit jako..."
 msgid "Import..."
 msgstr "Importovat..."
 
-#: ui/menulayout.cpp:60 ui/prefspanel.cpp:158
+#: ui/menulayout.cpp:60 ui/prefspanel.cpp:159
 #, fuzzy
 msgid "Export"
 msgstr "Exportovat"
@@ -3884,7 +3916,7 @@ msgstr "Commit na GitHubu"
 msgid "Website / Manual"
 msgstr "Web / příručka"
 
-#: ui/menulayout.cpp:186 ui/prefspanel.cpp:165
+#: ui/menulayout.cpp:186 ui/prefspanel.cpp:166
 #, fuzzy
 msgid "About"
 msgstr "O programu"
@@ -3964,12 +3996,12 @@ msgstr "Přejmenovat"
 msgid "Isolate"
 msgstr "Izolovat"
 
-#: ui/outlinermodel.cpp:60
+#: ui/outlinermodel.cpp:61
 #, fuzzy
 msgid "Origin"
 msgstr "Počátek"
 
-#: ui/outlinermodel.cpp:83
+#: ui/outlinermodel.cpp:84
 #, fuzzy
 msgid "Skeleton"
 msgstr "Kostra"
@@ -4019,282 +4051,282 @@ msgstr "barvy modelu"
 msgid "chord tolerance (%)"
 msgstr "tolerance tětivy (%)"
 
-#: ui/prefspanel.cpp:42
+#: ui/prefspanel.cpp:43
 #, fuzzy, c-format
 msgid "%g mm, %d triangles"
 msgstr "%g mm, %d trojúhelníků"
 
-#: ui/prefspanel.cpp:44 ui/prefspanel.cpp:72
+#: ui/prefspanel.cpp:45 ui/prefspanel.cpp:73
 #, fuzzy
 msgid "max piecewise linear segments"
 msgstr "nejvyšší počet lomených úseků"
 
-#: ui/prefspanel.cpp:45
+#: ui/prefspanel.cpp:46
 #, fuzzy
 msgid "snap grid spacing"
 msgstr "rozestup přichytávací mřížky"
 
-#: ui/prefspanel.cpp:46
+#: ui/prefspanel.cpp:47
 #, fuzzy
 msgid "digits after the decimal point (distances)"
 msgstr "desetinná místa (vzdálenosti)"
 
-#: ui/prefspanel.cpp:48 ui/prefspanel.cpp:51
+#: ui/prefspanel.cpp:49 ui/prefspanel.cpp:52
 #, fuzzy, c-format
 msgid "e.g. %s"
 msgstr "např. %s"
 
-#: ui/prefspanel.cpp:49
+#: ui/prefspanel.cpp:50
 #, fuzzy
 msgid "digits after the decimal point (angles)"
 msgstr "desetinná místa (úhly)"
 
-#: ui/prefspanel.cpp:52
+#: ui/prefspanel.cpp:53
 #, fuzzy
 msgid "use SI prefixes for distances"
 msgstr "použít předpony SI pro vzdálenosti"
 
-#: ui/prefspanel.cpp:53
+#: ui/prefspanel.cpp:54
 #, fuzzy
 msgid "draw triangle back faces in red"
 msgstr "zadní strany trojúhelníků kresli červeně"
 
-#: ui/prefspanel.cpp:54
+#: ui/prefspanel.cpp:55
 #, fuzzy
 msgid "check sketch for closed contour"
 msgstr "kontrolovat náčrt na uzavřený obrys"
 
-#: ui/prefspanel.cpp:55
+#: ui/prefspanel.cpp:56
 #, fuzzy
 msgid "show areas of closed contours"
 msgstr "zobrazit plochy uzavřených obrysů"
 
-#: ui/prefspanel.cpp:56
+#: ui/prefspanel.cpp:57
 #, fuzzy
 msgid "enable automatic line constraints"
 msgstr "zapnout automatická omezení čar"
 
-#: ui/prefspanel.cpp:57
+#: ui/prefspanel.cpp:58
 #, fuzzy
 msgid "edit newly added dimensions"
 msgstr "upravit nově přidané kóty"
 
-#: ui/prefspanel.cpp:58
+#: ui/prefspanel.cpp:59
 #, fuzzy
 msgid "arc default is diameter"
 msgstr "výchozí u oblouku je průměr"
 
-#: ui/prefspanel.cpp:59
+#: ui/prefspanel.cpp:60
 #, fuzzy
 msgid "display the full path in the title bar"
 msgstr "zobrazit celou cestu v záhlaví okna"
 
-#: ui/prefspanel.cpp:63
+#: ui/prefspanel.cpp:64
 #, fuzzy
 msgid "use camera mouse navigation"
 msgstr "použít navigaci myší jako u kamery"
 
-#: ui/prefspanel.cpp:64
+#: ui/prefspanel.cpp:65
 #, fuzzy
 msgid "use turntable mouse navigation"
 msgstr "použít navigaci myší jako u otočného stolu"
 
-#: ui/prefspanel.cpp:65
+#: ui/prefspanel.cpp:66
 #, fuzzy
 msgid "animation speed (ms; 0 to disable)"
 msgstr "rychlost animace (ms; 0 vypne)"
 
-#: ui/prefspanel.cpp:70
+#: ui/prefspanel.cpp:71
 #, fuzzy
 msgid "chord tolerance (mm)"
 msgstr "tolerance tětivy (mm)"
 
-#: ui/prefspanel.cpp:74
+#: ui/prefspanel.cpp:75
 #, fuzzy
 msgid "scale factor 1: (1:1 = mm, 1:25.4 = inch)"
 msgstr "měřítko 1: (1:1 = mm, 1:25.4 = palec)"
 
-#: ui/prefspanel.cpp:76
+#: ui/prefspanel.cpp:77
 #, fuzzy
 msgid "cutter radius offset (0 = none)"
 msgstr "odsazení poloměru nástroje (0 = žádné)"
 
-#: ui/prefspanel.cpp:77
+#: ui/prefspanel.cpp:78
 #, fuzzy
 msgid "export shaded 2d triangles"
 msgstr "exportovat stínované 2D trojúhelníky"
 
-#: ui/prefspanel.cpp:79
+#: ui/prefspanel.cpp:80
 #, fuzzy
 msgid "curves as piecewise linear (the cutter radius is not zero)"
 msgstr "křivky jako lomené úsečky (poloměr nástroje není nula)"
 
-#: ui/prefspanel.cpp:81
+#: ui/prefspanel.cpp:82
 #, fuzzy
 msgid "export curves as piecewise linear"
 msgstr "exportovat křivky jako lomené úsečky"
 
-#: ui/prefspanel.cpp:83
+#: ui/prefspanel.cpp:84
 #, fuzzy
 msgid "fix white exported lines"
 msgstr "opravit bílé exportované čáry"
 
-#: ui/prefspanel.cpp:84
+#: ui/prefspanel.cpp:85
 #, fuzzy
 msgid "export background color"
 msgstr "barva pozadí exportu"
 
-#: ui/prefspanel.cpp:85
+#: ui/prefspanel.cpp:86
 #, fuzzy
 msgid "lay parts flat on export"
 msgstr "při exportu položit části naplocho"
 
-#: ui/prefspanel.cpp:87
+#: ui/prefspanel.cpp:88
 #, fuzzy
 msgid "canvas size"
 msgstr "velikost plátna"
 
-#: ui/prefspanel.cpp:89
+#: ui/prefspanel.cpp:90
 #, fuzzy
 msgid "fixed"
 msgstr "pevná"
 
-#: ui/prefspanel.cpp:93
+#: ui/prefspanel.cpp:94
 #, fuzzy
 msgid "auto (margins)"
 msgstr "automatická (okraje)"
 
-#: ui/prefspanel.cpp:97 ui/stylespanel.cpp:121
+#: ui/prefspanel.cpp:98 ui/stylespanel.cpp:121
 #, fuzzy
 msgid "left"
 msgstr "vlevo"
 
-#: ui/prefspanel.cpp:98 ui/stylespanel.cpp:125
+#: ui/prefspanel.cpp:99 ui/stylespanel.cpp:125
 #, fuzzy
 msgid "right"
 msgstr "vpravo"
 
-#: ui/prefspanel.cpp:99 ui/stylespanel.cpp:126
+#: ui/prefspanel.cpp:100 ui/stylespanel.cpp:126
 #, fuzzy
 msgid "bottom"
 msgstr "dole"
 
-#: ui/prefspanel.cpp:100 ui/stylespanel.cpp:130
+#: ui/prefspanel.cpp:101 ui/stylespanel.cpp:130
 #, fuzzy
 msgid "top"
 msgstr "nahoře"
 
-#: ui/prefspanel.cpp:104
+#: ui/prefspanel.cpp:105
 #, fuzzy
 msgid "offset x"
 msgstr "posun x"
 
-#: ui/prefspanel.cpp:105
+#: ui/prefspanel.cpp:106
 #, fuzzy
 msgid "offset y"
 msgstr "posun y"
 
-#: ui/prefspanel.cpp:108
+#: ui/prefspanel.cpp:109
 #, fuzzy
 msgid "g code"
 msgstr "G-kód"
 
-#: ui/prefspanel.cpp:109 ui/properties.cpp:117
+#: ui/prefspanel.cpp:110 ui/properties.cpp:117
 #, fuzzy
 msgid "depth"
 msgstr "hloubka"
 
-#: ui/prefspanel.cpp:110
+#: ui/prefspanel.cpp:111
 #, fuzzy
 msgid "passes"
 msgstr "průchody"
 
-#: ui/prefspanel.cpp:111
+#: ui/prefspanel.cpp:112
 #, fuzzy
 msgid "feed"
 msgstr "posuv"
 
-#: ui/prefspanel.cpp:112
+#: ui/prefspanel.cpp:113
 #, fuzzy
 msgid "plunge feed"
 msgstr "posuv zanořování"
 
-#: ui/prefspanel.cpp:117
+#: ui/prefspanel.cpp:118
 #, fuzzy
 msgid "dark theme"
 msgstr "tmavý motiv"
 
-#: ui/prefspanel.cpp:119
+#: ui/prefspanel.cpp:120
 #, fuzzy
 msgid "light theme"
 msgstr "světlý motiv"
 
-#: ui/prefspanel.cpp:122
+#: ui/prefspanel.cpp:123
 #, fuzzy
 msgid "classic keys"
 msgstr "klasické klávesy"
 
-#: ui/prefspanel.cpp:122
+#: ui/prefspanel.cpp:123
 #, fuzzy
 msgid "modern keys"
 msgstr "moderní klávesy"
 
-#: ui/prefspanel.cpp:133
+#: ui/prefspanel.cpp:134
 #, fuzzy
 msgid "colour constraints by state"
 msgstr "barvy omezení podle stavu"
 
-#: ui/prefspanel.cpp:135
+#: ui/prefspanel.cpp:136
 #, fuzzy
 msgid "matcap shading"
 msgstr "stínování matcap"
 
-#: ui/prefspanel.cpp:137
+#: ui/prefspanel.cpp:138
 #, fuzzy
 msgid "material for mass properties"
 msgstr "materiál pro hmotnostní vlastnosti"
 
-#: ui/prefspanel.cpp:148
+#: ui/prefspanel.cpp:149
 #, fuzzy
 msgid "density (g/cm³)"
 msgstr "hustota (g/cm³)"
 
-#: ui/prefspanel.cpp:156
+#: ui/prefspanel.cpp:157
 #, fuzzy
 msgid "Display"
 msgstr "Zobrazení"
 
-#: ui/prefspanel.cpp:157
+#: ui/prefspanel.cpp:158
 #, fuzzy
 msgid "Navigation"
 msgstr "Navigace"
 
-#: ui/prefspanel.cpp:159
+#: ui/prefspanel.cpp:160
 #, fuzzy
 msgid "Solver and files"
 msgstr "Řešič a soubory"
 
-#: ui/prefspanel.cpp:160
+#: ui/prefspanel.cpp:161
 #, fuzzy
 msgid "redundant constraint timeout (ms)"
 msgstr "časový limit nadbytečných omezení (ms)"
 
-#: ui/prefspanel.cpp:162
+#: ui/prefspanel.cpp:163
 #, fuzzy
 msgid "autosave interval (minutes)"
 msgstr "interval automatického ukládání (minuty)"
 
-#: ui/prefspanel.cpp:168
+#: ui/prefspanel.cpp:169
 #, fuzzy, c-format
 msgid "gl vendor   %s"
 msgstr "gl výrobce   %s"
 
-#: ui/prefspanel.cpp:169
+#: ui/prefspanel.cpp:170
 #, fuzzy, c-format
 msgid "gl renderer %s"
 msgstr "gl renderer %s"
 
-#: ui/prefspanel.cpp:170
+#: ui/prefspanel.cpp:171
 #, fuzzy, c-format
 msgid "gl version  %s"
 msgstr "gl verze  %s"
@@ -4373,57 +4405,57 @@ msgstr "neznámé názvy"
 msgid "These use names that aren't defined."
 msgstr "Tyto používají názvy, které nejsou definovány."
 
-#: ui/problemsmodel.cpp:66
+#: ui/problemsmodel.cpp:67
 #, fuzzy
 msgid "not closed contour, or not all same style"
 msgstr "obrys není uzavřen, nebo nejsou všechny stejného stylu"
 
-#: ui/problemsmodel.cpp:67
+#: ui/problemsmodel.cpp:68
 #, fuzzy
 msgid "points not all coplanar"
 msgstr "body neleží v jedné rovině"
 
-#: ui/problemsmodel.cpp:68
+#: ui/problemsmodel.cpp:69
 #, fuzzy
 msgid "contour is self-intersecting"
 msgstr "obrys se protíná sám se sebou"
 
-#: ui/problemsmodel.cpp:69
+#: ui/problemsmodel.cpp:70
 #, fuzzy
 msgid "zero-length edge"
 msgstr "hrana nulové délky"
 
-#: ui/problemsmodel.cpp:72
+#: ui/problemsmodel.cpp:73
 #, fuzzy
 msgid "The sketch shows where."
 msgstr "Náčrt ukazuje, kde."
 
-#: ui/problemsmodel.cpp:73
+#: ui/problemsmodel.cpp:74
 #, fuzzy, c-format
 msgid "In %s."
 msgstr "V %s."
 
-#: ui/problemsmodel.cpp:88
+#: ui/problemsmodel.cpp:89
 #, fuzzy
 msgid "the Boolean operation failed"
 msgstr "booleovská operace selhala"
 
-#: ui/problemsmodel.cpp:89
+#: ui/problemsmodel.cpp:90
 #, fuzzy
 msgid "Forcing NURBS surfaces to a triangle mesh may fix it."
 msgstr "Pomoci může vynucení NURBS ploch na trojúhelníkovou síť."
 
-#: ui/problemsmodel.cpp:106
+#: ui/problemsmodel.cpp:107
 #, fuzzy, c-format
 msgid "%d edge has no lines to constrain"
 msgstr "%d hrana nemá čáry k vazbení"
 
-#: ui/problemsmodel.cpp:107
+#: ui/problemsmodel.cpp:108
 #, fuzzy, c-format
 msgid "%d edges have no lines to constrain"
 msgstr "%d hran nemá čáry k vazbení"
 
-#: ui/problemsmodel.cpp:109
+#: ui/problemsmodel.cpp:110
 #, fuzzy
 msgid ""
 "It is curved, or a face beside it is: what it makes has no closed form, so "
@@ -4432,17 +4464,17 @@ msgstr ""
 "Je zakřivená, nebo je zakřivená sousední plocha: výsledek nemá uzavřený "
 "tvar, lze se k němu přichytit, ale ne ho vazbit."
 
-#: ui/problemsmodel.cpp:120
+#: ui/problemsmodel.cpp:121
 #, fuzzy, c-format
 msgid "%d edge is held by where it is"
 msgstr "%d hrana je držena svou polohou"
 
-#: ui/problemsmodel.cpp:121
+#: ui/problemsmodel.cpp:122
 #, fuzzy, c-format
 msgid "%d edges are held by where they are"
 msgstr "%d hran je drženo svou polohou"
 
-#: ui/problemsmodel.cpp:122
+#: ui/problemsmodel.cpp:123
 #, fuzzy
 msgid ""
 "No sketch or feature line describes it, so it is found again by its place: "
@@ -4632,8 +4664,8 @@ msgstr "křivka"
 msgid "face"
 msgstr "plocha"
 
-#: ui/properties.cpp:228 ui/selectionmodel.cpp:400 ui/selectionmodel.cpp:410
-#: ui/selectionmodel.cpp:432
+#: ui/properties.cpp:228 ui/selectionmodel.cpp:402 ui/selectionmodel.cpp:412
+#: ui/selectionmodel.cpp:434
 #, fuzzy
 msgid "point"
 msgstr "bod"
@@ -4784,15 +4816,15 @@ msgid "hole centres"
 msgstr "středy děr"
 
 #: ui/properties.cpp:421 ui/selectionmodel.cpp:188 ui/selectionmodel.cpp:197
-#: ui/selectionmodel.cpp:403 ui/toolpanels.cpp:147
+#: ui/selectionmodel.cpp:405 ui/toolpanels.cpp:147
 #, fuzzy
 msgid "radius"
 msgstr "poloměr"
 
 #: ui/properties.cpp:422 ui/properties.cpp:707 ui/properties.cpp:708
-#: ui/selectionmodel.cpp:317 ui/selectionmodel.cpp:391
-#: ui/selectionmodel.cpp:404 ui/selectionmodel.cpp:413
-#: ui/selectionmodel.cpp:466
+#: ui/selectionmodel.cpp:317 ui/selectionmodel.cpp:393
+#: ui/selectionmodel.cpp:406 ui/selectionmodel.cpp:415
+#: ui/selectionmodel.cpp:468
 #, fuzzy
 msgid "distance"
 msgstr "vzdálenost"
@@ -5066,12 +5098,12 @@ msgstr "kolem z"
 msgid "limits"
 msgstr "meze"
 
-#: ui/properties.cpp:750 ui/selectionmodel.cpp:158 ui/selectionmodel.cpp:389
+#: ui/properties.cpp:750 ui/selectionmodel.cpp:158 ui/selectionmodel.cpp:391
 #, fuzzy
 msgid "from"
 msgstr "od"
 
-#: ui/properties.cpp:756 ui/selectionmodel.cpp:159 ui/selectionmodel.cpp:390
+#: ui/properties.cpp:756 ui/selectionmodel.cpp:159 ui/selectionmodel.cpp:392
 #, fuzzy
 msgid "to"
 msgstr "do"
@@ -5271,14 +5303,14 @@ msgstr "Stejná délka úsečky a oblouku"
 msgid "Lock"
 msgstr "Zámek"
 
-#: ui/selectionmodel.cpp:67 ui/selectionmodel.cpp:340
+#: ui/selectionmodel.cpp:67 ui/selectionmodel.cpp:342
 #, fuzzy
 msgid "Constraint"
 msgstr "Omezení"
 
 #: ui/selectionmodel.cpp:114 ui/selectionmodel.cpp:115
-#: ui/selectionmodel.cpp:249 ui/selectionmodel.cpp:346
-#: ui/selectionmodel.cpp:439
+#: ui/selectionmodel.cpp:249 ui/selectionmodel.cpp:348
+#: ui/selectionmodel.cpp:441
 #, fuzzy
 msgid "workplane"
 msgstr "pracovní rovina"
@@ -5340,7 +5372,7 @@ msgid "Arc of a circle"
 msgstr "Oblouk kružnice"
 
 #: ui/selectionmodel.cpp:184 ui/selectionmodel.cpp:195
-#: ui/selectionmodel.cpp:401 ui/stylespanel.cpp:123
+#: ui/selectionmodel.cpp:403 ui/stylespanel.cpp:123
 #, fuzzy
 msgid "center"
 msgstr "střed"
@@ -5450,7 +5482,7 @@ msgstr "rovina %c prochází"
 msgid "attached to"
 msgstr "připojeno k"
 
-#: ui/selectionmodel.cpp:318 ui/selectionmodel.cpp:392
+#: ui/selectionmodel.cpp:318 ui/selectionmodel.cpp:394
 #, fuzzy
 msgid "offset (x, y, z)"
 msgstr "posun (x, y, z)"
@@ -5465,147 +5497,147 @@ msgstr "Kóta"
 msgid "Reference"
 msgstr "Referenční"
 
-#: ui/selectionmodel.cpp:342
+#: ui/selectionmodel.cpp:344
 #, fuzzy
 msgid "type"
 msgstr "typ"
 
-#: ui/selectionmodel.cpp:346
+#: ui/selectionmodel.cpp:348
 #, fuzzy
 msgid "none (not projected)"
 msgstr "žádná (nepromítá se)"
 
-#: ui/selectionmodel.cpp:353
+#: ui/selectionmodel.cpp:355
 #, fuzzy
 msgid "constrains"
 msgstr "omezuje"
 
-#: ui/selectionmodel.cpp:353
+#: ui/selectionmodel.cpp:355
 #, fuzzy
 msgid "measures"
 msgstr "měří"
 
-#: ui/selectionmodel.cpp:381
+#: ui/selectionmodel.cpp:383
 #, fuzzy
 msgid "Edge of the solid"
 msgstr "Hrana tělesa"
 
-#: ui/selectionmodel.cpp:388
+#: ui/selectionmodel.cpp:390
 #, fuzzy
 msgid "Two points"
 msgstr "Dva body"
 
-#: ui/selectionmodel.cpp:398
+#: ui/selectionmodel.cpp:400
 #, fuzzy
 msgid "Point and a circle"
 msgstr "Bod a kružnice"
 
-#: ui/selectionmodel.cpp:399
+#: ui/selectionmodel.cpp:401
 #, fuzzy
 msgid "Point and an arc"
 msgstr "Bod a oblouk"
 
-#: ui/selectionmodel.cpp:409
+#: ui/selectionmodel.cpp:411
 #, fuzzy
 msgid "A point and a plane face"
 msgstr "Bod a rovinná plocha"
 
-#: ui/selectionmodel.cpp:411
+#: ui/selectionmodel.cpp:413
 #, fuzzy
 msgid "plane normal"
 msgstr "normála roviny"
 
-#: ui/selectionmodel.cpp:412
+#: ui/selectionmodel.cpp:414
 #, fuzzy
 msgid "plane through"
 msgstr "rovina procházející"
 
-#: ui/selectionmodel.cpp:418
+#: ui/selectionmodel.cpp:420
 #, fuzzy
 msgid "Two points and a vector"
 msgstr "Dva body a vektor"
 
-#: ui/selectionmodel.cpp:419
+#: ui/selectionmodel.cpp:421
 #, fuzzy
 msgid "point A"
 msgstr "bod A"
 
-#: ui/selectionmodel.cpp:420
+#: ui/selectionmodel.cpp:422
 #, fuzzy
 msgid "point B"
 msgstr "bod B"
 
-#: ui/selectionmodel.cpp:421
+#: ui/selectionmodel.cpp:423
 #, fuzzy
 msgid "vector"
 msgstr "vektor"
 
-#: ui/selectionmodel.cpp:422
+#: ui/selectionmodel.cpp:424
 #, fuzzy
 msgid "projected distance"
 msgstr "promítnutá vzdálenost"
 
-#: ui/selectionmodel.cpp:429
+#: ui/selectionmodel.cpp:431
 #, fuzzy
 msgid "Line segment and point"
 msgstr "Úsečka a bod"
 
-#: ui/selectionmodel.cpp:430
+#: ui/selectionmodel.cpp:432
 #, fuzzy
 msgid "line through"
 msgstr "přímka procházející"
 
-#: ui/selectionmodel.cpp:433
+#: ui/selectionmodel.cpp:435
 #, fuzzy
 msgid "distance to line"
 msgstr "vzdálenost od přímky"
 
-#: ui/selectionmodel.cpp:446
+#: ui/selectionmodel.cpp:448
 #, fuzzy
 msgid "Two vectors"
 msgstr "Dva vektory"
 
-#: ui/selectionmodel.cpp:447
+#: ui/selectionmodel.cpp:449
 #, fuzzy
 msgid "vector A"
 msgstr "vektor A"
 
-#: ui/selectionmodel.cpp:448
+#: ui/selectionmodel.cpp:450
 #, fuzzy
 msgid "vector B"
 msgstr "vektor B"
 
-#: ui/selectionmodel.cpp:449 ui/selectionmodel.cpp:459
+#: ui/selectionmodel.cpp:451 ui/selectionmodel.cpp:461
 #, fuzzy, c-format
 msgid "%.2f degrees"
 msgstr "%.2f stupňů"
 
-#: ui/selectionmodel.cpp:452 ui/selectionmodel.cpp:462
+#: ui/selectionmodel.cpp:454 ui/selectionmodel.cpp:464
 #, fuzzy, c-format
 msgid "%.2f (mod 180)"
 msgstr "%.2f (mod 180)"
 
-#: ui/selectionmodel.cpp:452 ui/selectionmodel.cpp:462
+#: ui/selectionmodel.cpp:454 ui/selectionmodel.cpp:464
 #, fuzzy
 msgid "or"
 msgstr "nebo"
 
-#: ui/selectionmodel.cpp:454
+#: ui/selectionmodel.cpp:456
 #, fuzzy
 msgid "Two plane faces"
 msgstr "Dvě rovinné plochy"
 
-#: ui/selectionmodel.cpp:469
+#: ui/selectionmodel.cpp:471
 #, fuzzy
 msgid "Three plane faces"
 msgstr "Tři rovinné plochy"
 
-#: ui/selectionmodel.cpp:474
+#: ui/selectionmodel.cpp:476
 #, fuzzy, c-format
 msgid "%d item"
 msgstr "%d položka"
 
-#: ui/selectionmodel.cpp:474
+#: ui/selectionmodel.cpp:476
 #, fuzzy, c-format
 msgid "%d items"
 msgstr "%d položek"

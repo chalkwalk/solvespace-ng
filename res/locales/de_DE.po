@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SolveSpace 3.0\n"
 "Report-Msgid-Bugs-To: phkahler@gmail.com\n"
-"POT-Creation-Date: 2026-11-30 12:33-0800\n"
+"POT-Creation-Date: 2026-12-02 13:48-0800\n"
 "PO-Revision-Date: 2022-04-30 16:44+0200\n"
 "Last-Translator: Reini Urban <rurban@cpan.org>\n"
 "Language-Team: none\n"
@@ -359,7 +359,7 @@ msgstr ""
 "Alternativ können Sie die Endpunkte beider Kurven auswählen, an denen Sie "
 "sie tangential zueinander anpassen möchten."
 
-#: constraint.cpp:342
+#: constraint.cpp:355
 msgid ""
 "Bad selection for distance / diameter constraint. This constraint can apply "
 "to:\n"
@@ -383,7 +383,7 @@ msgstr ""
 "    * eine Seitenfläche und ein Punkt [minimaler Abstand]\n"
 "    * ein Kreis oder ein Bogen [Durchmesser]\n"
 
-#: constraint.cpp:413
+#: constraint.cpp:426
 #, fuzzy
 msgid ""
 "Bad selection for on point / curve / plane constraint. This constraint can "
@@ -406,7 +406,7 @@ msgstr ""
 "    * einen Punkt und einen Kreis oder Bogen [Punkt auf Kurve]\n"
 "    * einen Punkt und ein bis drei Seitenflächen [Punkt auf Fläche]\n"
 
-#: constraint.cpp:497
+#: constraint.cpp:505
 msgid ""
 "Bad selection for equal length / radius constraint. This constraint can "
 "apply to:\n"
@@ -431,7 +431,7 @@ msgstr ""
 "    * ein Liniensegment und ein Bogen [Länge des Liniensegments gleich "
 "Bogenlänge]\n"
 
-#: constraint.cpp:550
+#: constraint.cpp:558
 msgid ""
 "Bad selection for length ratio constraint. This constraint can apply to:\n"
 "\n"
@@ -446,7 +446,7 @@ msgstr ""
 "    * zwei Bögen\n"
 "    * einen Bogen und ein Liniensegment\n"
 
-#: constraint.cpp:585
+#: constraint.cpp:593
 msgid ""
 "Bad selection for length difference constraint. This constraint can apply "
 "to:\n"
@@ -462,7 +462,7 @@ msgstr ""
 "    * zwei Bögen\n"
 "    * einen Bogen und ein Liniensegment\n"
 
-#: constraint.cpp:620
+#: constraint.cpp:628
 msgid ""
 "Bad selection for at midpoint constraint. This constraint can apply to:\n"
 "\n"
@@ -476,7 +476,7 @@ msgstr ""
 "    * ein Liniensegment und eine Arbeitsebene [Mittelpunkt der Linie auf "
 "Ebene]\n"
 
-#: constraint.cpp:678
+#: constraint.cpp:686
 msgid ""
 "Bad selection for symmetric constraint. This constraint can apply to:\n"
 "\n"
@@ -497,7 +497,7 @@ msgstr ""
 "    * eine Arbeitsebene und zwei Punkte oder ein Liniensegment [symmetrisch "
 "zu Arbeitsebene]\n"
 
-#: constraint.cpp:693
+#: constraint.cpp:701
 msgid ""
 "A workplane must be active when constraining symmetric without an explicit "
 "symmetry plane."
@@ -505,7 +505,7 @@ msgstr ""
 "Eine Arbeitsebene muss aktiv sein, um die Symmetrie ohne explizite "
 "Symmetrieebene einzuschränken."
 
-#: constraint.cpp:733
+#: constraint.cpp:741
 msgid ""
 "Activate a workplane (with Sketch -> In Workplane) before applying a "
 "horizontal or vertical constraint."
@@ -513,7 +513,7 @@ msgstr ""
 "Aktivieren Sie eine Arbeitsebene (mit Skizze -> In Arbeitsebene), bevor Sie "
 "horizontal oder vertikal einschränken."
 
-#: constraint.cpp:749
+#: constraint.cpp:757
 msgid ""
 "Bad selection for horizontal / vertical constraint. This constraint can "
 "apply to:\n"
@@ -527,7 +527,7 @@ msgstr ""
 "    * zwei oder mehr Punkte\n"
 "    * ein oder mehr Liniensegmente\n"
 
-#: constraint.cpp:767
+#: constraint.cpp:775
 msgid ""
 "Bad selection for same orientation constraint. This constraint can apply "
 "to:\n"
@@ -539,15 +539,15 @@ msgstr ""
 "\n"
 "    * zwei Normale\n"
 
-#: constraint.cpp:818
+#: constraint.cpp:826
 msgid "Must select an angle constraint."
 msgstr "Sie müssen einen eingeschränkten Winkel auswählen."
 
-#: constraint.cpp:832
+#: constraint.cpp:840
 msgid "Must select a constraint with associated label."
 msgstr "Sie müssen eine Einschränkung mit zugeordneter Kennzeichnung angeben."
 
-#: constraint.cpp:855
+#: constraint.cpp:863
 msgid ""
 "Bad selection for angle constraint. This constraint can apply to:\n"
 "\n"
@@ -574,12 +574,12 @@ msgstr ""
 "    * drei Liniensegmente oder Normale [gleicher Winkel zwischen A,B und "
 "B,C]\n"
 
-#: constraint.cpp:955
+#: constraint.cpp:963
 msgid "Curve-curve tangency must apply in workplane."
 msgstr ""
 "Die Kurven-Kurven-Tangente muss in der Arbeitsebene eingeschränkt werden."
 
-#: constraint.cpp:970
+#: constraint.cpp:978
 #, fuzzy
 msgid ""
 "Bad selection for parallel / tangent constraint. This constraint can apply "
@@ -607,7 +607,7 @@ msgstr ""
 "    * zwei Liniensegmente, Bögen oder Beziers ohne gemeinsamen Endpunkt und "
 "die Endpunkte der Kurve(n) [Tangente]\n"
 
-#: constraint.cpp:998
+#: constraint.cpp:1006
 msgid ""
 "Bad selection for perpendicular constraint. This constraint can apply to:\n"
 "\n"
@@ -624,7 +624,7 @@ msgstr ""
 "    * ein Liniensegment und eine Normale\n"
 "    * zwei Normale\n"
 
-#: constraint.cpp:1015
+#: constraint.cpp:1023
 msgid ""
 "Bad selection for lock point where dragged constraint. This constraint can "
 "apply to:\n"
@@ -636,15 +636,15 @@ msgstr ""
 "\n"
 "    * einen Punkt\n"
 
-#: constraint.cpp:1030 mouse.cpp:1281
+#: constraint.cpp:1038 mouse.cpp:1281
 msgid "NEW COMMENT -- DOUBLE-CLICK TO EDIT"
 msgstr "NEUER KOMMENTAR -- DOPPELKLICKEN ZUM BEARBEITEN"
 
-#: constraint.cpp:1036
+#: constraint.cpp:1044
 msgid "click center of comment text"
 msgstr "Klicken Sie auf die Mitte des Kommentartextes"
 
-#: constraint.cpp:1052
+#: constraint.cpp:1060
 #, fuzzy
 msgid "click center of relation text"
 msgstr "Klicken Sie auf die Mitte des Beziehungstexts"
@@ -736,21 +736,21 @@ msgstr ""
 "Die PDF-Seitengröße überschreitet 200 x 200 Zoll; die Datei kann u.U. in "
 "vielen Programmen nicht geöffnet werden."
 
-#: file.cpp:51 group.cpp:168
+#: file.cpp:52 group.cpp:168
 msgctxt "group-name"
 msgid "sketch-in-plane"
 msgstr "Skizze-in-Ebene"
 
-#: file.cpp:69
+#: file.cpp:70
 msgctxt "group-name"
 msgid "#references"
 msgstr "#Referenzen"
 
-#: file.cpp:714
+#: file.cpp:719
 msgid "The file is empty. It may be corrupt."
 msgstr "Die Datei ist leer. Es kann beschädigt sein."
 
-#: file.cpp:719
+#: file.cpp:724
 msgid ""
 "Unrecognized data in file. This file may be corrupt, or from a newer version "
 "of the program."
@@ -758,18 +758,18 @@ msgstr ""
 "Nicht erkannte Daten in der Datei. Diese Datei könnte beschädigt sein oder "
 "von einer neueren Version des Programms stammen."
 
-#: file.cpp:1441
+#: file.cpp:1446
 msgctxt "title"
 msgid "Missing File"
 msgstr "Fehlende Datei"
 
-#: file.cpp:1442
+#: file.cpp:1447
 #, c-format
 msgctxt "dialog"
 msgid "The linked file “%s” is not present."
 msgstr "Die verlinkte Datei “%s” fehlt."
 
-#: file.cpp:1444
+#: file.cpp:1449
 msgctxt "dialog"
 msgid ""
 "Do you want to locate it manually?\n"
@@ -781,27 +781,27 @@ msgstr ""
 "Falls Sie ablehnen, wird jegliche mit der fehlenden Datei verknüpfte "
 "Geometrie verworfen."
 
-#: file.cpp:1447
+#: file.cpp:1452
 msgctxt "button"
 msgid "&Yes"
 msgstr "&Ja"
 
-#: file.cpp:1449
+#: file.cpp:1454
 msgctxt "button"
 msgid "&No"
 msgstr "&Nein"
 
-#: file.cpp:1451 solvespace.cpp:712
+#: file.cpp:1456 platform/guisdl.cpp:786 solvespace.cpp:713
 msgctxt "button"
 msgid "&Cancel"
 msgstr "&Abbrechen"
 
-#: fit.cpp:86
+#: fit.cpp:88
 #, fuzzy, c-format
 msgid "The fit '%s' is used by the fit joint '%s'."
 msgstr "Die Passung '%s' wird vom Passungsgelenk '%s' verwendet."
 
-#: fit.cpp:134
+#: fit.cpp:136
 #, fuzzy
 msgid ""
 "A fit joint is made from the active sketch: a closed profile in a workplane, "
@@ -813,7 +813,7 @@ msgstr ""
 "Zeichnen Sie es, dann wählen Sie etwas am männlichen Teil und etwas am "
 "weiblichen Teil."
 
-#: fit.cpp:144
+#: fit.cpp:146
 #, fuzzy
 msgid ""
 "Pick something on the male part, then on the female part: the peg goes on "
@@ -822,20 +822,20 @@ msgstr ""
 "Wählen Sie etwas am männlichen Teil, dann am weiblichen: der Zapfen kommt "
 "auf das erste, die Tasche in das zweite."
 
-#: fit.cpp:149
+#: fit.cpp:151
 #, fuzzy
 msgid "Fit joints need the Open CASCADE kernel, which this build lacks."
 msgstr ""
 "Passungsverbindungen benötigen den Open-CASCADE-Kernel, den diese Version "
 "nicht enthält."
 
-#: fit.cpp:178
+#: fit.cpp:185
 #, fuzzy
 msgctxt "group-name"
 msgid "fit-peg"
 msgstr "Zapfen"
 
-#: fit.cpp:178
+#: fit.cpp:185
 #, fuzzy
 msgctxt "group-name"
 msgid "fit-pocket"
@@ -1895,7 +1895,7 @@ msgctxt "group-name"
 msgid "sweep"
 msgstr "Sweep"
 
-#: group.cpp:756
+#: group.cpp:763
 msgid "(unnamed)"
 msgstr "unbenannt"
 
@@ -1923,76 +1923,76 @@ msgstr "Nicht weniger als 1 Wiederholung möglich."
 msgid "Can't repeat more than 999 times."
 msgstr "Nicht mehr als 999 Wiederholungen möglich."
 
-#: groupprops.cpp:113
+#: groupprops.cpp:115
 #, fuzzy
 msgid "The draft angle must be between -89 and 89 degrees, and not zero."
 msgstr ""
 "Der Formschrägenwinkel muss zwischen -89 und 89 Grad liegen und darf nicht "
 "null sein."
 
-#: groupprops.cpp:130
+#: groupprops.cpp:132
 #, fuzzy
 msgid "The radius or distance must be greater than zero."
 msgstr "Radius bzw. Abstand muss größer als null sein."
 
-#: groupprops.cpp:172
+#: groupprops.cpp:174
 #, fuzzy
 msgid "This feature needs it; delete the group instead."
 msgstr "Dieses Merkmal benötigt sie; löschen Sie stattdessen die Gruppe."
 
-#: groupprops.cpp:192
+#: groupprops.cpp:194
 #, fuzzy
 msgid "The corner radius must be zero (sharp corners) or more."
 msgstr "Der Eckradius muss null (scharfe Ecken) oder größer sein."
 
-#: groupprops.cpp:229
+#: groupprops.cpp:231
 #, fuzzy
 msgid "A thread needs a pitch smaller than its diameter."
 msgstr ""
 "Ein Gewinde braucht eine Steigung, die kleiner ist als sein Durchmesser."
 
-#: groupprops.cpp:231
+#: groupprops.cpp:233
 #, fuzzy
 msgid "The hole's diameter must be greater than zero."
 msgstr "Der Bohrungsdurchmesser muss größer als null sein."
 
-#: groupprops.cpp:233
+#: groupprops.cpp:235
 #, fuzzy
 msgid "The print clearance must be zero or more."
 msgstr "Das Druckspiel muss null oder größer sein."
 
-#: groupprops.cpp:235
+#: groupprops.cpp:237
 #, fuzzy
 msgid "The hole's depth must be zero (through all) or more."
 msgstr "Die Bohrungstiefe muss null (durchgehend) oder größer sein."
 
-#: groupprops.cpp:237
+#: groupprops.cpp:239
 #, fuzzy
 msgid "The head's diameter must be greater than the hole's."
 msgstr "Der Kopfdurchmesser muss größer sein als der der Bohrung."
 
-#: groupprops.cpp:239
+#: groupprops.cpp:241
 #, fuzzy
 msgid "The counterbore's depth must be greater than zero."
 msgstr "Die Tiefe der Senkbohrung muss größer als null sein."
 
-#: groupprops.cpp:242
+#: groupprops.cpp:244
 #, fuzzy
 msgid "The countersink's angle must be between 0 and 180 degrees."
 msgstr "Der Winkel der Senkung muss zwischen 0 und 180 Grad liegen."
 
-#: groupprops.cpp:287
+#: groupprops.cpp:289
 #, fuzzy
 msgid "Write the thread as M4, M4x0.5, or none."
 msgstr "Geben Sie das Gewinde als M4, M4x0.5 oder keines an."
 
-#: groupprops.cpp:292
+#: groupprops.cpp:294
 #, fuzzy, c-format
 msgid "M%g has no standard coarse pitch; write it as M%gx<pitch>."
 msgstr ""
 "M%g hat keine genormte Grobsteigung; schreiben Sie es als M%gx<Steigung>."
 
-#: groupprops.cpp:342
+#: groupprops.cpp:345
 msgid "Opacity must be between zero and one."
 msgstr "Durchsichtigkeit muss zwischen Null und Eins sein."
 
@@ -2000,7 +2000,7 @@ msgstr "Durchsichtigkeit muss zwischen Null und Eins sein."
 msgid "Text-formated STL files are not currently supported"
 msgstr "Text-formatierte STL Dateien werden aktuell nicht unterstützt"
 
-#: joint.cpp:144
+#: joint.cpp:162
 #, fuzzy
 msgid ""
 "Pick something on each of two parts that revolute, slider or cylindrical "
@@ -2010,24 +2010,24 @@ msgstr ""
 "Zylindergelenke bewegen: die Teilkreise zweier Zahnräder oder den eines "
 "Ritzels und seiner Zahnstange."
 
-#: joint.cpp:149
+#: joint.cpp:167
 #, fuzzy
 msgid "The two picks are moved by the same joint."
 msgstr "Die beiden Auswahlen werden vom selben Gelenk bewegt."
 
-#: joint.cpp:154
+#: joint.cpp:172
 #, fuzzy
 msgid "Those two joints are coupled already."
 msgstr "Diese beiden Gelenke sind bereits gekoppelt."
 
-#: joint.cpp:203
+#: joint.cpp:236
 #, fuzzy
 msgid "Select the ball joint's centre on each part: points, circles or arcs."
 msgstr ""
 "Wählen Sie den Mittelpunkt des Kugelgelenks an jedem Teil: Punkte, Kreise "
 "oder Bögen."
 
-#: joint.cpp:209
+#: joint.cpp:242
 #, fuzzy
 msgid ""
 "Select the joint's plane on each part: faces, or lines along its normal."
@@ -2035,7 +2035,7 @@ msgstr ""
 "Wählen Sie die Ebene des Gelenks an jedem Teil: Flächen oder Linien entlang "
 "ihrer Normalen."
 
-#: joint.cpp:211
+#: joint.cpp:244
 #, fuzzy
 msgid ""
 "Select two axes for the joint, one on each part: line segments, circles, "
@@ -2044,7 +2044,7 @@ msgstr ""
 "Wählen Sie zwei Achsen für das Gelenk, je eine an jedem Teil: "
 "Liniensegmente, Kreise, Bögen oder Flächen."
 
-#: joint.cpp:218
+#: joint.cpp:251
 #, fuzzy
 msgid ""
 "The two picks are on the same part; a joint moves one part against another."
@@ -2052,7 +2052,7 @@ msgstr ""
 "Die beiden Auswahlen liegen am selben Teil; ein Gelenk bewegt ein Teil gegen "
 "ein anderes."
 
-#: joint.cpp:234
+#: joint.cpp:267
 #, fuzzy
 msgid ""
 "The two centres aren't the same point; a ball joint turns about one centre."
@@ -2060,146 +2060,152 @@ msgstr ""
 "Die beiden Mittelpunkte sind nicht derselbe Punkt; ein Kugelgelenk dreht "
 "sich um einen Mittelpunkt."
 
-#: joint.cpp:239
+#: joint.cpp:272
 #, fuzzy
 msgid "The two planes aren't parallel."
 msgstr "Die beiden Ebenen sind nicht parallel."
 
-#: joint.cpp:240
+#: joint.cpp:273
 #, fuzzy
 msgid "The two axes aren't parallel."
 msgstr "Die beiden Achsen sind nicht parallel."
 
-#: joint.cpp:245
+#: joint.cpp:278
 #, fuzzy
 msgid "The two axes aren't the same line; the joint turns about one axis."
 msgstr ""
 "Die beiden Achsen liegen nicht auf einer Linie; das Gelenk dreht sich um "
 "eine Achse."
 
-#: joint.cpp:249
+#: joint.cpp:282
 #, fuzzy, c-format
 msgid "Part '%s' already has a joint to move it."
 msgstr "Teil '%s' hat bereits ein Gelenk, das es bewegt."
 
-#: joint.cpp:488
+#: joint.cpp:528
+#, fuzzy
+msgid "The geared joints' limits leave no range to sweep."
+msgstr ""
+"Die Grenzen der gekoppelten Gelenke lassen keinen Bereich zum Durchlaufen."
+
+#: joint.cpp:533
 #, fuzzy
 msgid "Set the slide's limits first: the sweep runs between them."
 msgstr ""
 "Legen Sie zuerst die Grenzen der Verschiebung fest: der Durchlauf erfolgt "
 "zwischen ihnen."
 
-#: joint.cpp:506
+#: joint.cpp:548
 #, fuzzy
 msgid "The joint moves no solid past another; there is nothing to sweep."
 msgstr ""
 "Das Gelenk bewegt keinen Volumenkörper an einem anderen vorbei; es gibt "
 "nichts zu durchlaufen."
 
-#: joint.cpp:543
+#: joint.cpp:585
 #, fuzzy
 msgid "The clearance sweep needs the Open CASCADE kernel's solids."
 msgstr ""
 "Der Spieldurchlauf benötigt die Volumenkörper des Open-CASCADE-Kernels."
 
-#: joint.cpp:594
+#: joint.cpp:636
 #, fuzzy, c-format
 msgid "Minimum gap %s mm at %s."
 msgstr "Kleinster Spalt %s mm bei %s."
 
-#: joint.cpp:597
+#: joint.cpp:639
 #, fuzzy
 msgid "The parts touch or overlap"
 msgstr "Die Teile berühren sich oder überlappen"
 
-#: joint.cpp:602
+#: joint.cpp:644
 #, fuzzy, c-format
 msgid "at %s"
 msgstr "bei %s"
 
-#: joint.cpp:603
+#: joint.cpp:645
 #, fuzzy, c-format
 msgid "from %s to %s"
 msgstr "von %s bis %s"
 
-#: kernel/occtkernel.cpp:485
+#: kernel/occtkernel.cpp:497
 #, fuzzy
 msgid "the fit's clearance couldn't be added to the profile"
 msgstr "die Passungsluft konnte nicht zum Profil hinzugefügt werden"
 
-#: kernel/occtkernel.cpp:776
+#: kernel/occtkernel.cpp:788
 #, fuzzy, c-format
 msgid "%d of the %d edges were not found on the solid"
 msgstr "%d von %d Kanten wurden am Körper nicht gefunden"
 
-#: kernel/occtkernel.cpp:989 kernel/occtkernel.cpp:1031
+#: kernel/occtkernel.cpp:1001 kernel/occtkernel.cpp:1043
 #, fuzzy, c-format
 msgid "%d of the %d faces were not found on the solid"
 msgstr "%d von %d Flächen wurden am Körper nicht gefunden"
 
-#: kernel/occtkernel.cpp:1012
+#: kernel/occtkernel.cpp:1024
 #, fuzzy
 msgid "the draft failed on a face it cannot taper"
 msgstr "die Schräge scheiterte an einer Fläche, die sie nicht neigen kann"
 
-#: kernel/occtkernel.cpp:1020
+#: kernel/occtkernel.cpp:1032
 #, fuzzy
 msgid "none of the faces were found on the solid"
 msgstr "keine der Flächen wurde am Körper gefunden"
 
-#: kernel/occtkernel.cpp:1027
+#: kernel/occtkernel.cpp:1039
 #, fuzzy
 msgid "the draft failed; the angle may be too big for the solid"
 msgstr ""
 "die Schräge scheiterte; der Winkel ist vielleicht zu groß für den Körper"
 
-#: kernel/occtkernel.cpp:1151
+#: kernel/occtkernel.cpp:1173
 #, fuzzy
 msgid "the split's plane is gone"
 msgstr "die Ebene der Teilung ist nicht mehr da"
 
-#: kernel/occtkernel.cpp:1167
+#: kernel/occtkernel.cpp:1189
 #, fuzzy
 msgid "the solid couldn't be split"
 msgstr "der Körper konnte nicht geteilt werden"
 
-#: kernel/occtkernel.cpp:1174
+#: kernel/occtkernel.cpp:1196
 #, fuzzy
 msgid "the cut is too small for a dowel this size"
 msgstr "der Schnitt ist zu klein für einen Dübel dieser Größe"
 
-#: kernel/occtkernel.cpp:1186
+#: kernel/occtkernel.cpp:1208
 #, fuzzy
 msgid "the dowel pockets couldn't be cut"
 msgstr "die Dübeltaschen konnten nicht geschnitten werden"
 
-#: kernel/occtkernel.cpp:1230
+#: kernel/occtkernel.cpp:1252
 #, fuzzy
 msgid "the thread could not be made"
 msgstr "das Gewinde konnte nicht erzeugt werden"
 
-#: kernel/occtkernel.cpp:1237
+#: kernel/occtkernel.cpp:1259
 #, fuzzy
 msgid "the holes could not be made"
 msgstr "die Bohrungen konnten nicht erzeugt werden"
 
-#: kernel/occtkernel.cpp:1253 kernel/occtkernel.cpp:1391
-#: kernel/occtkernel.cpp:1492
+#: kernel/occtkernel.cpp:1275 kernel/occtkernel.cpp:1413
+#: kernel/occtkernel.cpp:1514
 #, fuzzy
 msgid "the holes could not be cut"
 msgstr "die Bohrungen konnten nicht geschnitten werden"
 
-#: kernel/occtkernel.cpp:1258
+#: kernel/occtkernel.cpp:1280
 #, fuzzy
 msgid "the holes miss the solid"
 msgstr "die Bohrungen verfehlen den Körper"
 
-#: kernel/occtkernel.cpp:1365 kernel/occtkernel.cpp:1393
+#: kernel/occtkernel.cpp:1387 kernel/occtkernel.cpp:1415
 #, fuzzy
 msgid "the loft failed"
 msgstr "der Loft schlug fehl"
 
-#: kernel/occtkernel.cpp:1376
+#: kernel/occtkernel.cpp:1398
 #, fuzzy
 msgid ""
 "holes are lofted only when every profile has as many; these are left out"
@@ -2207,35 +2213,40 @@ msgstr ""
 "Löcher werden nur gelofted, wenn jedes Profil gleich viele hat; diese "
 "bleiben weg"
 
-#: kernel/occtkernel.cpp:1384
+#: kernel/occtkernel.cpp:1406
 #, fuzzy
 msgid "the holes could not be lofted"
 msgstr "die Löcher konnten nicht gelofted werden"
 
-#: kernel/occtkernel.cpp:1402
+#: kernel/occtkernel.cpp:1424
 #, fuzzy
 msgid "the sweep has no profile or no path"
 msgstr "der Sweep hat kein Profil oder keinen Pfad"
 
-#: kernel/occtkernel.cpp:1429
+#: kernel/occtkernel.cpp:1451
 #, fuzzy
 msgid "the path's corners are too tight for that radius; they stay sharp"
 msgstr "die Ecken des Pfads sind zu eng für diesen Radius; sie bleiben scharf"
 
-#: kernel/occtkernel.cpp:1460
+#: kernel/occtkernel.cpp:1482
 #, fuzzy
 msgid "the sweep's path is not connected"
 msgstr "der Pfad des Sweeps ist nicht zusammenhängend"
 
-#: kernel/occtkernel.cpp:1477 kernel/occtkernel.cpp:1494
+#: kernel/occtkernel.cpp:1499 kernel/occtkernel.cpp:1516
 #, fuzzy
 msgid "the sweep failed"
 msgstr "der Sweep schlug fehl"
 
-#: kernel/occtkernel.cpp:1480
+#: kernel/occtkernel.cpp:1502
 #, fuzzy
 msgid "the holes could not be swept"
 msgstr "die Löcher konnten nicht gesweept werden"
+
+#: kernel/occtkernel.cpp:1559
+#, fuzzy
+msgid "Open CASCADE couldn't make this group's solid"
+msgstr "Open CASCADE konnte den Körper dieser Gruppe nicht erzeugen"
 
 #: kernel/solvespacekernel.cpp:244
 #, fuzzy
@@ -2450,7 +2461,7 @@ msgstr ""
 "Das Bild kann nicht in 3D erstellt werden. Aktivieren Sie zuerst eine "
 "Arbeitsebene mit \"Skizze -> In Arbeitsebene\"."
 
-#: platform/gui.cpp:85 platform/gui.cpp:90 solvespace.cpp:643
+#: platform/gui.cpp:85 platform/gui.cpp:90 solvespace.cpp:644
 msgctxt "file-type"
 msgid "SolveSpace models"
 msgstr "SolveSpace-Modelle"
@@ -2513,7 +2524,7 @@ msgid "Quad mesh for Blender, with creases (USD)"
 msgstr "Quad-Netz für Blender, mit Kanten (USD)"
 
 #: platform/gui.cpp:110 platform/gui.cpp:117 platform/gui.cpp:124
-#: solvespace.cpp:878
+#: solvespace.cpp:879
 msgctxt "file-type"
 msgid "STEP file"
 msgstr "STEP-Datei"
@@ -2558,12 +2569,34 @@ msgctxt "file-type"
 msgid "Comma-separated values"
 msgstr "Werte durch Komma getrennt (CSV)"
 
-#: platform/guisdl.cpp:616
+#: platform/guisdl.cpp:629
 #, fuzzy
 msgid "Save as"
 msgstr "Speichern unter"
 
-#: preferences.cpp:77 styleedit.cpp:90 textscreens.cpp:1054
+#: platform/guisdl.cpp:781
+#, fuzzy
+msgctxt "title"
+msgid "Replace File"
+msgstr "Datei ersetzen"
+
+#: platform/guisdl.cpp:782
+#, fuzzy, c-format
+msgid "“%s” already exists."
+msgstr "„%s“ ist bereits vorhanden."
+
+#: platform/guisdl.cpp:784
+#, fuzzy
+msgid "Do you want to replace it?"
+msgstr "Möchten Sie sie ersetzen?"
+
+#: platform/guisdl.cpp:785
+#, fuzzy
+msgctxt "button"
+msgid "&Replace"
+msgstr "&Ersetzen"
+
+#: preferences.cpp:77 styleedit.cpp:90 textscreens.cpp:1057
 msgid "Bad format: specify color as r, g, b"
 msgstr "Ungültiges Format: geben Sie Farben als r, g, b an"
 
@@ -2606,74 +2639,74 @@ msgstr ""
 "Der Perspektivfaktor wird sich nicht auswirken, bis Sie Ansicht -> "
 "Perspektive Projektion aktivieren."
 
-#: solvespace.cpp:197
+#: solvespace.cpp:198
 msgctxt "title"
 msgid "Autosave Available"
 msgstr "Automatische Sicherungsdatei verfügbar"
 
-#: solvespace.cpp:198
+#: solvespace.cpp:199
 msgctxt "dialog"
 msgid "An autosave file is available for this sketch."
 msgstr "Eine automatische Sicherung ist für diese Skizze verfügbar."
 
-#: solvespace.cpp:199
+#: solvespace.cpp:200
 msgctxt "dialog"
 msgid "Do you want to load the autosave file instead?"
 msgstr "Wollen Sie die automatische Sicherungsdatei stattdessen laden?"
 
-#: solvespace.cpp:200
+#: solvespace.cpp:201
 msgctxt "button"
 msgid "&Load autosave"
 msgstr "AutoDatei &öffnen"
 
-#: solvespace.cpp:202
+#: solvespace.cpp:203
 msgctxt "button"
 msgid "Do&n't Load"
 msgstr "&Nicht laden"
 
-#: solvespace.cpp:700
+#: solvespace.cpp:701
 msgctxt "title"
 msgid "Modified File"
 msgstr "Geänderte Datei"
 
-#: solvespace.cpp:702
+#: solvespace.cpp:703
 #, c-format
 msgctxt "dialog"
 msgid "Do you want to save the changes you made to the sketch “%s”?"
 msgstr "Wollen Sie die Änderungen an der Skizze “%s” sichern?"
 
-#: solvespace.cpp:705
+#: solvespace.cpp:706
 msgctxt "dialog"
 msgid "Do you want to save the changes you made to the new sketch?"
 msgstr "Wollen Sie die Änderungen an der Skizze sichern?"
 
-#: solvespace.cpp:708
+#: solvespace.cpp:709
 msgctxt "dialog"
 msgid "Your changes will be lost if you don't save them."
 msgstr "Ihre Änderungen werden verworfen, wenn sie nicht abgespeichert werden."
 
-#: solvespace.cpp:709
+#: solvespace.cpp:710
 msgctxt "button"
 msgid "&Save"
 msgstr "&Sichern"
 
-#: solvespace.cpp:711
+#: solvespace.cpp:712
 msgctxt "button"
 msgid "Do&n't Save"
 msgstr "&Verwerfen"
 
 # solvespace.cpp:557
-#: solvespace.cpp:732
+#: solvespace.cpp:733
 msgctxt "title"
 msgid "(new sketch)"
 msgstr "(Neue Skizze)"
 
-#: solvespace.cpp:743
+#: solvespace.cpp:744
 msgctxt "title"
 msgid "Property Browser"
 msgstr "Attribut-Browser"
 
-#: solvespace.cpp:806
+#: solvespace.cpp:807
 msgid ""
 "Constraints are currently shown, and will be exported in the toolpath. This "
 "is probably not what you want; hide them by clicking the link at the top of "
@@ -2683,30 +2716,30 @@ msgstr ""
 "wahrscheinlich nicht. Verstecken Sie sie in dem auf den Link oben im "
 "Textfenster klicken."
 
-#: solvespace.cpp:862
+#: solvespace.cpp:863
 #, fuzzy
 msgctxt "file-type"
 msgid "STL mesh, one per part"
 msgstr "STL-Netz, eine Datei pro Teil"
 
-#: solvespace.cpp:863
+#: solvespace.cpp:864
 #, fuzzy
 msgctxt "file-type"
 msgid "3MF, an object per part"
 msgstr "3MF, ein Objekt pro Teil"
 
-#: solvespace.cpp:864
+#: solvespace.cpp:865
 #, fuzzy
 msgctxt "file-type"
 msgid "STEP file, one per part"
 msgstr "STEP-Datei, eine pro Teil"
 
-#: solvespace.cpp:872
+#: solvespace.cpp:873
 #, fuzzy, c-format
 msgid "Exported %d parts:%s"
 msgstr "%d Teile exportiert:%s"
 
-#: solvespace.cpp:884
+#: solvespace.cpp:885
 #, fuzzy
 msgid ""
 "The assembly needs the Open CASCADE kernel and a solid to export as STEP."
@@ -2714,7 +2747,7 @@ msgstr ""
 "Die Baugruppe braucht den Open-CASCADE-Kernel und einen Volumenkörper für "
 "den Export als STEP."
 
-#: solvespace.cpp:935
+#: solvespace.cpp:936
 #, c-format
 msgid ""
 "Can't identify file type from file extension of filename '%s'; try .dxf "
@@ -2723,30 +2756,30 @@ msgstr ""
 "Kann den Dateityp der Datei '%s' nicht auf Grund der Dateierweiterung "
 "erkennen. Versuchen Sie .dxf oder .dwg."
 
-#: solvespace.cpp:967
+#: solvespace.cpp:968
 #, fuzzy
 msgid "Can't step a dimension that is set by an expression."
 msgstr ""
 "Eine durch einen Ausdruck festgelegte Bemaßung kann nicht schrittweise "
 "geändert werden."
 
-#: solvespace.cpp:990
+#: solvespace.cpp:991
 msgid "Constraint must have a label, and must not be a reference dimension."
 msgstr ""
 "Die Einschränkung muss einen Namen haben, und darf keine "
 "Referenzdimensionierung sein."
 
-#: solvespace.cpp:994
+#: solvespace.cpp:995
 msgid "Bad selection for step dimension; select a constraint."
 msgstr ""
 "Falsche Auswahl für die Schrittdimensionierung. Wählen Sie eine "
 "Einschränkung."
 
-#: solvespace.cpp:1018
+#: solvespace.cpp:1019
 msgid "The assembly does not interfere, good."
 msgstr "Der Zusammenbau funktioniert, gut."
 
-#: solvespace.cpp:1050
+#: solvespace.cpp:1051
 #, c-format
 msgid ""
 "The volume of the solid model is:\n"
@@ -2757,7 +2790,7 @@ msgstr ""
 "\n"
 "    %s"
 
-#: solvespace.cpp:1060
+#: solvespace.cpp:1061
 #, c-format
 msgid ""
 "\n"
@@ -2770,7 +2803,7 @@ msgstr ""
 "\n"
 "    %s"
 
-#: solvespace.cpp:1065 solvespace.cpp:1411
+#: solvespace.cpp:1066 solvespace.cpp:1412
 msgid ""
 "\n"
 "\n"
@@ -2782,7 +2815,7 @@ msgstr ""
 "Gekrümmte Flächen wurden als Dreiecksnetz angenähert.\n"
 "Das verursacht Fehler, typischerweise um 1%."
 
-#: solvespace.cpp:1080
+#: solvespace.cpp:1081
 #, c-format
 msgid ""
 "The surface area of the selected faces is:\n"
@@ -2799,7 +2832,7 @@ msgstr ""
 "Kurven wurden als gerade Linienstücke angenähert.\n"
 "Das verursacht Fehler, typischerweise um 1%%."
 
-#: solvespace.cpp:1089
+#: solvespace.cpp:1090
 msgid ""
 "This group does not contain a correctly-formed 2d closed area. It is open, "
 "not coplanar, or self-intersecting."
@@ -2807,7 +2840,7 @@ msgstr ""
 "Diese Gruppe beinhaltet keine korrekt geschlossene 2D Fläche. Sie ist offen, "
 "nicht koplanar, oder überschneidet sich selbst."
 
-#: solvespace.cpp:1101
+#: solvespace.cpp:1102
 #, c-format
 msgid ""
 "The area of the region sketched in this group is:\n"
@@ -2824,7 +2857,7 @@ msgstr ""
 "Kurven wurden als gerade Linienstücke angenähert.\n"
 "Das verursacht Fehler, typischerweise um 1%%."
 
-#: solvespace.cpp:1121
+#: solvespace.cpp:1122
 #, c-format
 msgid ""
 "The total length of the selected entities is:\n"
@@ -2841,36 +2874,36 @@ msgstr ""
 "Kurven wurden als gerade Linienstücke angenähert.\n"
 "Das verursacht Fehler, typischerweise um 1%%."
 
-#: solvespace.cpp:1127
+#: solvespace.cpp:1128
 msgid "Bad selection for perimeter; select line segments, arcs, and curves."
 msgstr "Falsche Auswahl für Umfang. Wähle Liniensegmente, Bögen und Kurven."
 
-#: solvespace.cpp:1143
+#: solvespace.cpp:1144
 msgid "Bad selection for trace; select a single point."
 msgstr "Falsche Auswahl für Punkt nachzeichnen. Wähle einen einzelnen Punkt."
 
-#: solvespace.cpp:1170
+#: solvespace.cpp:1171
 #, c-format
 msgid "Couldn't write to '%s'"
 msgstr "Konnte '%s' nicht schreiben"
 
-#: solvespace.cpp:1200
+#: solvespace.cpp:1201
 msgid "The mesh is self-intersecting (NOT okay, invalid)."
 msgstr "Das Netz schneidet sich selbst: Falsch, ungültig."
 
-#: solvespace.cpp:1201
+#: solvespace.cpp:1202
 msgid "The mesh is not self-intersecting (okay, valid)."
 msgstr "Das Netz schneidet sich nicht: Gut, gültig."
 
-#: solvespace.cpp:1203
+#: solvespace.cpp:1204
 msgid "The mesh has naked edges (NOT okay, invalid)."
 msgstr "Das Netz hat lose Kanten: Falsch, ungültig."
 
-#: solvespace.cpp:1204
+#: solvespace.cpp:1205
 msgid "The mesh is watertight (okay, valid)."
 msgstr "Das Netz hat keine lose Kanten: Gut, gültig."
 
-#: solvespace.cpp:1207
+#: solvespace.cpp:1208
 #, c-format
 msgid ""
 "\n"
@@ -2881,7 +2914,7 @@ msgstr ""
 "\n"
 "Das Modell hat %d Dreiecke, von %d Flächen."
 
-#: solvespace.cpp:1211
+#: solvespace.cpp:1212
 #, c-format
 msgid ""
 "%s\n"
@@ -2896,7 +2929,7 @@ msgstr ""
 "\n"
 "Keine problematischen Kanten, gut.%s"
 
-#: solvespace.cpp:1214
+#: solvespace.cpp:1215
 #, c-format
 msgid ""
 "%s\n"
@@ -2911,7 +2944,7 @@ msgstr ""
 "\n"
 "%d problematische Kanten, schlecht.%s"
 
-#: solvespace.cpp:1227
+#: solvespace.cpp:1228
 #, c-format
 msgid ""
 "This is SolveSpace version %s.\n"
@@ -2941,12 +2974,12 @@ msgstr ""
 "\n"
 "© 2008-%d Jonathan Westhues und andere.\n"
 
-#: solvespace.cpp:1397
+#: solvespace.cpp:1398
 #, fuzzy
 msgid "There is no solid in the active group."
 msgstr "Die aktive Gruppe enthält keinen Volumenkörper."
 
-#: solvespace.cpp:1405
+#: solvespace.cpp:1406
 #, fuzzy, c-format
 msgid ""
 "Volume:  %s\n"
@@ -2959,22 +2992,22 @@ msgstr ""
 "Masse:  %s (%s)\n"
 "Schwerpunkt:  (%s, %s, %s)"
 
-#: solvespace.cpp:1450
+#: solvespace.cpp:1451
 #, fuzzy
 msgid "A part's name can't be empty."
 msgstr "Der Name eines Teils darf nicht leer sein."
 
-#: solvespace.cpp:1536
+#: solvespace.cpp:1537
 #, fuzzy
 msgid "No part has a solid yet."
 msgstr "Noch kein Teil hat einen Volumenkörper."
 
-#: solvespace.cpp:1540
+#: solvespace.cpp:1541
 #, fuzzy, c-format
 msgid "%s%s:  %s, %s, %.2f g;  %s x %s x %s\n"
 msgstr "%s%s:  %s, %s, %.2f g;  %s x %s x %s\n"
 
-#: solvespace.cpp:1547
+#: solvespace.cpp:1548
 #, fuzzy, c-format
 msgid ""
 "\n"
@@ -2983,7 +3016,7 @@ msgstr ""
 "\n"
 "%d Teile, %.2f g insgesamt."
 
-#: solvespace.cpp:1649
+#: solvespace.cpp:1659
 #, fuzzy
 msgid ""
 "Parts export as STL, 3MF or STEP; choose a .stl, .3mf or .step file name."
@@ -2991,7 +3024,7 @@ msgstr ""
 "Teile werden als STL, 3MF oder STEP exportiert; wählen Sie einen Dateinamen "
 "mit .stl, .3mf oder .step."
 
-#: solvespace.cpp:1684
+#: solvespace.cpp:1699
 #, fuzzy, c-format
 msgid "STEP needs the Open CASCADE kernel; part '%s' was not written."
 msgstr ""
@@ -3045,7 +3078,7 @@ msgstr ""
 "Dieser Parameter wird durch einen Ausdruck festgelegt und bleibt daher "
 "gesperrt. Geben Sie stattdessen eine Zahl ein, um ihn zu entsperren."
 
-#: textscreens.cpp:1067
+#: textscreens.cpp:1070
 #, fuzzy
 msgid ""
 "A parameter name must start with a letter, and contain only letters and "
@@ -3054,17 +3087,17 @@ msgstr ""
 "Ein Parametername muss mit einem Buchstaben beginnen und darf nur Buchstaben "
 "und Ziffern enthalten."
 
-#: textscreens.cpp:1070
+#: textscreens.cpp:1073
 #, fuzzy, c-format
 msgid "'%s' is the name of a function or constant."
 msgstr "'%s' ist der Name einer Funktion oder Konstante."
 
-#: textscreens.cpp:1072
+#: textscreens.cpp:1075
 #, fuzzy, c-format
 msgid "This group already has a parameter named '%s'."
 msgstr "Diese Gruppe hat bereits einen Parameter namens '%s'."
 
-#: textscreens.cpp:1165
+#: textscreens.cpp:1168
 msgid "Radius cannot be zero or negative."
 msgstr "Radius darf nicht null oder negativ sein."
 
@@ -3211,31 +3244,31 @@ msgid "Align view to active workplane"
 msgstr "Ansicht auf Arbeitsebene ausrichten"
 
 #: ui/drawtool.cpp:27 ui/properties.cpp:706 ui/properties.cpp:708
-#: ui/properties.cpp:709 ui/selectionmodel.cpp:449 ui/selectionmodel.cpp:459
+#: ui/properties.cpp:709 ui/selectionmodel.cpp:451 ui/selectionmodel.cpp:461
 #: ui/stylespanel.cpp:116
 #, fuzzy
 msgid "angle"
 msgstr "Winkel"
 
 #: ui/drawtool.cpp:27 ui/drawtool.cpp:28 ui/properties.cpp:176
-#: ui/selectionmodel.cpp:160 ui/selectionmodel.cpp:382
+#: ui/selectionmodel.cpp:160 ui/selectionmodel.cpp:384
 #, fuzzy
 msgid "length"
 msgstr "Länge"
 
 #: ui/drawtool.cpp:30 ui/properties.cpp:174 ui/properties.cpp:382
 #: ui/selectionmodel.cpp:187 ui/selectionmodel.cpp:196
-#: ui/selectionmodel.cpp:402
+#: ui/selectionmodel.cpp:404
 #, fuzzy
 msgid "diameter"
 msgstr "Durchmesser"
 
-#: ui/drawtool.cpp:31 ui/prefspanel.cpp:103 ui/stylespanel.cpp:109
+#: ui/drawtool.cpp:31 ui/prefspanel.cpp:104 ui/stylespanel.cpp:109
 #, fuzzy
 msgid "height"
 msgstr "Höhe"
 
-#: ui/drawtool.cpp:31 ui/prefspanel.cpp:102 ui/stylespanel.cpp:75
+#: ui/drawtool.cpp:31 ui/prefspanel.cpp:103 ui/stylespanel.cpp:75
 #, fuzzy
 msgid "width"
 msgstr "Breite"
@@ -3350,7 +3383,7 @@ msgstr "Speichern unter…"
 msgid "Import..."
 msgstr "Importieren…"
 
-#: ui/menulayout.cpp:60 ui/prefspanel.cpp:158
+#: ui/menulayout.cpp:60 ui/prefspanel.cpp:159
 #, fuzzy
 msgid "Export"
 msgstr "Exportieren"
@@ -3977,7 +4010,7 @@ msgstr "GitHub-Commit"
 msgid "Website / Manual"
 msgstr "Webseite / Handbuch"
 
-#: ui/menulayout.cpp:186 ui/prefspanel.cpp:165
+#: ui/menulayout.cpp:186 ui/prefspanel.cpp:166
 #, fuzzy
 msgid "About"
 msgstr "Über"
@@ -4057,12 +4090,12 @@ msgstr "Umbenennen"
 msgid "Isolate"
 msgstr "Isolieren"
 
-#: ui/outlinermodel.cpp:60
+#: ui/outlinermodel.cpp:61
 #, fuzzy
 msgid "Origin"
 msgstr "Ursprung"
 
-#: ui/outlinermodel.cpp:83
+#: ui/outlinermodel.cpp:84
 #, fuzzy
 msgid "Skeleton"
 msgstr "Gerüst"
@@ -4112,282 +4145,282 @@ msgstr "Modellfarben"
 msgid "chord tolerance (%)"
 msgstr "Sehnentoleranz (%)"
 
-#: ui/prefspanel.cpp:42
+#: ui/prefspanel.cpp:43
 #, fuzzy, c-format
 msgid "%g mm, %d triangles"
 msgstr "%g mm, %d Dreiecke"
 
-#: ui/prefspanel.cpp:44 ui/prefspanel.cpp:72
+#: ui/prefspanel.cpp:45 ui/prefspanel.cpp:73
 #, fuzzy
 msgid "max piecewise linear segments"
 msgstr "max. stückweise lineare Segmente"
 
-#: ui/prefspanel.cpp:45
+#: ui/prefspanel.cpp:46
 #, fuzzy
 msgid "snap grid spacing"
 msgstr "Fangraster-Abstand"
 
-#: ui/prefspanel.cpp:46
+#: ui/prefspanel.cpp:47
 #, fuzzy
 msgid "digits after the decimal point (distances)"
 msgstr "Nachkommastellen (Abstände)"
 
-#: ui/prefspanel.cpp:48 ui/prefspanel.cpp:51
+#: ui/prefspanel.cpp:49 ui/prefspanel.cpp:52
 #, fuzzy, c-format
 msgid "e.g. %s"
 msgstr "z. B. %s"
 
-#: ui/prefspanel.cpp:49
+#: ui/prefspanel.cpp:50
 #, fuzzy
 msgid "digits after the decimal point (angles)"
 msgstr "Nachkommastellen (Winkel)"
 
-#: ui/prefspanel.cpp:52
+#: ui/prefspanel.cpp:53
 #, fuzzy
 msgid "use SI prefixes for distances"
 msgstr "SI-Präfixe für Abstände verwenden"
 
-#: ui/prefspanel.cpp:53
+#: ui/prefspanel.cpp:54
 #, fuzzy
 msgid "draw triangle back faces in red"
 msgstr "Rückseiten von Dreiecken rot zeichnen"
 
-#: ui/prefspanel.cpp:54
+#: ui/prefspanel.cpp:55
 #, fuzzy
 msgid "check sketch for closed contour"
 msgstr "Skizze auf geschlossene Kontur prüfen"
 
-#: ui/prefspanel.cpp:55
+#: ui/prefspanel.cpp:56
 #, fuzzy
 msgid "show areas of closed contours"
 msgstr "Flächen geschlossener Konturen anzeigen"
 
-#: ui/prefspanel.cpp:56
+#: ui/prefspanel.cpp:57
 #, fuzzy
 msgid "enable automatic line constraints"
 msgstr "Automatische Linieneinschränkungen aktivieren"
 
-#: ui/prefspanel.cpp:57
+#: ui/prefspanel.cpp:58
 #, fuzzy
 msgid "edit newly added dimensions"
 msgstr "Neu hinzugefügte Maße bearbeiten"
 
-#: ui/prefspanel.cpp:58
+#: ui/prefspanel.cpp:59
 #, fuzzy
 msgid "arc default is diameter"
 msgstr "Standard für Bögen ist der Durchmesser"
 
-#: ui/prefspanel.cpp:59
+#: ui/prefspanel.cpp:60
 #, fuzzy
 msgid "display the full path in the title bar"
 msgstr "vollen Pfad in der Titelleiste anzeigen"
 
-#: ui/prefspanel.cpp:63
+#: ui/prefspanel.cpp:64
 #, fuzzy
 msgid "use camera mouse navigation"
 msgstr "Kamera-Mausnavigation verwenden"
 
-#: ui/prefspanel.cpp:64
+#: ui/prefspanel.cpp:65
 #, fuzzy
 msgid "use turntable mouse navigation"
 msgstr "Drehteller-Mausnavigation verwenden"
 
-#: ui/prefspanel.cpp:65
+#: ui/prefspanel.cpp:66
 #, fuzzy
 msgid "animation speed (ms; 0 to disable)"
 msgstr "Animationsgeschwindigkeit (ms; 0 deaktiviert)"
 
-#: ui/prefspanel.cpp:70
+#: ui/prefspanel.cpp:71
 #, fuzzy
 msgid "chord tolerance (mm)"
 msgstr "Sehnentoleranz (mm)"
 
-#: ui/prefspanel.cpp:74
+#: ui/prefspanel.cpp:75
 #, fuzzy
 msgid "scale factor 1: (1:1 = mm, 1:25.4 = inch)"
 msgstr "Maßstabsfaktor 1: (1:1 = mm, 1:25.4 = Zoll)"
 
-#: ui/prefspanel.cpp:76
+#: ui/prefspanel.cpp:77
 #, fuzzy
 msgid "cutter radius offset (0 = none)"
 msgstr "Fräserradius-Versatz (0 = keiner)"
 
-#: ui/prefspanel.cpp:77
+#: ui/prefspanel.cpp:78
 #, fuzzy
 msgid "export shaded 2d triangles"
 msgstr "schattierte 2D-Dreiecke exportieren"
 
-#: ui/prefspanel.cpp:79
+#: ui/prefspanel.cpp:80
 #, fuzzy
 msgid "curves as piecewise linear (the cutter radius is not zero)"
 msgstr "Kurven als stückweise linear (Fräserradius ungleich null)"
 
-#: ui/prefspanel.cpp:81
+#: ui/prefspanel.cpp:82
 #, fuzzy
 msgid "export curves as piecewise linear"
 msgstr "Kurven als stückweise lineare Segmente exportieren"
 
-#: ui/prefspanel.cpp:83
+#: ui/prefspanel.cpp:84
 #, fuzzy
 msgid "fix white exported lines"
 msgstr "weiße exportierte Linien korrigieren"
 
-#: ui/prefspanel.cpp:84
+#: ui/prefspanel.cpp:85
 #, fuzzy
 msgid "export background color"
 msgstr "Hintergrundfarbe exportieren"
 
-#: ui/prefspanel.cpp:85
+#: ui/prefspanel.cpp:86
 #, fuzzy
 msgid "lay parts flat on export"
 msgstr "Teile beim Export flach legen"
 
-#: ui/prefspanel.cpp:87
+#: ui/prefspanel.cpp:88
 #, fuzzy
 msgid "canvas size"
 msgstr "Zeichenflächengröße"
 
-#: ui/prefspanel.cpp:89
+#: ui/prefspanel.cpp:90
 #, fuzzy
 msgid "fixed"
 msgstr "fest"
 
-#: ui/prefspanel.cpp:93
+#: ui/prefspanel.cpp:94
 #, fuzzy
 msgid "auto (margins)"
 msgstr "automatisch (Ränder)"
 
-#: ui/prefspanel.cpp:97 ui/stylespanel.cpp:121
+#: ui/prefspanel.cpp:98 ui/stylespanel.cpp:121
 #, fuzzy
 msgid "left"
 msgstr "links"
 
-#: ui/prefspanel.cpp:98 ui/stylespanel.cpp:125
+#: ui/prefspanel.cpp:99 ui/stylespanel.cpp:125
 #, fuzzy
 msgid "right"
 msgstr "rechts"
 
-#: ui/prefspanel.cpp:99 ui/stylespanel.cpp:126
+#: ui/prefspanel.cpp:100 ui/stylespanel.cpp:126
 #, fuzzy
 msgid "bottom"
 msgstr "unten"
 
-#: ui/prefspanel.cpp:100 ui/stylespanel.cpp:130
+#: ui/prefspanel.cpp:101 ui/stylespanel.cpp:130
 #, fuzzy
 msgid "top"
 msgstr "oben"
 
-#: ui/prefspanel.cpp:104
+#: ui/prefspanel.cpp:105
 #, fuzzy
 msgid "offset x"
 msgstr "Versatz X"
 
-#: ui/prefspanel.cpp:105
+#: ui/prefspanel.cpp:106
 #, fuzzy
 msgid "offset y"
 msgstr "Versatz Y"
 
-#: ui/prefspanel.cpp:108
+#: ui/prefspanel.cpp:109
 #, fuzzy
 msgid "g code"
 msgstr "G-Code"
 
-#: ui/prefspanel.cpp:109 ui/properties.cpp:117
+#: ui/prefspanel.cpp:110 ui/properties.cpp:117
 #, fuzzy
 msgid "depth"
 msgstr "Tiefe"
 
-#: ui/prefspanel.cpp:110
+#: ui/prefspanel.cpp:111
 #, fuzzy
 msgid "passes"
 msgstr "Durchgänge"
 
-#: ui/prefspanel.cpp:111
+#: ui/prefspanel.cpp:112
 #, fuzzy
 msgid "feed"
 msgstr "Vorschub"
 
-#: ui/prefspanel.cpp:112
+#: ui/prefspanel.cpp:113
 #, fuzzy
 msgid "plunge feed"
 msgstr "Eintauchvorschub"
 
-#: ui/prefspanel.cpp:117
+#: ui/prefspanel.cpp:118
 #, fuzzy
 msgid "dark theme"
 msgstr "dunkles Design"
 
-#: ui/prefspanel.cpp:119
+#: ui/prefspanel.cpp:120
 #, fuzzy
 msgid "light theme"
 msgstr "helles Design"
 
-#: ui/prefspanel.cpp:122
+#: ui/prefspanel.cpp:123
 #, fuzzy
 msgid "classic keys"
 msgstr "klassische Tasten"
 
-#: ui/prefspanel.cpp:122
+#: ui/prefspanel.cpp:123
 #, fuzzy
 msgid "modern keys"
 msgstr "moderne Tasten"
 
-#: ui/prefspanel.cpp:133
+#: ui/prefspanel.cpp:134
 #, fuzzy
 msgid "colour constraints by state"
 msgstr "Einschränkungen nach Zustand einfärben"
 
-#: ui/prefspanel.cpp:135
+#: ui/prefspanel.cpp:136
 #, fuzzy
 msgid "matcap shading"
 msgstr "Matcap-Schattierung"
 
-#: ui/prefspanel.cpp:137
+#: ui/prefspanel.cpp:138
 #, fuzzy
 msgid "material for mass properties"
 msgstr "Material für Masseeigenschaften"
 
-#: ui/prefspanel.cpp:148
+#: ui/prefspanel.cpp:149
 #, fuzzy
 msgid "density (g/cm³)"
 msgstr "Dichte (g/cm³)"
 
-#: ui/prefspanel.cpp:156
+#: ui/prefspanel.cpp:157
 #, fuzzy
 msgid "Display"
 msgstr "Anzeige"
 
-#: ui/prefspanel.cpp:157
+#: ui/prefspanel.cpp:158
 #, fuzzy
 msgid "Navigation"
 msgstr "Navigation"
 
-#: ui/prefspanel.cpp:159
+#: ui/prefspanel.cpp:160
 #, fuzzy
 msgid "Solver and files"
 msgstr "Löser und Dateien"
 
-#: ui/prefspanel.cpp:160
+#: ui/prefspanel.cpp:161
 #, fuzzy
 msgid "redundant constraint timeout (ms)"
 msgstr "Zeitlimit für überflüssige Einschränkungen (ms)"
 
-#: ui/prefspanel.cpp:162
+#: ui/prefspanel.cpp:163
 #, fuzzy
 msgid "autosave interval (minutes)"
 msgstr "Intervall für automatisches Speichern (Minuten)"
 
-#: ui/prefspanel.cpp:168
+#: ui/prefspanel.cpp:169
 #, fuzzy, c-format
 msgid "gl vendor   %s"
 msgstr "GL-Hersteller   %s"
 
-#: ui/prefspanel.cpp:169
+#: ui/prefspanel.cpp:170
 #, fuzzy, c-format
 msgid "gl renderer %s"
 msgstr "GL-Renderer %s"
 
-#: ui/prefspanel.cpp:170
+#: ui/prefspanel.cpp:171
 #, fuzzy, c-format
 msgid "gl version  %s"
 msgstr "GL-Version  %s"
@@ -4469,57 +4502,57 @@ msgstr "unbekannte Namen"
 msgid "These use names that aren't defined."
 msgstr "Diese verwenden Namen, die nicht definiert sind."
 
-#: ui/problemsmodel.cpp:66
+#: ui/problemsmodel.cpp:67
 #, fuzzy
 msgid "not closed contour, or not all same style"
 msgstr "Kontur nicht geschlossen oder nicht alles im selben Stil"
 
-#: ui/problemsmodel.cpp:67
+#: ui/problemsmodel.cpp:68
 #, fuzzy
 msgid "points not all coplanar"
 msgstr "Punkte nicht alle in einer Ebene"
 
-#: ui/problemsmodel.cpp:68
+#: ui/problemsmodel.cpp:69
 #, fuzzy
 msgid "contour is self-intersecting"
 msgstr "Kontur schneidet sich selbst"
 
-#: ui/problemsmodel.cpp:69
+#: ui/problemsmodel.cpp:70
 #, fuzzy
 msgid "zero-length edge"
 msgstr "Kante der Länge null"
 
-#: ui/problemsmodel.cpp:72
+#: ui/problemsmodel.cpp:73
 #, fuzzy
 msgid "The sketch shows where."
 msgstr "Die Skizze zeigt, wo."
 
-#: ui/problemsmodel.cpp:73
+#: ui/problemsmodel.cpp:74
 #, fuzzy, c-format
 msgid "In %s."
 msgstr "In %s."
 
-#: ui/problemsmodel.cpp:88
+#: ui/problemsmodel.cpp:89
 #, fuzzy
 msgid "the Boolean operation failed"
 msgstr "die Boolesche Operation ist fehlgeschlagen"
 
-#: ui/problemsmodel.cpp:89
+#: ui/problemsmodel.cpp:90
 #, fuzzy
 msgid "Forcing NURBS surfaces to a triangle mesh may fix it."
 msgstr "Das Umwandeln von NURBS-Flächen in ein Dreiecksnetz kann das beheben."
 
-#: ui/problemsmodel.cpp:106
+#: ui/problemsmodel.cpp:107
 #, fuzzy, c-format
 msgid "%d edge has no lines to constrain"
 msgstr "%d Kante hat keine Linien zum Bemaßen"
 
-#: ui/problemsmodel.cpp:107
+#: ui/problemsmodel.cpp:108
 #, fuzzy, c-format
 msgid "%d edges have no lines to constrain"
 msgstr "%d Kanten haben keine Linien zum Bemaßen"
 
-#: ui/problemsmodel.cpp:109
+#: ui/problemsmodel.cpp:110
 #, fuzzy
 msgid ""
 "It is curved, or a face beside it is: what it makes has no closed form, so "
@@ -4528,17 +4561,17 @@ msgstr ""
 "Sie ist gekrümmt oder eine angrenzende Fläche ist es: Was dabei entsteht, "
 "hat keine geschlossene Form; man kann darauf fangen, es aber nicht bemaßen."
 
-#: ui/problemsmodel.cpp:120
+#: ui/problemsmodel.cpp:121
 #, fuzzy, c-format
 msgid "%d edge is held by where it is"
 msgstr "%d Kante wird über ihre Lage gehalten"
 
-#: ui/problemsmodel.cpp:121
+#: ui/problemsmodel.cpp:122
 #, fuzzy, c-format
 msgid "%d edges are held by where they are"
 msgstr "%d Kanten werden über ihre Lage gehalten"
 
-#: ui/problemsmodel.cpp:122
+#: ui/problemsmodel.cpp:123
 #, fuzzy
 msgid ""
 "No sketch or feature line describes it, so it is found again by its place: "
@@ -4729,8 +4762,8 @@ msgstr "Kurve"
 msgid "face"
 msgstr "Fläche"
 
-#: ui/properties.cpp:228 ui/selectionmodel.cpp:400 ui/selectionmodel.cpp:410
-#: ui/selectionmodel.cpp:432
+#: ui/properties.cpp:228 ui/selectionmodel.cpp:402 ui/selectionmodel.cpp:412
+#: ui/selectionmodel.cpp:434
 #, fuzzy
 msgid "point"
 msgstr "Punkt"
@@ -4881,15 +4914,15 @@ msgid "hole centres"
 msgstr "Bohrungsmittelpunkte"
 
 #: ui/properties.cpp:421 ui/selectionmodel.cpp:188 ui/selectionmodel.cpp:197
-#: ui/selectionmodel.cpp:403 ui/toolpanels.cpp:147
+#: ui/selectionmodel.cpp:405 ui/toolpanels.cpp:147
 #, fuzzy
 msgid "radius"
 msgstr "Radius"
 
 #: ui/properties.cpp:422 ui/properties.cpp:707 ui/properties.cpp:708
-#: ui/selectionmodel.cpp:317 ui/selectionmodel.cpp:391
-#: ui/selectionmodel.cpp:404 ui/selectionmodel.cpp:413
-#: ui/selectionmodel.cpp:466
+#: ui/selectionmodel.cpp:317 ui/selectionmodel.cpp:393
+#: ui/selectionmodel.cpp:406 ui/selectionmodel.cpp:415
+#: ui/selectionmodel.cpp:468
 #, fuzzy
 msgid "distance"
 msgstr "Abstand"
@@ -5164,12 +5197,12 @@ msgstr "um z"
 msgid "limits"
 msgstr "Grenzen"
 
-#: ui/properties.cpp:750 ui/selectionmodel.cpp:158 ui/selectionmodel.cpp:389
+#: ui/properties.cpp:750 ui/selectionmodel.cpp:158 ui/selectionmodel.cpp:391
 #, fuzzy
 msgid "from"
 msgstr "von"
 
-#: ui/properties.cpp:756 ui/selectionmodel.cpp:159 ui/selectionmodel.cpp:390
+#: ui/properties.cpp:756 ui/selectionmodel.cpp:159 ui/selectionmodel.cpp:392
 #, fuzzy
 msgid "to"
 msgstr "bis"
@@ -5369,14 +5402,14 @@ msgstr "Gleiche Linien- und Bogenlänge"
 msgid "Lock"
 msgstr "Fixieren"
 
-#: ui/selectionmodel.cpp:67 ui/selectionmodel.cpp:340
+#: ui/selectionmodel.cpp:67 ui/selectionmodel.cpp:342
 #, fuzzy
 msgid "Constraint"
 msgstr "Einschränkung"
 
 #: ui/selectionmodel.cpp:114 ui/selectionmodel.cpp:115
-#: ui/selectionmodel.cpp:249 ui/selectionmodel.cpp:346
-#: ui/selectionmodel.cpp:439
+#: ui/selectionmodel.cpp:249 ui/selectionmodel.cpp:348
+#: ui/selectionmodel.cpp:441
 #, fuzzy
 msgid "workplane"
 msgstr "Arbeitsebene"
@@ -5438,7 +5471,7 @@ msgid "Arc of a circle"
 msgstr "Kreisbogen"
 
 #: ui/selectionmodel.cpp:184 ui/selectionmodel.cpp:195
-#: ui/selectionmodel.cpp:401 ui/stylespanel.cpp:123
+#: ui/selectionmodel.cpp:403 ui/stylespanel.cpp:123
 #, fuzzy
 msgid "center"
 msgstr "Mittelpunkt"
@@ -5548,7 +5581,7 @@ msgstr "Ebene%c durch"
 msgid "attached to"
 msgstr "verbunden mit"
 
-#: ui/selectionmodel.cpp:318 ui/selectionmodel.cpp:392
+#: ui/selectionmodel.cpp:318 ui/selectionmodel.cpp:394
 #, fuzzy
 msgid "offset (x, y, z)"
 msgstr "Versatz (x, y, z)"
@@ -5563,147 +5596,147 @@ msgstr "Maß"
 msgid "Reference"
 msgstr "Referenz"
 
-#: ui/selectionmodel.cpp:342
+#: ui/selectionmodel.cpp:344
 #, fuzzy
 msgid "type"
 msgstr "Typ"
 
-#: ui/selectionmodel.cpp:346
+#: ui/selectionmodel.cpp:348
 #, fuzzy
 msgid "none (not projected)"
 msgstr "keine (nicht projiziert)"
 
-#: ui/selectionmodel.cpp:353
+#: ui/selectionmodel.cpp:355
 #, fuzzy
 msgid "constrains"
 msgstr "schränkt ein"
 
-#: ui/selectionmodel.cpp:353
+#: ui/selectionmodel.cpp:355
 #, fuzzy
 msgid "measures"
 msgstr "misst"
 
-#: ui/selectionmodel.cpp:381
+#: ui/selectionmodel.cpp:383
 #, fuzzy
 msgid "Edge of the solid"
 msgstr "Kante des Körpers"
 
-#: ui/selectionmodel.cpp:388
+#: ui/selectionmodel.cpp:390
 #, fuzzy
 msgid "Two points"
 msgstr "Zwei Punkte"
 
-#: ui/selectionmodel.cpp:398
+#: ui/selectionmodel.cpp:400
 #, fuzzy
 msgid "Point and a circle"
 msgstr "Punkt und ein Kreis"
 
-#: ui/selectionmodel.cpp:399
+#: ui/selectionmodel.cpp:401
 #, fuzzy
 msgid "Point and an arc"
 msgstr "Punkt und ein Bogen"
 
-#: ui/selectionmodel.cpp:409
+#: ui/selectionmodel.cpp:411
 #, fuzzy
 msgid "A point and a plane face"
 msgstr "Ein Punkt und eine Ebenenfläche"
 
-#: ui/selectionmodel.cpp:411
+#: ui/selectionmodel.cpp:413
 #, fuzzy
 msgid "plane normal"
 msgstr "Normale der Ebene"
 
-#: ui/selectionmodel.cpp:412
+#: ui/selectionmodel.cpp:414
 #, fuzzy
 msgid "plane through"
 msgstr "Ebene durch"
 
-#: ui/selectionmodel.cpp:418
+#: ui/selectionmodel.cpp:420
 #, fuzzy
 msgid "Two points and a vector"
 msgstr "Zwei Punkte und ein Vektor"
 
-#: ui/selectionmodel.cpp:419
+#: ui/selectionmodel.cpp:421
 #, fuzzy
 msgid "point A"
 msgstr "Punkt A"
 
-#: ui/selectionmodel.cpp:420
+#: ui/selectionmodel.cpp:422
 #, fuzzy
 msgid "point B"
 msgstr "Punkt B"
 
-#: ui/selectionmodel.cpp:421
+#: ui/selectionmodel.cpp:423
 #, fuzzy
 msgid "vector"
 msgstr "Vektor"
 
-#: ui/selectionmodel.cpp:422
+#: ui/selectionmodel.cpp:424
 #, fuzzy
 msgid "projected distance"
 msgstr "projizierter Abstand"
 
-#: ui/selectionmodel.cpp:429
+#: ui/selectionmodel.cpp:431
 #, fuzzy
 msgid "Line segment and point"
 msgstr "Liniensegment und Punkt"
 
-#: ui/selectionmodel.cpp:430
+#: ui/selectionmodel.cpp:432
 #, fuzzy
 msgid "line through"
 msgstr "Linie durch"
 
-#: ui/selectionmodel.cpp:433
+#: ui/selectionmodel.cpp:435
 #, fuzzy
 msgid "distance to line"
 msgstr "Abstand zur Linie"
 
-#: ui/selectionmodel.cpp:446
+#: ui/selectionmodel.cpp:448
 #, fuzzy
 msgid "Two vectors"
 msgstr "Zwei Vektoren"
 
-#: ui/selectionmodel.cpp:447
+#: ui/selectionmodel.cpp:449
 #, fuzzy
 msgid "vector A"
 msgstr "Vektor A"
 
-#: ui/selectionmodel.cpp:448
+#: ui/selectionmodel.cpp:450
 #, fuzzy
 msgid "vector B"
 msgstr "Vektor B"
 
-#: ui/selectionmodel.cpp:449 ui/selectionmodel.cpp:459
+#: ui/selectionmodel.cpp:451 ui/selectionmodel.cpp:461
 #, fuzzy, c-format
 msgid "%.2f degrees"
 msgstr "%.2f Grad"
 
-#: ui/selectionmodel.cpp:452 ui/selectionmodel.cpp:462
+#: ui/selectionmodel.cpp:454 ui/selectionmodel.cpp:464
 #, fuzzy, c-format
 msgid "%.2f (mod 180)"
 msgstr "%.2f (mod 180)"
 
-#: ui/selectionmodel.cpp:452 ui/selectionmodel.cpp:462
+#: ui/selectionmodel.cpp:454 ui/selectionmodel.cpp:464
 #, fuzzy
 msgid "or"
 msgstr "oder"
 
-#: ui/selectionmodel.cpp:454
+#: ui/selectionmodel.cpp:456
 #, fuzzy
 msgid "Two plane faces"
 msgstr "Zwei Ebenenflächen"
 
-#: ui/selectionmodel.cpp:469
+#: ui/selectionmodel.cpp:471
 #, fuzzy
 msgid "Three plane faces"
 msgstr "Drei Ebenenflächen"
 
-#: ui/selectionmodel.cpp:474
+#: ui/selectionmodel.cpp:476
 #, fuzzy, c-format
 msgid "%d item"
 msgstr "%d Element"
 
-#: ui/selectionmodel.cpp:474
+#: ui/selectionmodel.cpp:476
 #, fuzzy, c-format
 msgid "%d items"
 msgstr "%d Elemente"

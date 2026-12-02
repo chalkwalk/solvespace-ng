@@ -764,10 +764,13 @@ macOS and Emscripten builds.
     `GenerateShellsAndMeshes`, `PruneGroup`, `GroupsInOrder`); entities carry their `sketch`;
     `Vector::From(hParam…)` became `SK.VectorFrom`. NG's `Group` methods take a `Sketch*`
     (no-argument overloads mean `SK`). A linked `.slvs` file is generated as a sketch of its
-    own; under OCCT its solid is its last group's B-rep, tessellated. **Limit:** NG's feature
-    helpers (`FeatureSize`, `ProfileOf`, `PathOf`, `FitExtrusion`, `SplitPlane`, the fillet
-    and chamfer lines) still read `SK`, so NG feature groups inside a linked file read the
-    wrong sketch.
+    own; under OCCT its solid is its last group's B-rep, tessellated. Linking a file with parts
+    or features works (2026-12-02, `test/group/linkparts`): its part, joint and fit records go
+    to its own sketch, and derived entities read their parameters from their own sketch.
+    **Limit:** NG's feature helpers (`FeatureSize`, `ProfileOf`, `PathOf`, `FitExtrusion`,
+    `SplitPlane`, the fillet and chamfer lines) still read `SK` while the linked file
+    generates, so the derived lines of a feature inside a linked file can be placed from the
+    document's entities instead of the file's.
   - **Named parameters and relation constraints:** a dimension can use names, an undefined name
     makes a parameter, and Problems lists unknown names. Upstream lists the parameters only in
     its text window; NG has no panel for them yet.
