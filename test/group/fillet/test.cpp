@@ -714,6 +714,26 @@ TEST_CASE(a_fillet_on_a_hole_rim_declares_its_circles) {
     CHECK_TRUE(CircleIs(g, rim, Group::REMAP_FILLET_AXIS, { 5, 10, 29 }, 3));
 }
 
+// Equal between two features' handles takes any entity a feature derived, circles included;
+// its "=" labels go at each, and a circle has a centre but no second point to go between.
+TEST_CASE(equal_between_feature_circles_draws_at_their_centres) {
+    CHECK_LOAD("box.slvs");
+    SS.kernelKind = KernelKind::OCCT;
+    hEntity rim = HoleRim();
+    Group  *g   = MakeFeature(Command::GROUP_FILLET, { rim });
+    g           = SK.GetGroup(SS.GW.activeGroup);
+    Constraint c = {};
+    c.type       = Constraint::Type::FEATURE_EQUAL;
+    c.group      = g->h;
+    c.workplane  = Entity::FREE_IN_3D;
+    c.entityA    = g->Remap(rim, Group::REMAP_FILLET_TANGENT_1);
+    c.entityB    = g->Remap(rim, Group::REMAP_FILLET_AXIS);
+    CHECK_TRUE(SK.entity.FindByIdNoOops(c.entityA) && SK.entity.FindByIdNoOops(c.entityB));
+    std::vector<Vector> refs;
+    c.GetReferencePoints(SS.GW.GetCamera(), &refs);
+    CHECK_TRUE(refs.size() == 2);
+}
+
 TEST_CASE(a_chamfer_on_a_hole_rim_declares_its_circles) {
     CHECK_LOAD("box.slvs");
     SS.kernelKind = KernelKind::OCCT;

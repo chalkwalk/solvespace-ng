@@ -1362,10 +1362,14 @@ s:
                     at = e->PointGetDrawNum();
                 } else if(e->IsFace()) {
                     at = e->FaceGetPointNum();
-                } else {
+                } else if(e->type == Entity::Type::LINE_SEGMENT) {
                     at = SK.GetEntity(e->point[0])->PointGetDrawNum()
                              .Plus(SK.GetEntity(e->point[1])->PointGetDrawNum())
                              .ScaledBy(0.5);
+                } else if(e->point[0].v) {
+                    at = SK.GetEntity(e->point[0])->PointGetDrawNum(); // a circle's centre
+                } else {
+                    continue; // nothing to put it at
                 }
                 at = at.Plus(gu.ScaledBy(12 / camera.scale));
                 if(refs) refs->push_back(at);

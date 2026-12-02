@@ -1217,6 +1217,8 @@ public:
                                   double value);
     static void MenuConstrain(Command id);
     static Group *FeatureSizeGroup(hEntity he);
+    // Two features of a kind, one handle of each picked: Equal ties their sizes.
+    static bool SelectedFeatureHandles(hEntity *a, hEntity *b, Group **ga, Group **gb);
     // True if MenuConstrain(id) would act on the current SS.GW.gs; call GroupSelection()
     // first. Geometry checks inside the tangent helpers are not mirrored, so a tangent may
     // still report a bad selection when chosen.

@@ -43,7 +43,11 @@ bool Constraint::AppliesToSelection(Command id) {
                    (gs.points == 1 && gs.lineSegments == 1 && gs.n == 2) ||
                    (gs.points == 1 && gs.circlesOrArcs == 1 && gs.n == 2) ||
                    (gs.points == 1 && gs.faces >= 1 && gs.n == gs.points + gs.faces);
-        case Command::EQUAL:
+        case Command::EQUAL: {
+            hEntity a, b;
+            Group  *ga, *gb;
+            if(SelectedFeatureHandles(&a, &b, &ga, &gb)) return true;
+        }
             return (gs.lineSegments >= 2 && gs.lineSegments == gs.n) ||
                    (gs.lineSegments == 2 && gs.points == 2 && gs.n == 4) ||
                    (gs.lineSegments == 1 && gs.points == 2 && gs.n == 3) ||

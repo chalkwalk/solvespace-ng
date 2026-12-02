@@ -290,6 +290,19 @@ Group *Constraint::FeatureSizeGroup(hEntity he) {
     }
 }
 
+bool Constraint::SelectedFeatureHandles(hEntity *a, hEntity *b, Group **ga, Group **gb) {
+    std::vector<hEntity> picked;
+    for(const GraphicsWindow::Selection &s : SS.GW.selection) {
+        if(s.entity.v) picked.push_back(s.entity);
+    }
+    if(picked.size() != 2 || SS.GW.gs.n != 2) return false;
+    *a  = picked[0];
+    *b  = picked[1];
+    *ga = FeatureSizeGroup(*a);
+    *gb = FeatureSizeGroup(*b);
+    return *ga && *gb && *ga != *gb && (*ga)->type == (*gb)->type;
+}
+
 void Constraint::MenuConstrain(Command id) {
     std::vector<Constraint> newcons;
 
@@ -425,17 +438,12 @@ void Constraint::MenuConstrain(Command id) {
             break;
 
         case Command::EQUAL:
-            if(gs.n == 2) {
+            {
                 // Two features' handles (any of their derived points, lines or faces): their
                 // sizes equal, solved in the later feature.
-                std::vector<hEntity> picked;
-                for(const GraphicsWindow::Selection &s : SS.GW.selection) {
-                    if(s.entity.v) picked.push_back(s.entity);
-                }
-                hEntity a = picked.size() == 2 ? picked[0] : Entity::NO_ENTITY;
-                hEntity b = picked.size() == 2 ? picked[1] : Entity::NO_ENTITY;
-                Group  *ga = FeatureSizeGroup(a), *gb = FeatureSizeGroup(b);
-                if(ga && gb && ga != gb && ga->type == gb->type) {
+                hEntity a, b;
+                Group  *ga, *gb;
+                if(SelectedFeatureHandles(&a, &b, &ga, &gb)) {
                     c.type    = Type::FEATURE_EQUAL;
                     c.entityA = a;
                     c.entityB = b;

@@ -116,6 +116,11 @@ TEST_CASE(two_drafts_share_an_angle_when_made_equal) {
     hGroup back = MakeFeature(Command::GROUP_DRAFT, { SideFace(7) })->h;
     SS.SetFeatureSize(back, "3");
     SS.GenerateAll(SolveSpaceUI::Generate::ALL);
+    // Any handles of the two, points too, offer Equal in the K pie.
+    Select({ SK.GetEntity(SK.GetGroup(front)->Remap(SideFace(5), Group::REMAP_DRAFT_TOP))->point[0],
+             SK.GetEntity(SK.GetGroup(back)->Remap(SideFace(7), Group::REMAP_DRAFT_TOP))->point[0] });
+    SS.GW.GroupSelection();
+    CHECK_TRUE(Constraint::AppliesToSelection(Command::EQUAL));
     // Pick a handle of each, and Equal.
     Select({ SK.GetGroup(front)->Remap(SideFace(5), Group::REMAP_DRAFT_TOP),
              SK.GetGroup(back)->Remap(SideFace(7), Group::REMAP_DRAFT_TOP) });
