@@ -6,6 +6,7 @@
 //-----------------------------------------------------------------------------
 #include "solvespace.h"
 #include "config.h"
+#include <set>
 
 namespace SolveSpace {
 
@@ -1631,13 +1632,22 @@ void SolveSpaceUI::LayFlat(SMesh *m) {
     }
 }
 
-// <stem>-<part name>.<ext> beside filename, the name made safe for a file name.
+// <stem>-<part name>.<ext> beside filename, the name made safe for a file name. Names that
+// come out alike (ignoring case, for Windows and macOS) get -2, -3... so no part overwrites
+// another's file.
 static Platform::Path PartFilePath(const Platform::Path &filename, std::string name,
-                                   const std::string &ext) {
+                                   const std::string &ext, std::set<std::string> *used) {
     for(char &c : name) {
         if(!isalnum((unsigned char)c) && (unsigned char)c < 0x80) c = '-';
     }
-    return filename.Parent().Join(filename.FileStem() + "-" + name + "." + ext);
+    std::string stem = filename.FileStem() + "-" + name;
+    for(int n = 1;; n++) {
+        std::string file = (n == 1) ? stem : stem + "-" + std::to_string(n);
+        file += "." + ext;
+        std::string key = file;
+        std::transform(key.begin(), key.end(), key.begin(), ::tolower);
+        if(used->insert(key).second) return filename.Parent().Join(file);
+    }
 }
 
 std::vector<Platform::Path> SolveSpaceUI::ExportParts(const Platform::Path &filename) {
@@ -1652,6 +1662,7 @@ std::vector<Platform::Path> SolveSpaceUI::ExportParts(const Platform::Path &file
     // 3MF: one file, an object per part (laid flat, side by side along x, 5 mm apart).
     std::vector<SMesh>       meshes;
     std::vector<std::string> names;
+    std::set<std::string>    used;
     for(hPart hp : PartOrder()) {
         Group *g = PartSolid(hp);
         if(g == nullptr) continue;
@@ -1663,11 +1674,15 @@ std::vector<Platform::Path> SolveSpaceUI::ExportParts(const Platform::Path &file
             if(m.IsEmpty()) continue;
             if(exportLayFlat) LayFlat(&m);
             if(ext == "3mf") {
+                // As an STL is written: in the export scale's units.
+                for(STriangle &t : m.l) {
+                    for(Vector &v : t.vertices) v = v.ScaledBy(1.0 / exportScale);
+                }
                 meshes.push_back(m);
                 names.push_back(name);
                 continue;
             }
-            Platform::Path path = PartFilePath(filename, name, ext);
+            Platform::Path path = PartFilePath(filename, name, ext, &used);
             FILE *f = OpenFile(path, "wb");
             if(!f) {
                 m.Clear();
@@ -1679,7 +1694,7 @@ std::vector<Platform::Path> SolveSpaceUI::ExportParts(const Platform::Path &file
             m.Clear();
             written.push_back(path);
         } else {
-            Platform::Path path = PartFilePath(filename, name, ext);
+            Platform::Path path = PartFilePath(filename, name, ext, &used);
             if(!KernelExportStep(g->runningShape, path, 1.0 / exportScale)) {
                 Error(_("STEP needs the Open CASCADE kernel; part '%s' was not written."),
                       name.c_str());

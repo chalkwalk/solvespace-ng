@@ -180,3 +180,17 @@ TEST_CASE(laid_flat_parts_stand_side_by_side_in_a_3mf) {
     CHECK_TRUE(fabs(objects[1].volume - 120) < 1e-3);
     remove(path.raw.c_str());
 }
+
+// Preferences' export scale applies to a 3MF as it does to an STL.
+TEST_CASE(a_3mf_takes_the_export_scale) {
+    CHECK_LOAD("box.slvs");
+    LidOnTop();
+    SS.exportScale = 2;
+    Platform::Path path = helper->GetAssetPath(__FILE__, "scaled.3mf", "out");
+    CHECK_TRUE(SS.ExportParts(path).size() == 1);
+    SS.exportScale = 1;
+    std::vector<Object> objects = Objects(Unzip(Read(path))["3D/3dmodel.model"]);
+    CHECK_TRUE(objects.size() == 2);
+    if(objects.size() == 2) CHECK_TRUE(fabs(objects[0].volume - 6000 / 8.0) < 1e-3);
+    remove(path.raw.c_str());
+}

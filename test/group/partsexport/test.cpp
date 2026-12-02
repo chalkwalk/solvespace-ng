@@ -111,6 +111,21 @@ TEST_CASE(an_enclosure_and_lid_export_as_two_printable_parts) {
     for(const Platform::Path &w : written) remove(w.raw.c_str());
 }
 
+// Two parts whose names clean up alike ("lid 1", "lid-1") still get a file each.
+TEST_CASE(parts_with_names_alike_export_to_different_files) {
+    MakeEnclosureAndLid(helper);
+    std::vector<hPart> order = SS.PartOrder();
+    CHECK_TRUE(order.size() == 2);
+    if(order.size() != 2) return;
+    SS.RenamePart(order[0], "lid 1");
+    SS.RenamePart(order[1], "lid-1");
+    Platform::Path base = helper->GetAssetPath(__FILE__, "alike.stl", "out");
+    std::vector<Platform::Path> written = SS.ExportParts(base);
+    CHECK_TRUE(written.size() == 2);
+    if(written.size() == 2) CHECK_TRUE(!written[0].Equals(written[1]));
+    for(const Platform::Path &w : written) remove(w.raw.c_str());
+}
+
 // The whole assembly in one STEP file: a body per part, each a product named after its part.
 TEST_CASE(the_assembly_exports_as_one_step_with_a_body_per_part) {
     MakeEnclosureAndLid(helper);
