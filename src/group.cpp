@@ -688,6 +688,13 @@ void Group::MenuGroup(Command id, Platform::Path linkFile) {
     gg->clean = false;
     SS.GW.activeGroup = gg->h;
     SS.GenerateAll();
+    // A group that fails a dependency is pruned by that regeneration, which also moves the
+    // groups after it in the list: look it up again.
+    gg = SK.group.FindByIdNoOops(g.h);
+    if(gg == NULL) {
+        SS.GW.EnsureValidActives();
+        return;
+    }
     if(gg->type == Type::DRAWING_WORKPLANE) {
         // Can't set the active workplane for this one until after we've
         // regenerated, because the workplane doesn't exist until then.

@@ -59,3 +59,19 @@ TEST_CASE(browser_showing_a_group_that_is_gone_shows_the_list) {
         CHECK_TRUE(SS.TW.shown.screen == TextWindow::Screen::LIST_OF_GROUPS);
     }
 }
+
+// A new group that fails a dependency is pruned by its own first regeneration (here an
+// extrusion of a workplane that is gone). Making it used the group after that, and so
+// read freed memory or aborted with "Cannot find handle".
+TEST_CASE(a_new_group_pruned_at_once_leaves_a_valid_active_group) {
+    CHECK_LOAD("angle.slvs");
+    Group *active = SK.GetGroup(SS.GW.activeGroup);
+    active->activeWorkplane = hEntity{ 0x77770000 };
+    const int groups = SK.group.n;
+    Group::MenuGroup(Command::GROUP_EXTRUDE);
+    CHECK_TRUE(SK.group.n == groups);
+    CHECK_TRUE(SK.group.FindByIdNoOops(SS.GW.activeGroup) != NULL);
+    // The browser isn't left on the group that's gone.
+    CHECK_TRUE(SS.TW.shown.screen != TextWindow::Screen::GROUP_INFO ||
+               SK.group.FindByIdNoOops(SS.TW.shown.group) != NULL);
+}

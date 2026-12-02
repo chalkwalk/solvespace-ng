@@ -192,7 +192,12 @@ void SolveSpaceUI::MakeFitJoint() {
     SK.GetGroup(made[1])->fit.partner = made[0];
     GW.activeGroup = made[1];
     GenerateAll();
-    SK.GetGroup(made[1])->Activate();
+    // A group that fails a dependency is pruned by that regeneration.
+    if(Group *made1 = SK.group.FindByIdNoOops(made[1])) {
+        made1->Activate();
+    } else {
+        GW.EnsureValidActives();
+    }
     ScheduleShowTW();
 }
 
