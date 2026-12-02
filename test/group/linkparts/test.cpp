@@ -38,4 +38,5 @@ TEST_CASE(a_linked_files_parts_and_features_stay_its_own) {
         for(const Part &q : SK.part) same += (q.h == p.h);
         CHECK_TRUE(same == 1);
     }
+    remove(linked.raw.c_str());
 }

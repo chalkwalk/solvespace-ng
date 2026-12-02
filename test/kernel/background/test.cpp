@@ -232,7 +232,9 @@ TEST_CASE(a_save_mid_drag_makes_the_solids_it_writes) {
     SS.GenerateAll(SolveSpaceUI::Generate::ALL);
     SS.backgroundRegenEnabled = true;
     DragFrame();
-    CHECK_TRUE(SS.SaveToFile(helper->GetAssetPath(__FILE__, "middrag.slvs", "out")));
+    Platform::Path saved = helper->GetAssetPath(__FILE__, "middrag.slvs", "out");
+    CHECK_TRUE(SS.SaveToFile(saved));
+    remove(saved.raw.c_str());
     CHECK_FALSE(LastGroup()->regenPending);
     for(Group &g : SK.group) CHECK_FALSE(g.regenPending);
     EndDrag();
