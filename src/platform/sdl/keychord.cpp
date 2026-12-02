@@ -50,8 +50,13 @@ static bool IsModifierKey(SDL_Keycode k) {
 }
 
 std::optional<keymap::Chord> ChordFromKey(SDL_Keycode base, SDL_Keycode produced,
-                                          SDL_Keymod mod) {
+                                          SDL_Keymod mod, SDL_Scancode scancode) {
     if(IsModifierKey(base)) return std::nullopt;
+    // A letter that isn't Latin: the US letter in its place.
+    if(base >= 0x80 && scancode >= SDL_SCANCODE_A && scancode <= SDL_SCANCODE_Z &&
+       !(base & SDLK_SCANCODE_MASK)) {
+        base = produced = (SDL_Keycode)('a' + (scancode - SDL_SCANCODE_A));
+    }
     keymap::Chord c;
 #if defined(__APPLE__)
     c.ctrl = (mod & (SDL_KMOD_CTRL | SDL_KMOD_GUI)) != 0;

@@ -1961,7 +1961,7 @@ static bool RouteKeyDown(const SDL_Event &ev) {
     // Right Alt may be AltGr: look the key up on the AltGr level (MODE) too.
     SDL_Keymod layer = (mod & SDL_KMOD_RALT) ? (SDL_Keymod)(mod | SDL_KMOD_MODE) : mod;
     SDL_Keycode produced = SDL_GetKeyFromScancode(ev.key.scancode, layer, false);
-    auto chord = ChordFromKey(base, produced, mod);
+    auto chord = ChordFromKey(base, produced, mod, ev.key.scancode);
     if(!chord) return false;
     // An open menu (bar dropdown, context menu, combo) takes the keys as a text field does:
     // ImGui moves through it and Esc closes it; only Ctrl chords and F-keys run commands.

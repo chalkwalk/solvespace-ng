@@ -197,3 +197,13 @@ TEST_CASE(classic_preset_adds_no_desktop_shortcuts) {
     for(const std::string &c : clashes) dbp("desktop shortcut bound: %s", c.c_str());
     CHECK_TRUE(clashes.empty());
 }
+
+// A non-Latin layout (Russian: the L key types л): letters go by the key's place, as on a US
+// keyboard, so the shortcuts still work. Digits and Latin layouts are unchanged.
+TEST_CASE(non_latin_layouts_use_the_keys_place) {
+    CHECK_EQ_STR(F(ChordFromKey(0x043B, 0x043B, SDL_KMOD_NONE, SDL_SCANCODE_K)), "K");
+    CHECK_EQ_STR(F(ChordFromKey(0x0434, 0x0434, SDL_KMOD_LSHIFT, SDL_SCANCODE_L)), "Shift+L");
+    CHECK_EQ_STR(F(ChordFromKey(0x0444, 0x0444, SDL_KMOD_LCTRL, SDL_SCANCODE_A)), "Ctrl+A");
+    CHECK_EQ_STR(F(ChordFromKey(SDLK_Q, SDLK_Q, SDL_KMOD_NONE, SDL_SCANCODE_A)), "Q"); // AZERTY
+    CHECK_EQ_STR(F(ChordFromKey(0x00E9, 0x00E9, SDL_KMOD_NONE, SDL_SCANCODE_2)), "<none>");
+}
