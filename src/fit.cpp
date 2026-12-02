@@ -35,9 +35,10 @@ static void RememberFits() {
 
 static void FitsChanged() {
     SS.unsaved = true;
-    // Fit joints take their clearances from the table.
+    // Fit joints and splits' dowels take their clearances from the table; the groups after
+    // them follow (a dirty regeneration goes on from the first dirty group).
     for(Group &g : SK.group) {
-        if(g.type == Group::Type::FIT) g.clean = false;
+        if(g.type == Group::Type::FIT || g.type == Group::Type::SPLIT) SS.MarkGroupDirty(g.h);
     }
     SS.GW.Invalidate();
     SS.ScheduleShowTW();
@@ -82,7 +83,8 @@ void SolveSpaceUI::SetFitClearance(hFit hf, double mm) {
 bool SolveSpaceUI::DeleteFit(hFit hf) {
     if(FindFit(hf) == nullptr || FitTable().size() <= 1) return false;
     for(Group &g : SK.group) {
-        if(g.type == Group::Type::FIT && g.fit.kind == hf) {
+        if((g.type == Group::Type::FIT || (g.type == Group::Type::SPLIT && g.fit.dowel)) &&
+           g.fit.kind == hf) {
             Error(_("The fit '%s' is used by the fit joint '%s'."), FindFit(hf)->name.c_str(),
                   g.DescriptionString().c_str());
             return false;

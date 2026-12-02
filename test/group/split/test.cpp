@@ -89,6 +89,23 @@ TEST_CASE(a_split_cuts_a_part_in_two_with_dowels) {
     CHECK_TRUE(fabs(PartVolume(above) - (3000 - 2 * pocket)) < 1e-3);
 }
 
+// The dowels take their clearance from the fit table: a change there reaches the split, and
+// a fit a split's dowels use can't be deleted.
+TEST_CASE(a_splits_dowels_follow_the_fit_table) {
+    CHECK_LOAD("box.slvs");
+    SS.SetKernel(KernelKind::OCCT);
+    Halves h = Split(PlaneAt({ 0, 0, 15 }, { 1, 0, 0 }, { 0, 1, 0 }));
+    CHECK_TRUE(h.kept.v && h.cut.v);
+    hPart above = SK.GetGroup(h.cut)->PartOf();
+    hFit  press = SK.GetGroup(h.cut)->fit.kind;
+    SS.SetFitClearance(press, -0.3);
+    SS.GenerateAll(SolveSpaceUI::Generate::DIRTY);
+    double pocket = PI * 1.7 * 1.7 * 5;
+    CHECK_TRUE(fabs(PartVolume(above) - (3000 - 2 * pocket)) < 1e-3);
+    CHECK_FALSE(SS.DeleteFit(press));
+    CHECK_TRUE(SS.FindFit(press) != nullptr);
+}
+
 // Down the middle of the 20 x 30 side: a Ø8 dowel needs 8 clear all round; two don't fit
 // along the 30, one does at the centre. A Ø12 doesn't fit at all, and Problems says so.
 TEST_CASE(a_small_cut_face_gets_fewer_dowels) {
