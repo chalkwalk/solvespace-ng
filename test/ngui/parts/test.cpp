@@ -52,3 +52,74 @@ TEST_CASE(ng_gives_a_part_a_material_and_lists_the_parts) {
     CHECK_TRUE(!Driver::Dialogs().empty());
     CHECK_TRUE(Driver::Dialogs().back().message.find("PETG") != std::string::npos);
 }
+
+namespace {
+
+// The box and a 6 x 16 x 2 lid on its top, drawn and extruded from the keyboard; the lid's part.
+hPart LidFromTheKeyboard() {
+    Driver::Key("Shift+7");
+    ClickAt(At({ 5, 10, 30 }));
+    Driver::ClickMenu({ "New Group", "New Part" });
+    hPart lid = Active()->PartOf();
+    Driver::Key("R");
+    ClickAt(At({ 2, 2, 30 }));
+    ClickAt(At({ 8, 18, 30 }));
+    Driver::Key("Escape");
+    Driver::Key("E");
+    Driver::Key("Escape");
+    SS.RenamePart(lid, "lid");
+    return lid;
+}
+
+bool Exists(const Platform::Path &path) {
+    FILE *f = OpenFile(path, "rb");
+    if(f) fclose(f);
+    return f != nullptr;
+}
+
+}
+
+// File ▸ Export Parts writes a file per part beside the chosen name; as a 3MF, one file, laid
+// flat when Preferences says so; File ▸ Export Assembly writes one STEP of them all.
+TEST_CASE(ng_exports_the_parts_from_the_file_menu) {
+    CHECK_LOAD("box.slvs");
+    SS.SetKernel(KernelKind::OCCT);
+    hPart lid = LidFromTheKeyboard();
+    CHECK_TRUE(lid != Part::FIRST && SS.PartSolid(lid) != nullptr);
+    Platform::Path dir = Driver::ConfigDir();
+    Driver::QueueFile(dir.Join("case.stl"));
+    CHECK_TRUE(Driver::ClickMenu({ "File", "Export", "Parts, One File Each..." }));
+    CHECK_TRUE(Exists(dir.Join("case-Part-1.stl")));
+    CHECK_TRUE(Exists(dir.Join("case-lid.stl")));
+    // Laid flat, in one 3MF.
+    CHECK_TRUE(Driver::ClickMenu({ "Edit", "Preferences..." }));
+    CHECK_TRUE(Driver::ClickItem("Display")); // fold the long first section
+    CHECK_TRUE(Driver::ClickItem("Export"));
+    CHECK_TRUE(RevealIn("Preferences", "lay parts flat on export"));
+    CHECK_TRUE(Driver::ClickItem("lay parts flat on export"));
+    CHECK_TRUE(SS.exportLayFlat);
+    CHECK_TRUE(ClosePanel("Preferences")); // its Export section shares the menu's label
+    Driver::QueueFile(dir.Join("case.3mf"));
+    CHECK_TRUE(Driver::ClickMenu({ "File", "Export", "Parts, One File Each..." }));
+    CHECK_TRUE(Exists(dir.Join("case.3mf")));
+    // The whole assembly.
+    Driver::QueueFile(dir.Join("assembly.step"));
+    CHECK_TRUE(Driver::ClickMenu({ "File", "Export", "Assembly (STEP)..." }));
+    CHECK_TRUE(Exists(dir.Join("assembly.step")));
+    int saves = 0;
+    for(const Driver::DialogRecord &d : Driver::Dialogs()) saves += d.kind == "save";
+    CHECK_TRUE(saves == 3);
+}
+
+// New Group ▸ Link Part takes a saved file, which comes in as a part of its own.
+TEST_CASE(ng_links_a_saved_file_as_a_part) {
+    CHECK_LOAD("box.slvs");
+    Platform::Path saved = Driver::ConfigDir().Join("block.slvs");
+    CHECK_TRUE(SS.SaveToFile(saved));
+    int parts = (int)SS.PartOrder().size();
+    Driver::QueueFile(saved);
+    CHECK_TRUE(Driver::ClickMenu({ "New Group", "Link Part..." }));
+    CHECK_TRUE(Active()->type == Group::Type::LINKED);
+    CHECK_TRUE((int)SS.PartOrder().size() == parts + 1);
+    CHECK_TRUE(SS.PartName(Active()->PartOf()).find("block") != std::string::npos);
+}
