@@ -368,9 +368,13 @@ void SolveSpaceUI::SaveUsingTable(const Platform::Path &filename, int type) {
 
 bool SolveSpaceUI::SaveToFile(const Platform::Path &filename) {
     FlushRegeneration(); // the solids as they are now, not mid-drag
-    // Make sure all the entities are regenerated up to date, since they will be exported.
+    // Make sure all the entities are regenerated up to date, since they will be exported:
+    // here, not on the worker, even mid-drag (an autosave).
     SS.ScheduleShowTW();
+    bool background        = backgroundRegenEnabled;
+    backgroundRegenEnabled = false;
     SS.GenerateAll(SolveSpaceUI::Generate::ALL);
+    backgroundRegenEnabled = background;
 
     for(Group &g : SK.group) {
         if(g.type != Group::Type::LINKED) continue;

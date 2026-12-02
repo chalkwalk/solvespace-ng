@@ -223,3 +223,18 @@ TEST_CASE(fillets_made_on_the_worker_match_a_full_regeneration) {
     CHECK_EQ_STR(Describe(LastGroup()), want);
 }
 #endif
+
+// A save in the middle of a drag (the autosave timer) writes the solids as they are: its
+// regeneration of everything is made at once, not handed to the worker.
+TEST_CASE(a_save_mid_drag_makes_the_solids_it_writes) {
+    CHECK_LOAD("extrudes.slvs");
+    SS.GW.activeGroup = LastGroup()->h;
+    SS.GenerateAll(SolveSpaceUI::Generate::ALL);
+    SS.backgroundRegenEnabled = true;
+    DragFrame();
+    CHECK_TRUE(SS.SaveToFile(helper->GetAssetPath(__FILE__, "middrag.slvs", "out")));
+    CHECK_FALSE(LastGroup()->regenPending);
+    for(Group &g : SK.group) CHECK_FALSE(g.regenPending);
+    EndDrag();
+    SS.FlushRegeneration();
+}
