@@ -17,6 +17,10 @@ namespace Ui {
 void ValueField(const char *label, const std::string &value, std::function<void()> *run,
                 std::function<void(std::string)> apply, const char *suffix = nullptr);
 
+// A press on the canvas ends a field being typed in: its text goes where it was typed for
+// (if it was changed), now, before the press acts.
+void CommitTypedField();
+
 // A colour swatch labelled `label` that opens a picker. Returns true while the colour changes,
 // with the new colour in rgb; *gestureStart is true for the first change of a click or drag,
 // so the caller can make the whole gesture one undo step.

@@ -9,11 +9,31 @@
 namespace SolveSpace {
 namespace Ui {
 
+// While a field is being typed in, what it was showing and where its text goes: one id
+// serves every object the panel shows, and a click on another object in the viewport
+// changes the panel before the field sees the click that ends the edit.
+namespace {
+struct Editing {
+    std::string                      text, value;
+    std::function<void(std::string)> apply;
+};
+std::map<ImGuiID, Editing> editing;
+}
+
+void CommitTypedField() {
+    std::map<ImGuiID, Editing> ended;
+    ended.swap(editing);
+    for(auto &kv : ended) {
+        if(kv.second.text != kv.second.value && kv.second.apply) kv.second.apply(kv.second.text);
+    }
+    ImGui::ClearActiveID();
+}
+
 void ValueField(const char *label, const std::string &value, std::function<void()> *run,
                 std::function<void(std::string)> apply, const char *suffix) {
-    static std::map<ImGuiID, std::string> editing;
     ImGuiID     id   = ImGui::GetID(label);
-    std::string text = editing.count(id) ? editing[id] : value;
+    auto        it   = editing.find(id);
+    std::string text = it != editing.end() ? it->second.text : value;
     char buf[256];
     snprintf(buf, sizeof(buf), "%s", text.c_str());
     bool hasSuffix = suffix && *suffix;
@@ -27,10 +47,19 @@ void ValueField(const char *label, const std::string &value, std::function<void(
         ImGui::SameLine();
         ImGui::TextDisabled("%s", suffix);
     }
-    if(active) editing[id] = buf;
+    if(active) {
+        if(it == editing.end()) {
+            editing[id] = { buf, value, apply }; // the object it was opened on
+        } else {
+            it->second.text = buf;
+        }
+    }
     if(entered || edited) {
         std::string s = buf;
-        if(s != value) *run = [apply, s] { apply(s); };
+        it            = editing.find(id);
+        std::function<void(std::string)> to  = it != editing.end() ? it->second.apply : apply;
+        std::string                      was = it != editing.end() ? it->second.value : value;
+        if(s != was) *run = [to, s] { to(s); };
         editing.erase(id);
     } else if(!active) {
         editing.erase(id);

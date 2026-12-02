@@ -56,6 +56,7 @@
 #include "ui/uiactions.h"
 #include "ui/coreactions.h"
 #include "ui/ngui.h"
+#include "ui/fields.h"
 #include "commandnames.h"
 
 namespace SolveSpace {
@@ -1037,13 +1038,30 @@ static bool ImGuiTakesMouseAt(float x, float y) {
         if(!io.MouseDown[b]) continue;
         if(io.MouseDownOwned[b]) ownedDown = true; else canvasDown = true;
     }
-    if(g.ActiveId != 0 || g.OpenPopupStack.Size > 0 || ownedDown) return io.WantCaptureMouse;
+    // A text field being typed in keeps the keyboard, not the mouse: the canvas still hovers,
+    // and a press there ends the edit (EndTextEditOnCanvasPress).
+    bool typing = g.ActiveId != 0 && g.ActiveId == g.InputTextState.ID;
+    if((g.ActiveId != 0 && !typing) || g.OpenPopupStack.Size > 0 || ownedDown) {
+        return io.WantCaptureMouse;
+    }
     // The view cube takes no ImGui input: it claims its faces, and a press that began on one.
     if(Ui::ViewCubeTakesMouseAt(x, y, canvasDown)) return true;
     if(canvasDown) return false;
     ImGuiWindow *hovered = nullptr, *underMoving = nullptr;
     ImGui::FindHoveredWindowEx(ImVec2(x, y), false, &hovered, &underMoving);
     return hovered != nullptr;
+}
+
+// A press on the canvas while a panel's text field is being typed in ends the edit (the
+// field applies it to what it was typed for, Ui::ValueField) and goes on to the canvas, as
+// a click away from a field does in other apps. ImGui alone keeps the field and the mouse.
+static void EndTextEditOnCanvasPress(float x, float y) {
+    ImGuiContext &g = *ImGui::GetCurrentContext();
+    if(g.ActiveId == 0 || g.ActiveId != g.InputTextState.ID || g.OpenPopupStack.Size > 0) return;
+    ImGuiWindow *hovered = nullptr, *underMoving = nullptr;
+    ImGui::FindHoveredWindowEx(ImVec2(x, y), false, &hovered, &underMoving);
+    if(hovered != nullptr || Ui::ViewCubeTakesMouseAt(x, y, false)) return;
+    Ui::CommitTypedField();
 }
 
 static bool gPointerOnCanvas = false;
@@ -1071,6 +1089,9 @@ static void ForwardToMainWindow(const SDL_Event &ev) {
         }
         case SDL_EVENT_MOUSE_BUTTON_DOWN:
         case SDL_EVENT_MOUSE_BUTTON_UP: {
+            if(ev.type == SDL_EVENT_MOUSE_BUTTON_DOWN) {
+                EndTextEditOnCanvasPress(ev.button.x, ev.button.y);
+            }
             if(ImGuiTakesMouseAt(ev.button.x, ev.button.y)) return;
             MouseEvent::Type t = ev.type == SDL_EVENT_MOUSE_BUTTON_UP ? MouseEvent::Type::RELEASE
                                : ev.button.clicks >= 2 ? MouseEvent::Type::DBL_PRESS

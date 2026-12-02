@@ -202,3 +202,34 @@ TEST_CASE(enter_on_an_unedited_value_keeps_the_exact_dimension) {
     Driver::Key("Return");
     CHECK_TRUE(SK.GetConstraint(dim)->valA == exact);
 }
+
+// Typing a value and then clicking another dimension in the viewport ends the edit: the
+// value goes to the dimension it was typed for, not to the one clicked (the field has the
+// same id for both).
+TEST_CASE(a_value_typed_then_clicked_away_goes_to_its_own_dimension) {
+    CHECK_LOAD("line.slvs");
+    hRequest l1 = DrawLine(Point2d::From(560, 500), Point2d::From(720, 500));
+    ClickAt(AtMiddle(l1));
+    Driver::Key("D");
+    Driver::Key("Return");
+    hConstraint d1 = *LastConstraint(Constraint::Type::PT_PT_DISTANCE);
+    hRequest    l2 = DrawLine(Point2d::From(560, 380), Point2d::From(700, 380));
+    ClickAt(AtMiddle(l2));
+    Driver::Key("D");
+    Driver::Key("Return");
+    hConstraint d2 = *LastConstraint(Constraint::Type::PT_PT_DISTANCE);
+    double      v2 = SK.GetConstraint(d2)->valA;
+    ClickAt(AtLabel(d1));
+    std::optional<Driver::Item> field = Driver::FindItem("value");
+    CHECK_TRUE(field.has_value());
+    Driver::Click(field->Center().x, field->Center().y);
+    Driver::Key("Ctrl+A");
+    Driver::Type("25");
+    ClickAt(AtLabel(d2)); // commits 25 to d1, and picks d2
+    CHECK_EQ_EPS(SK.GetConstraint(d2)->valA, v2);
+    CHECK_EQ_EPS(SK.GetConstraint(d1)->valA, 25.0);
+    // The press went on to the canvas: d2 joins the selection (clicks add to it).
+    bool picked = false;
+    for(const GraphicsWindow::Selection &sel : SS.GW.selection) picked |= sel.constraint == d2;
+    CHECK_TRUE(picked);
+}
