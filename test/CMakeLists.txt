@@ -99,6 +99,7 @@ set(testsuite_SOURCES
     group/parts/test.cpp
     group/scope/test.cpp
     group/partsexport/test.cpp
+    group/linkparts/test.cpp
     group/partslist/test.cpp
     group/parts3mf/test.cpp
     group/joints/test.cpp

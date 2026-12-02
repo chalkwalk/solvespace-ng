@@ -1447,8 +1447,11 @@ void Group::MakeDraftFaces(EntityList *el) {
     UpdateFaceOut();
     double angle = atan(FeatureSize()); // the parameter is the angle's tangent
     for(hEntity he : faces) {
-        Entity *f = SK.entity.FindByIdNoOops(he);
-        if(f == nullptr) continue;
+        Entity *found = SK.entity.FindByIdNoOops(he);
+        if(found == nullptr) continue;
+        // A copy: adding to el (SK.entity, while generating) can move the entity.
+        Entity  face = *found;
+        Entity *f    = &face;
         Vector pull   = DraftPull(f);
         Vector normal = f->FaceGetNormalNum().WithMagnitude(1);
         auto   it     = faceOut.find(he.v);
@@ -1744,7 +1747,9 @@ void Group::MakeFeatureLines(EntityList *el) {
         if(e == nullptr) continue;
         e->roundedBy = h;
         if(e->type == Entity::Type::CIRCLE || e->type == Entity::Type::ARC_OF_CIRCLE) {
-            if(!MakeFeatureCircles(el, i, e, shape)) curvedEdges++;
+            // A copy: adding the circles to el (SK.entity, while generating) can move e.
+            Entity copy = *e;
+            if(!MakeFeatureCircles(el, i, &copy, shape)) curvedEdges++;
             continue;
         }
         if(e->type != Entity::Type::LINE_SEGMENT) {
@@ -2116,6 +2121,7 @@ void Group::CopyEntity(Sketch *sketch, EntityList *el,
         case Entity::Type::POINT_N_ROT_AXIS_TRANS:
         case Entity::Type::POINT_IN_3D:
         case Entity::Type::POINT_IN_2D:
+        case Entity::Type::POINT_ALONG_PARAM: // a feature's derived point (a link, a step)
             if(as == CopyAs::N_TRANS) {
                 en.type = Entity::Type::POINT_N_TRANS;
                 en.param[0] = dx;

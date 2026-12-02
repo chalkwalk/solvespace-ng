@@ -234,7 +234,7 @@ double EntityBase::DistanceGetNum() const {
     } else if(type == Type::DISTANCE_N_COPY) {
         return numDistance;
     } else if(type == Type::DISTANCE_ALONG_PARAM) {
-        return numDistance + numNormal.vx * SK.GetParam(param[0])->val;
+        return numDistance + numNormal.vx * Owner()->GetParam(param[0])->val;
     } else ssassert(false, "Unexpected entity type");
 }
 Expr *EntityBase::DistanceGetExpr() const {
@@ -255,7 +255,7 @@ void EntityBase::DistanceForceTo(double v) {
     } else if(type == Type::DISTANCE_ALONG_PARAM) {
         // The size that makes it v.
         if(fabs(numNormal.vx) > LENGTH_EPS) {
-            SK.GetParam(param[0])->val = (v - numDistance) / numNormal.vx;
+            Owner()->GetParam(param[0])->val = (v - numDistance) / numNormal.vx;
         }
     } else ssassert(false, "Unexpected entity type");
 }
@@ -524,7 +524,7 @@ void EntityBase::PointForceTo(Vector p) {
             Vector along = Vector::From(numNormal.vx, numNormal.vy, numNormal.vz);
             double d     = along.Dot(along);
             if(d > LENGTH_EPS * LENGTH_EPS) {
-                SK.GetParam(param[0])->val = p.Minus(numPoint).Dot(along) / d;
+                Owner()->GetParam(param[0])->val = p.Minus(numPoint).Dot(along) / d;
             }
             break;
         }
@@ -590,7 +590,7 @@ Vector EntityBase::PointGetNum() const {
 
         case Type::POINT_ALONG_PARAM:
             p = numPoint.Plus(Vector::From(numNormal.vx, numNormal.vy, numNormal.vz)
-                                  .ScaledBy(SK.GetParam(param[0])->val));
+                                  .ScaledBy(Owner()->GetParam(param[0])->val));
             break;
 
         default: ssassert(false, "Unexpected entity type");

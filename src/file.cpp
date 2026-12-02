@@ -643,13 +643,13 @@ bool SolveSpaceUI::ReadSketchFile(const Platform::Path &filename, Sketch *sketch
             sv.g = {};
             sv.g.scale = 1; // default is 1, not 0; so legacy files need this
         } else if(strcmp(line, "AddPart")==0) {
-            SK.part.Add(&(sv.k));
+            sketch->part.Add(&(sv.k));
             sv.k = {};
         } else if(strcmp(line, "AddJoint")==0) {
-            SK.joint.Add(&(sv.j));
+            sketch->joint.Add(&(sv.j));
             sv.j = {};
         } else if(strcmp(line, "AddFit")==0) {
-            SK.fit.Add(&(sv.f));
+            sketch->fit.Add(&(sv.f));
             sv.f = {};
         } else if(strcmp(line, "AddParam")==0) {
             // params are regenerated, but we want to preload the values
