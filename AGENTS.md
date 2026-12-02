@@ -820,6 +820,9 @@ macOS and Emscripten builds.
   - `pr/cmake-worktree-hash`: configuring inside a git worktree failed (`GetGitCommitHash`
     joined the worktree's absolute gitdir to the source directory, and looked for its branch
     refs beside HEAD rather than in the main repository; from `3c43c148`).
+  - `pr/new-group-pruned`: a new group that its first regeneration pruned (one failing a
+    dependency) was still used through a stale pointer, and the browser was left on it; a
+    crash on a phone's web build (from `af808db1`; sits on `pr/headless-null-guards`).
 - Tests: `RUN_COMMAND("<command-name>")` in `test/` runs a menu command headlessly (names in
   `src/commandnames.cpp`). Headless code paths have null windows/menu items: guard them.
   Not headless-safe yet (null FileDialog/Window under `guinone.cpp`): `open`, `save`, `save-as`,
