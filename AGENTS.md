@@ -823,6 +823,9 @@ macOS and Emscripten builds.
   - `pr/new-group-pruned`: a new group that its first regeneration pruned (one failing a
     dependency) was still used through a stale pointer, and the browser was left on it; a
     crash on a phone's web build (from `af808db1`; sits on `pr/headless-null-guards`).
+  - `pr/scale-pitch-undo`: editing a group's scale or a helix's pitch (or its fixed-pitch
+    option) in the browser was not an undo step (from `3ef7092a`; sits on
+    `pr/headless-null-guards`).
 - Tests: `RUN_COMMAND("<command-name>")` in `test/` runs a menu command headlessly (names in
   `src/commandnames.cpp`). Headless code paths have null windows/menu items: guard them.
   Not headless-safe yet (null FileDialog/Window under `guinone.cpp`): `open`, `save`, `save-as`,
