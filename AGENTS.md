@@ -829,6 +829,9 @@ macOS and Emscripten builds.
   - `pr/scale-pitch-undo`: editing a group's scale or a helix's pitch (or its fixed-pitch
     option) in the browser was not an undo step (from `3ef7092a`; sits on
     `pr/headless-null-guards`).
+  - `pr/step-dimension-deleted`: Step Dimension kept stepping through a pointer to a
+    dimension deleted meanwhile (undo, a prune), into a freed entry the next constraint
+    could take (from `fed4cad0`; sits on `pr/headless-null-guards`).
 - Tests: `RUN_COMMAND("<command-name>")` in `test/` runs a menu command headlessly (names in
   `src/commandnames.cpp`). Headless code paths have null windows/menu items: guard them.
   Not headless-safe yet (null FileDialog/Window under `guinone.cpp`): `open`, `save`, `save-as`,
