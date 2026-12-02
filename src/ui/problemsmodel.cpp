@@ -53,7 +53,8 @@ static void AddContourProblem(Group *g, std::vector<Problem> *out) {
     // As the outliner's warning: a broken sketch, or a solid made from one.
     Group *sketch = g;
     if(g->type == Group::Type::EXTRUDE || g->type == Group::Type::LATHE) {
-        sketch = SK.GetGroup(g->opA);
+        sketch = SK.group.FindByIdNoOops(g->opA);
+        if(sketch == nullptr) return;
     } else if(g->type != Group::Type::DRAWING_WORKPLANE) {
         return;
     }

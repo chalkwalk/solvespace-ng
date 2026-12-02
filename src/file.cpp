@@ -19,6 +19,7 @@ static int StrStartsWith(const char *str, const char *start) {
 // references created, and so on), so anyone calling this must fix that later.
 //-----------------------------------------------------------------------------
 void SolveSpaceUI::ClearExisting() {
+    DropBackgroundRegen(); // a solid on the worker is the old model's
     UndoClearStack(&redo);
     UndoClearStack(&undo);
 

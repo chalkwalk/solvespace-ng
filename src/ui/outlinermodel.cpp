@@ -48,10 +48,11 @@ std::vector<OutlinerRow> BuildOutliner() {
     for(hGroup hg : SK.groupOrder) {
         Group *g = SK.GetGroup(hg);
         // A sketch whose contour is broken, or a solid made from one.
+        Group *source = SK.group.FindByIdNoOops(g->opA);
         bool warn = (g->type == Group::Type::DRAWING_WORKPLANE &&
                      g->polyError.how != PolyError::GOOD) ||
                     ((g->type == Group::Type::EXTRUDE || g->type == Group::Type::LATHE) &&
-                     SK.GetGroup(g->opA)->polyError.how != PolyError::GOOD);
+                     source && source->polyError.how != PolyError::GOOD);
         OutlinerRow r = {};
         r.group       = hg;
         r.name        = g->name;

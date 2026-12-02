@@ -56,6 +56,7 @@ void SolveSpaceUI::PushFromCurrentOnto(UndoStack *uk) {
         // And then clean up all the stuff that needs to be a deep copy,
         // and zero out all the dynamic stuff that will get regenerated.
         dest.clean = false;
+        dest.regenPending = false; // made again, on whichever thread, when restored
         dest.solved = {};
         dest.polyLoops = {};
         dest.bezierLoops = {};
