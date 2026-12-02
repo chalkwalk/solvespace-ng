@@ -260,9 +260,9 @@ TEST_CASE(an_empty_boolean_result_is_no_body) {
     }
     CHECK_TRUE(g != nullptr);
     KernelJob job = g->BuildKernelJob(&SK);
-    auto far      = std::make_shared<KernelShape>();
-    far->shape    = BRepPrimAPI_MakeBox(gp_Pnt(100, 100, 100), 5, 5, 5).Shape();
-    job.prevShape = far;
+    auto away     = std::make_shared<KernelShape>(); // not "far": a macro on Windows
+    away->shape   = BRepPrimAPI_MakeBox(gp_Pnt(100, 100, 100), 5, 5, 5).Shape();
+    job.prevShape = away;
     job.combine   = KernelCombine::INTERSECTION;
     SnapshotFaceNamer namer = g->FaceSnapshot();
     KernelResult      result;
